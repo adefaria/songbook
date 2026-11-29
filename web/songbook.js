@@ -583,6 +583,7 @@ document.addEventListener("DOMContentLoaded", function () {
     if (
       targetTagName === "input" ||
       targetTagName === "textarea" ||
+      targetTagName === "select" ||
       e.target.isContentEditable
     ) {
       return;
@@ -1347,4 +1348,482 @@ window.copyCurrentUrlToClipboard = function() {
     document.body.removeChild(textArea);
   }
 };
+
+// ============================================================================
+// Musical Key Transposition & Real-Time Inline Audio Pitch Shifting
+// (Matches OpenSongBook ChordTransposer & AudioPitch behavior)
+// ============================================================================
+const SongbookTransposer = (function () {
+  const sharpNotes = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
+  const flatNotes = ["C", "Db", "D", "Eb", "E", "F", "Gb", "G", "Ab", "A", "Bb", "B"];
+
+  const majorKeyNames = ["C", "Db", "D", "Eb", "E", "F", "F#", "G", "Ab", "A", "Bb", "B"];
+  const minorKeyNames = ["Cm", "C#m", "Dm", "Ebm", "Em", "Fm", "F#m", "Gm", "G#m", "Am", "Bbm", "Bm"];
+
+  const flatMajorPitchClasses = new Set([1, 3, 5, 8, 10]);
+  const flatMinorPitchClasses = new Set([0, 2, 3, 5, 7, 10]);
+
+  const keyRegex = /^([A-Ga-g])([#b\u266f\u266d]?)\s*(m|min|minor|mi|-|maj|major)?$/;
+  const rootPrefixRegex = /^([A-G])([#b\u266f\u266d]?)(.*)$/;
+  const trailingSlashBassRegex = /^(.*)\/([A-G][#b\u266f\u266d]?)$/;
+  const validQualityRegex = /^(?:maj|min|m|M|dim|aug|sus|add|no|[0-9+\-\u00b0\u00f8\u0394^*/()b#\u266f\u266d])+$/;
+  const tokenSplitRegex = /(\s+|[|,])/;
+
+  function normalizeSemitones(semitones) {
+    return ((semitones % 12) + 12) % 12;
+  }
+
+  function noteToPitchClass(letter, accidental) {
+    if (!letter) return null;
+    const naturals = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
+    const base = naturals[letter.toUpperCase()];
+    if (base === undefined) return null;
+    let offset = 0;
+    if (accidental === "#" || accidental === "\u266f") {
+      offset = 1;
+    } else if (accidental === "b" || accidental === "\u266d") {
+      offset = -1;
+    } else if (accidental && accidental !== "") {
+      return null;
+    }
+    return (base + offset + 12) % 12;
+  }
+
+  function pitchClassToNote(pitchClass, useFlats) {
+    const idx = normalizeSemitones(pitchClass);
+    return useFlats ? flatNotes[idx] : sharpNotes[idx];
+  }
+
+  function parseKey(rawKey) {
+    if (!rawKey) return null;
+    const trimmed = String(rawKey).trim();
+    if (!trimmed) return null;
+    const match = keyRegex.exec(trimmed);
+    if (!match) return null;
+    const pitchClass = noteToPitchClass(match[1], match[2] || "");
+    if (pitchClass === null) return null;
+    const mode = (match[3] || "").toLowerCase();
+    const isMinor =
+      mode === "m" || mode === "min" || mode === "minor" || mode === "mi" || mode === "-";
+    return { pitchClass, isMinor };
+  }
+
+  function transposeKeyName(rawKey, semitones) {
+    const shift = normalizeSemitones(semitones);
+    const trimmed = String(rawKey || "").trim();
+    if (shift === 0 && trimmed.length > 0) {
+      return trimmed;
+    }
+    const base = parseKey(trimmed) || { pitchClass: 0, isMinor: false };
+    const targetPitch = (base.pitchClass + shift) % 12;
+    return base.isMinor ? minorKeyNames[targetPitch] : majorKeyNames[targetPitch];
+  }
+
+  function shouldUseFlatsForKey(keyName) {
+    const parsed = parseKey(keyName);
+    if (!parsed) return false;
+    return parsed.isMinor
+      ? flatMinorPitchClasses.has(parsed.pitchClass)
+      : flatMajorPitchClasses.has(parsed.pitchClass);
+  }
+
+  function shortestSignedSemitones(semitones) {
+    const mod = normalizeSemitones(semitones);
+    return mod > 6 ? mod - 12 : mod;
+  }
+
+  function semitonesToPitchMultiplier(semitones) {
+    return Math.min(2.0, Math.max(0.5, Math.pow(2.0, semitones / 12.0)));
+  }
+
+  function resolveAudioPitchSemitones(baseKey, audioKey, transposeSemitones) {
+    const shift = normalizeSemitones(transposeSemitones);
+    const trimmedBase = String(baseKey || "").trim();
+    const effectiveKey = shift === 0 ? trimmedBase : transposeKeyName(trimmedBase, shift);
+    const originKey = String(audioKey || "").trim() || trimmedBase;
+    const effectiveParsed = parseKey(effectiveKey);
+    const originParsed = parseKey(originKey);
+    if (effectiveParsed && originParsed) {
+      return shortestSignedSemitones(effectiveParsed.pitchClass - originParsed.pitchClass);
+    }
+    return shortestSignedSemitones(shift);
+  }
+
+  function isValidChordQuality(quality) {
+    if (!quality) return true;
+    return validQualityRegex.test(quality);
+  }
+
+  function transposeCoreChord(token, shift, useFlats) {
+    let mainPart = token;
+    let slashBass = null;
+
+    const slashMatch = trailingSlashBassRegex.exec(token);
+    if (slashMatch) {
+      mainPart = slashMatch[1];
+      slashBass = slashMatch[2];
+    }
+
+    const rootMatch = rootPrefixRegex.exec(mainPart);
+    if (!rootMatch) return null;
+    const rootLetter = rootMatch[1];
+    const rootAcc = rootMatch[2] || "";
+    const quality = rootMatch[3] || "";
+
+    if (!isValidChordQuality(quality)) return null;
+
+    const rootPitch = noteToPitchClass(rootLetter, rootAcc);
+    if (rootPitch === null) return null;
+    const newRoot = pitchClassToNote((rootPitch + shift) % 12, useFlats);
+
+    let newBass = "";
+    if (slashBass !== null) {
+      const bassLetter = slashBass.charAt(0);
+      const bassAcc = slashBass.substring(1);
+      const bassPitch = noteToPitchClass(bassLetter, bassAcc);
+      if (bassPitch === null) return null;
+      newBass = "/" + pitchClassToNote((bassPitch + shift) % 12, useFlats);
+    }
+
+    return newRoot + quality + newBass;
+  }
+
+  function transposeSingleChordToken(token, shift, useFlats) {
+    if (!token) return token;
+    if (token.length >= 3 && token.startsWith("(") && token.endsWith(")")) {
+      const inner = token.substring(1, token.length - 1);
+      if (inner.indexOf("(") === -1 && inner.indexOf(")") === -1) {
+        const transposedInner = transposeCoreChord(inner, shift, useFlats);
+        if (transposedInner !== null) {
+          return "(" + transposedInner + ")";
+        }
+      }
+    }
+    const transposed = transposeCoreChord(token, shift, useFlats);
+    return transposed !== null ? transposed : token;
+  }
+
+  function transposeBracketContent(content, semitones, useFlats) {
+    const shift = normalizeSemitones(semitones);
+    if (shift === 0 || !content) return content;
+
+    const parts = content.split(tokenSplitRegex);
+    let out = "";
+    for (let i = 0; i < parts.length; i++) {
+      const part = parts[i];
+      if (!part) continue;
+      if (i % 2 === 1) {
+        // Delimiter captured by tokenSplitRegex
+        out += part;
+      } else {
+        out += transposeSingleChordToken(part, shift, useFlats);
+      }
+    }
+    return out;
+  }
+
+  return {
+    majorKeyNames,
+    minorKeyNames,
+    normalizeSemitones,
+    parseKey,
+    transposeKeyName,
+    shouldUseFlatsForKey,
+    shortestSignedSemitones,
+    semitonesToPitchMultiplier,
+    resolveAudioPitchSemitones,
+    transposeBracketContent
+  };
+})();
+
+if (typeof window !== "undefined") {
+  window.SongbookTransposer = SongbookTransposer;
+}
+
+(function () {
+  let audioCtx = null;
+  let mediaSourceNode = null;
+  let pitchWorkletNode = null;
+  let scriptFallbackNode = null;
+  let fallbackEngine = null;
+  let graphInitPromise = null;
+  let desiredSemitones = 0;
+  let resumeListenersAttached = false;
+
+  function resolveWorkletScriptUrl() {
+    const scriptTag = document.querySelector('script[src*="pitch-shifter-worklet.js"]');
+    if (scriptTag && scriptTag.src) {
+      return scriptTag.src;
+    }
+    return "/songbook/pitch-shifter-worklet.js";
+  }
+
+  function resumeAudioContextIfNeeded() {
+    if (audioCtx && audioCtx.state === "suspended") {
+      audioCtx.resume().catch(() => {});
+    }
+  }
+
+  function attachContextResumeListeners(audioEl) {
+    if (resumeListenersAttached) return;
+    resumeListenersAttached = true;
+
+    if (audioEl) {
+      audioEl.addEventListener("play", resumeAudioContextIfNeeded);
+      audioEl.addEventListener("playing", resumeAudioContextIfNeeded);
+    }
+    ["click", "keydown", "pointerdown", "touchstart", "change"].forEach((evt) => {
+      document.addEventListener(evt, resumeAudioContextIfNeeded, { passive: true });
+    });
+  }
+
+  function pushSemitonesToActiveNode(semitones) {
+    if (pitchWorkletNode) {
+      pitchWorkletNode.port.postMessage({ type: "setSemitones", semitones });
+    } else if (fallbackEngine) {
+      fallbackEngine.setSemitones(semitones);
+    }
+  }
+
+  function ensurePitchGraphInitialized(audioEl) {
+    if (!audioEl) return Promise.resolve(false);
+    if (graphInitPromise) {
+      resumeAudioContextIfNeeded();
+      return graphInitPromise;
+    }
+
+    const AudioContextCtor = window.AudioContext || window.webkitAudioContext;
+    if (!AudioContextCtor) {
+      console.warn("Web Audio API not supported; inline pitch shifting unavailable.");
+      return Promise.resolve(false);
+    }
+
+    graphInitPromise = (async () => {
+      try {
+        audioCtx = new AudioContextCtor();
+        attachContextResumeListeners(audioEl);
+        resumeAudioContextIfNeeded();
+
+        let useWorklet = false;
+        if (audioCtx.audioWorklet && typeof AudioWorkletNode !== "undefined") {
+          try {
+            await audioCtx.audioWorklet.addModule(resolveWorkletScriptUrl());
+            useWorklet = true;
+          } catch (workletErr) {
+            console.warn("AudioWorklet unavailable, falling back to ScriptProcessor:", workletErr);
+          }
+        }
+
+        // Create MediaElementSource synchronously right when connecting destination
+        mediaSourceNode = audioCtx.createMediaElementSource(audioEl);
+
+        if (useWorklet) {
+          pitchWorkletNode = new AudioWorkletNode(audioCtx, "songbook-pitch-shifter", {
+            numberOfInputs: 1,
+            numberOfOutputs: 1,
+            outputChannelCount: [2],
+            processorOptions: { semitones: desiredSemitones }
+          });
+          mediaSourceNode.connect(pitchWorkletNode);
+          pitchWorkletNode.connect(audioCtx.destination);
+        } else if (
+          typeof window.WsolaPitchShifterEngine === "function" &&
+          typeof audioCtx.createScriptProcessor === "function"
+        ) {
+          fallbackEngine = new window.WsolaPitchShifterEngine(audioCtx.sampleRate);
+          fallbackEngine.setSemitones(desiredSemitones);
+          fallbackEngine.currentPitch = fallbackEngine.targetPitch;
+
+          scriptFallbackNode = audioCtx.createScriptProcessor(1024, 2, 2);
+          scriptFallbackNode.onaudioprocess = function (audioEvent) {
+            const inBuf = audioEvent.inputBuffer;
+            const outBuf = audioEvent.outputBuffer;
+            const inL = inBuf.numberOfChannels > 0 ? inBuf.getChannelData(0) : null;
+            const inR = inBuf.numberOfChannels > 1 ? inBuf.getChannelData(1) : inL;
+            const outL = outBuf.getChannelData(0);
+            const outR = outBuf.numberOfChannels > 1 ? outBuf.getChannelData(1) : null;
+            fallbackEngine.processBlock(inL, inR, outL, outR, outBuf.length);
+          };
+          mediaSourceNode.connect(scriptFallbackNode);
+          scriptFallbackNode.connect(audioCtx.destination);
+        } else {
+          // Safe passthrough if neither DSP processor could be created
+          mediaSourceNode.connect(audioCtx.destination);
+          return false;
+        }
+
+        pushSemitonesToActiveNode(desiredSemitones);
+        resumeAudioContextIfNeeded();
+        return true;
+      } catch (err) {
+        console.error("Failed to initialize inline audio pitch shifter:", err);
+        if (mediaSourceNode && audioCtx) {
+          try {
+            mediaSourceNode.connect(audioCtx.destination);
+          } catch (_) {}
+        }
+        return false;
+      }
+    })();
+
+    return graphInitPromise;
+  }
+
+  function setAudioPitchSemitones(audioEl, semitones) {
+    desiredSemitones = semitones;
+    if (!audioEl) return;
+
+    // Preserve native zero-overhead audio path until non-zero pitch shift is requested
+    if (semitones === 0 && !graphInitPromise) {
+      return;
+    }
+
+    if (pitchWorkletNode || fallbackEngine) {
+      pushSemitonesToActiveNode(semitones);
+      resumeAudioContextIfNeeded();
+    } else {
+      ensurePitchGraphInitialized(audioEl);
+    }
+  }
+
+  function syncUrlWithKeySelection(keySelect, shift, targetKeyName) {
+    try {
+      const url = new URL(window.location.href);
+      url.searchParams.delete("url");
+      if (shift === 0) {
+        url.searchParams.delete("key");
+        url.searchParams.delete("transpose");
+      } else if (targetKeyName && SongbookTransposer.parseKey(targetKeyName)) {
+        url.searchParams.set("key", targetKeyName);
+        url.searchParams.delete("transpose");
+      } else {
+        url.searchParams.set("transpose", String(SongbookTransposer.shortestSignedSemitones(shift)));
+        url.searchParams.delete("key");
+      }
+
+      const nextRel = url.pathname + (url.search ? url.search : "");
+      window.history.replaceState(null, "", nextRel);
+
+      if (window.self !== window.top) {
+        let parentPath = nextRel.replace("/songbook/", "/songs/");
+        if (parentPath === nextRel && nextRel.includes("webchord.cgi")) {
+          parentPath = "/songs" + nextRel;
+        }
+        window.top.history.replaceState(null, "", parentPath);
+      }
+    } catch (_) {
+      // Ignore cross-origin history errors
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    const keySelect = document.getElementById("key-select");
+    if (!keySelect) return;
+
+    const audioEl = document.getElementById("song_audio_player");
+    const baseKey = (keySelect.getAttribute("data-base-key") || "").trim();
+    const audioKey = (keySelect.getAttribute("data-audio-key") || "").trim();
+    const parsedBase = SongbookTransposer.parseKey(baseKey);
+    const origOption = keySelect.querySelector('option[value="0"]');
+    const origBaseLabel = origOption
+      ? origOption.getAttribute("data-key-name") || baseKey || "Unknown"
+      : baseKey || "Unknown";
+
+    function applyTransposition(rawDelta, options) {
+      const opts = options || {};
+      const shift = SongbookTransposer.normalizeSemitones(Number(rawDelta) || 0);
+      keySelect.value = String(shift);
+
+      const targetKey = parsedBase
+        ? (shift === 0 ? baseKey : SongbookTransposer.transposeKeyName(baseKey, shift))
+        : origBaseLabel;
+      const useFlats = parsedBase ? SongbookTransposer.shouldUseFlatsForKey(targetKey) : false;
+
+      // Update original option label so closed state stays compact ("D") while transposed menu shows "D (Original)"
+      if (origOption) {
+        origOption.textContent = shift === 0 ? origBaseLabel : origBaseLabel + " (Original)";
+      }
+      keySelect.classList.toggle("is-transposed", shift !== 0);
+
+      // Dynamically transpose all non-tab chord cells from their lossless original chord text
+      const chordCells = document.querySelectorAll("td[data-orig-chord]");
+      for (let i = 0; i < chordCells.length; i++) {
+        const td = chordCells[i];
+        const origChord = td.getAttribute("data-orig-chord") || "";
+        const transposed =
+          shift === 0
+            ? origChord
+            : SongbookTransposer.transposeBracketContent(origChord, shift, useFlats);
+        const formatted = transposed.replace(/ /g, "\u00A0");
+        const boldChild = td.querySelector("b");
+        if (boldChild) {
+          boldChild.textContent = formatted;
+        } else {
+          td.textContent = formatted;
+        }
+      }
+
+      if (typeof window.fitSongContent === "function") {
+        window.fitSongContent();
+      }
+
+      // Compute signed semitone offset relative to native audio key (supports {audiokey:...})
+      const audioPitchSemitones = SongbookTransposer.resolveAudioPitchSemitones(
+        baseKey,
+        audioKey,
+        shift
+      );
+      setAudioPitchSemitones(audioEl, audioPitchSemitones);
+
+      if (opts.updateUrl) {
+        syncUrlWithKeySelection(keySelect, shift, targetKey);
+      }
+
+      if (opts.announce && typeof showToast === "function") {
+        const signed = SongbookTransposer.shortestSignedSemitones(shift);
+        const signLabel = signed === 0 ? "Original" : signed > 0 ? "+" + signed : String(signed);
+        if (parsedBase) {
+          showToast("Key: " + targetKey + " (" + signLabel + ")");
+        } else {
+          showToast(signed === 0 ? "Pitch: Original" : "Pitch: " + signLabel + " semitones");
+        }
+      }
+    }
+
+    // Check URL query parameters (?key=... or ?transpose=...) or {audiokey:...} initial pitch shift
+    let initialDelta = 0;
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const urlKey = params.get("key");
+      const urlTranspose = params.get("transpose");
+      if (urlKey && parsedBase) {
+        const parsedUrlKey = SongbookTransposer.parseKey(urlKey);
+        if (parsedUrlKey) {
+          initialDelta = SongbookTransposer.normalizeSemitones(
+            parsedUrlKey.pitchClass - parsedBase.pitchClass
+          );
+        }
+      } else if (urlTranspose !== null && urlTranspose !== "" && !isNaN(Number(urlTranspose))) {
+        initialDelta = SongbookTransposer.normalizeSemitones(Math.round(Number(urlTranspose)));
+      }
+    } catch (_) {}
+
+    // Apply initial key/audio pitch state (essential when URL specifies ?key= or .pro has {audiokey:...})
+    const initialAudioPitch = SongbookTransposer.resolveAudioPitchSemitones(
+      baseKey,
+      audioKey,
+      initialDelta
+    );
+    if (initialDelta !== 0 || initialAudioPitch !== 0) {
+      applyTransposition(initialDelta, { updateUrl: false, announce: false });
+    }
+
+    keySelect.addEventListener("change", function () {
+      const selectedDelta = parseInt(this.value, 10) || 0;
+      applyTransposition(selectedDelta, { updateUrl: true, announce: true });
+      this.blur();
+    });
+  });
+})();
+
 
