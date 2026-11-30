@@ -2,6 +2,7 @@
 {subtitle:Beatles}
 {duration:5:13}
 {musicpath:Music/A Day in the Life.mp3}
+{key:G}
 
 [G] [Bm] [Em] [Em7] [C]
 
