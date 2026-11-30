@@ -233,6 +233,110 @@ sub get_all_songs {
 
 # ------------------------------------------------------------------
 
+my @MAJOR_KEY_NAMES = (
+  'C', 'Db', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'Ab', 'A', 'Bb', 'B'
+);
+my @MINOR_KEY_NAMES = (
+  'Cm', 'C#m', 'Dm', 'Ebm', 'Em', 'Fm', 'F#m', 'Gm', 'G#m', 'Am', 'Bbm', 'Bm'
+);
+
+sub note_to_pitch_class {
+  my ($letter, $acc) = @_;
+  return undef unless defined $letter;
+  my %naturals = (
+    C => 0,
+    D => 2,
+    E => 4,
+    F => 5,
+    G => 7,
+    A => 9,
+    B => 11,
+  );
+  my $u = uc ($letter);
+  return undef unless exists $naturals{$u};
+  my $offset = 0;
+  if (defined $acc && $acc ne '') {
+    if ($acc eq '#' || $acc eq "\x{266f}" || $acc eq "\xe2\x99\xaf") {
+      $offset = 1;
+    } elsif ($acc eq 'b' || $acc eq "\x{266d}" || $acc eq "\xe2\x99\xad") {
+      $offset = -1;
+    } else {
+      return undef;
+    }
+  }
+  return ($naturals{$u} + $offset + 12) % 12;
+}    # note_to_pitch_class
+
+sub parse_key {
+  my ($raw_key) = @_;
+  return undef unless defined $raw_key;
+  my $trimmed = trim ($raw_key);
+  return undef if $trimmed eq '';
+  if ($trimmed =~ /^([A-Ga-g])([#b]?)\s*(m|min|minor|mi|-|maj|major)?$/) {
+    my ($letter, $acc, $mode) = ($1, $2 // '', lc ($3 // ''));
+    my $pc = note_to_pitch_class ($letter, $acc);
+    return undef unless defined $pc;
+    my $is_minor = (
+         $mode eq 'm'
+      || $mode eq 'min'
+      || $mode eq 'minor'
+      || $mode eq 'mi'
+      || $mode eq '-'
+    ) ? 1 : 0;
+    return {pitch_class => $pc, is_minor => $is_minor};
+  }
+  return undef;
+}    # parse_key
+
+sub infer_key_from_chopro {
+  my ($chopro_content) = @_;
+  return '' unless defined $chopro_content;
+  my $in_tab = 0;
+  for my $line (split /\r?\n/, $chopro_content) {
+    if ($line =~ /^\s*\{\s*(sot|start_of_tab)\s*\}/i) {
+      $in_tab = 1;
+      next;
+    } elsif ($line =~ /^\s*\{\s*(eot|end_of_tab)\s*\}/i) {
+      $in_tab = 0;
+      next;
+    }
+    next if $in_tab;
+    next if $line =~ /^\s*\{.*\}\s*$/;
+    next if $line =~ /^\s*#/;
+
+    while ($line =~ /\[([^\]]+)\]/g) {
+      my $bracket = $1;
+      for my $cand (split /(?:\s+|[|,])+/, $bracket) {
+        next if $cand eq '';
+        my $unwrapped = $cand;
+        if (length ($unwrapped) >= 3 && $unwrapped =~ /^\(([^()]+)\)$/) {
+          $unwrapped = $1;
+        }
+        my $main_part = $unwrapped;
+        if ($main_part =~ m{^(.*)/([A-G][#b]?)$}) {
+          $main_part = $1;
+        }
+        next unless $main_part =~ /^([A-G])([#b]?)(.*)$/;
+        my ($root_letter, $root_acc, $quality) = ($1, $2 // '', $3 // '');
+        next
+          unless $quality eq ''
+          || $quality =~ /^(?:maj|min|m|M|dim|aug|sus|add|no|[0-9+\-*\/()b#])+$/;
+        next unless defined note_to_pitch_class ($root_letter, $root_acc);
+        my $is_minor = 0;
+        if ( $quality ne ''
+          && $quality !~ /^(?:maj)/i
+          && $quality !~ /^M/
+          && ($quality =~ /^m/ || $quality =~ /^min/i || $quality =~ /^-/))
+        {
+          $is_minor = 1;
+        }
+        return $root_letter . $root_acc . ($is_minor ? 'm' : '');
+      }
+    }
+  }
+  return '';
+}    # infer_key_from_chopro
+
 # Takes ChordPro content string and the original filepath
 # Returns a list: ($metadata_hashref, $html_string)
 sub chopro2html {
@@ -252,8 +356,17 @@ sub chopro2html {
   if ($chopro_content =~ /^\{(?:st|subtitle):\s*(.+?)\s*\}/mi) {
     $meta{artist} = trim ($1);
   }
-  if ($chopro_content =~ /^\{key:\s*(.+?)\s*\}/mi) {
+  if ($chopro_content =~ /^\s*\{(?:key|k):\s*(.+?)\s*\}/mi) {
     $meta{key} = trim ($1);
+  }
+  if ($chopro_content =~ /^\s*\{(?:audiokey|audio_key):\s*(.+?)\s*\}/mi) {
+    $meta{audiokey} = trim ($1);
+  }
+  if (!defined $meta{key} || $meta{key} eq '' || !defined parse_key ($meta{key})) {
+    my $inferred_key = infer_key_from_chopro ($chopro_content);
+    if ($inferred_key ne '') {
+      $meta{key} = $inferred_key;
+    }
   }
   if ($chopro_content =~ /^\{capo:\s*(.+?)\s*\}/mi) {
     $meta{capo} = trim ($1);
@@ -274,7 +387,7 @@ sub chopro2html {
 
     # Check the *original* line content for metadata directives we want to hide.
     if ($original_line =~
-/^\s*\{(?:t|title|st|subtitle|duration|key|capo|musicpath|tuning|metronome):.*\}\s*$/i
+/^\s*\{(?:t|title|st|subtitle|duration|key|k|audiokey|audio_key|capo|musicpath|tuning|metronome):.*\}\s*$/i
       )
     {
       debug ("Skipping metadata directive: $original_line");
@@ -371,13 +484,22 @@ sub chopro2html {
 
           # *** Add bold tag if in chorus mode ***
           my $chord_content = $chords[$j];
+          my $orig_chord_attr = '';
+          if (!($mode & 2) && $chords[$j] ne '') {
+            my $decoded_chord = $chords[$j];
+            $decoded_chord =~ s/&nbsp;/ /g;
+            $decoded_chord = HTML::Entities::decode_entities ($decoded_chord);
+            $orig_chord_attr =
+              ' data-orig-chord="'
+              . HTML::Entities::encode_entities ($decoded_chord) . '"';
+          }
           if ($mode & 1) {    # Check if chorus bit is set
             $chord_content = "<b>$chord_content</b>";
           }
 
           # Added padding: 0
           $html_output .=
-"<td class=\"$cClasses[$mode]\" style='text-align: left; padding: 0 10px 0 0;'>$chord_content</td>\n";
+"<td class=\"$cClasses[$mode]\"$orig_chord_attr style='text-align: left; padding: 0 10px 0 0;'>$chord_content</td>\n";
         } ## end for (my $j = 0; $j < @chords...)
         $html_output .= "</tr>\n";
       } ## end if (@chords > 1 || ($chords...))
@@ -766,6 +888,9 @@ print $q->start_html (
       }
     ),
     qq{<script src="}
+      . $q->escapeHTML ('/songbook/pitch-shifter-worklet.js?v=' . time ())
+      . qq{"></script>},
+    qq{<script src="}
       . $q->escapeHTML ('/songbook/songbook.js?v=' . time ())
       . qq{"></script>},
     $setlist_js_block,    # Add the setlist JS block here
@@ -1034,11 +1159,11 @@ if (defined $setlist_name_param && $setlist_name_param ne '') {
 print qq{
 <div id="mobile-search-bar-top">
     <div style="position: relative;">
-        <input type="text" id="footer-song-search" placeholder="Search Song..." autocomplete="off">
+        <input type="text" id="footer-song-search" placeholder="Search Song..." data-bwignore="true" autocomplete="off">
         <div class="autocomplete-results"></div>
     </div>
     <form action="/songbook/search.php" method="get" style="margin: 0;">
-        <input type="text" name="q" placeholder="Search Title / Lyrics">
+        <input type="text" name="q" placeholder="Search Title / Lyrics" data-bwignore="true" autocomplete="off">
         <input type="hidden" name="type" value="lyrics">
     </form>
 </div>
@@ -1063,8 +1188,10 @@ document.addEventListener('DOMContentLoaded', function() {
                 tagName === 'input' || 
                 tagName === 'button' || 
                 tagName === 'select' || 
+                tagName === 'option' ||
                 tagName === 'textarea' ||
                 tagName === 'audio' ||
+                target.closest('#key-select') ||
                 target.closest('.mark-value') ||
                 target.closest('.mark-label') ||
                 target.closest('.mark-link') ||
@@ -1096,6 +1223,51 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 </script>
 };
+
+my $key_select_html = '';
+{
+  my $base_key    = $meta->{key}      // '';
+  my $audio_key   = $meta->{audiokey} // '';
+  my $parsed_base = parse_key ($base_key);
+  my @options_html;
+
+  if ($parsed_base) {
+    my $key_names_ref =
+      $parsed_base->{is_minor} ? \@MINOR_KEY_NAMES : \@MAJOR_KEY_NAMES;
+    for my $pc (0 .. 11) {
+      my $delta = ($pc - $parsed_base->{pitch_class} + 12) % 12;
+      my $key_label =
+        ($delta == 0 && $base_key ne '') ? $base_key : $key_names_ref->[$pc];
+      my $hint =
+          ($delta == 0) ? ''
+        : ($delta <= 6) ? " (+$delta)"
+        :                 " (" . ($delta - 12) . ")";
+      my $selected = ($delta == 0) ? ' selected="selected"' : '';
+      my $esc_key  = $q->escapeHTML ($key_label);
+      my $esc_disp = $q->escapeHTML ($key_label . $hint);
+      push @options_html,
+        qq{<option value="$delta" data-key-name="$esc_key"$selected>$esc_disp</option>};
+    }
+  } else {
+    my $fallback_label = $base_key ne '' ? $base_key : 'Unknown';
+    my $esc_fb         = $q->escapeHTML ($fallback_label);
+    push @options_html,
+      qq{<option value="0" data-key-name="$esc_fb" selected="selected">$esc_fb</option>};
+    for my $signed (1 .. 6, -5 .. -1) {
+      my $delta    = ($signed + 12) % 12;
+      my $sign_str = $signed > 0 ? "+$signed" : "$signed";
+      push @options_html,
+        qq{<option value="$delta" data-key-name="$sign_str st">$sign_str st</option>};
+    }
+  }
+
+  my $esc_base_key  = $q->escapeHTML ($base_key);
+  my $esc_audio_key = $q->escapeHTML ($audio_key);
+  $key_select_html =
+    qq{<select id="key-select" class="key-select" title="Change Key" aria-label="Song Key" data-base-key="$esc_base_key" data-audio-key="$esc_audio_key">}
+    . join ('', @options_html)
+    . qq{</select>};
+}
 
 print $q->table (
   {-id => 'heading'},
@@ -1183,10 +1355,7 @@ print $q->table (
           )
         ),
         $q->span ({-style => 'color: var(--header-text);'}, " | Key: "),
-        $q->span (
-          {-class => 'accent-text'},
-          $q->escapeHTML ($meta->{key} || 'Unknown')
-        ),
+        $key_select_html,
 
         # Capo Section - Only show if present and not 0
         ($meta->{capo} && $meta->{capo} ne '0')

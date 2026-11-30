@@ -542,6 +542,62 @@ h1 {
   text-decoration: none;
 }
 
+/* Inline Key Transpose Dropdown in Header */
+.key-select {
+  display: inline-block;
+  vertical-align: baseline;
+  padding: 2px 8px;
+  margin: 0 2px;
+  border-radius: 8px;
+  border: 1px solid rgba(52, 168, 83, 0.65);
+  background-color: var(--input-bg);
+  color: #34A853;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: bold;
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.key-select:hover,
+.key-select:focus {
+  border-color: #34A853;
+  box-shadow: 0 0 0 2px rgba(52, 168, 83, 0.2);
+}
+
+.key-select.is-transposed {
+  color: var(--accent-color);
+  border-color: var(--accent-color);
+}
+
+.key-select.is-transposed:hover,
+.key-select.is-transposed:focus {
+  box-shadow: 0 0 0 2px rgba(251, 188, 5, 0.25);
+}
+
+.key-select option {
+  background-color: var(--input-bg);
+  color: var(--input-text);
+  font-weight: normal;
+}
+
+[data-theme="light"] .key-select {
+  background-color: #ffffff;
+  color: #1e8e3e;
+  border-color: rgba(30, 142, 62, 0.55);
+}
+
+[data-theme="light"] .key-select.is-transposed {
+  color: var(--accent-color);
+  border-color: var(--accent-color);
+}
+
+[data-theme="light"] .key-select option {
+  background-color: #ffffff;
+  color: #121212;
+}
+
 /* Specific Header Title Override */
 #heading h2,
 #heading h2 a {
