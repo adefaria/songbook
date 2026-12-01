@@ -1107,6 +1107,14 @@ if ($audio_player) {
       -align => 'center',
       -style => 'margin-top: 5px; color: var(--text-color); margin-bottom: 0;'
     },
+    '<select id="playback-speed" class="speed-select" title="Playback Speed">'
+      . '<option value="1">1.0x</option>'
+      . '<option value="0.9">0.9x</option>'
+      . '<option value="0.8">0.8x</option>'
+      . '<option value="0.7">0.7x</option>'
+      . '<option value="0.6">0.6x</option>'
+      . '<option value="0.5">0.5x</option>'
+      . '</select>&nbsp;&nbsp;',
     $q->a (
       {-id => 'btn-mark-a', -class => 'mark-link', -href => '#', -title => 'Set Mark A (A)'},
       $q->span ({-class => 'mark-label'}, "Mark A:")

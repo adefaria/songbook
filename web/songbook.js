@@ -575,6 +575,18 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
+  const speedSelect = document.getElementById("playback-speed");
+  if (speedSelect && song) {
+    const applySpeed = function () {
+      const rate = parseFloat(speedSelect.value) || 1.0;
+      song.playbackRate = rate;
+      if ("preservesPitch" in song) song.preservesPitch = true;
+    };
+    speedSelect.addEventListener("change", applySpeed);
+    song.addEventListener("loadedmetadata", applySpeed);
+    applySpeed();
+  }
+
   document.addEventListener("keydown", function (e) {
     if (!song) return; // Ensure song element is available
 
