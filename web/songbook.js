@@ -269,6 +269,9 @@ document.addEventListener("DOMContentLoaded", function () {
     clearInterval(interval); // Clear existing intervals to prevent duplicates
     interval = setInterval(loop, oneSec);
     startCastKeepalive();
+    if (typeof recordRecentSong === "function") {
+      recordRecentSong();
+    }
 
     // Scroll to A marker or top when play starts
     if (ascrollpoint !== 0) {
@@ -296,6 +299,9 @@ document.addEventListener("DOMContentLoaded", function () {
   // If the song is already playing due to autoplay when this script runs
   if (!song.paused) {
     startCastKeepalive();
+    if (typeof recordRecentSong === "function") {
+      recordRecentSong();
+    }
   }
 
   function formatSongbookTime(seconds) {
@@ -1837,5 +1843,151 @@ if (typeof window !== "undefined") {
     });
   });
 })();
+
+// --- Recently Played Songs (localStorage) ---
+const RECENT_SONGS_KEY = "songbook_recent_songs";
+const MAX_RECENT_SONGS = 9;
+
+function getRecentSongs() {
+  try {
+    const raw = localStorage.getItem(RECENT_SONGS_KEY);
+    const parsed = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed) ? parsed : [];
+  } catch (_) {
+    return [];
+  }
+}
+
+function saveRecentSongs(list) {
+  try {
+    localStorage.setItem(RECENT_SONGS_KEY, JSON.stringify(list));
+  } catch (_) {}
+}
+
+function recordRecentSong() {
+  const titleEl = document.querySelector("#heading h2 a") || document.querySelector("#heading h2");
+  const title = titleEl ? titleEl.textContent.trim() : document.title.trim();
+  if (!title) return;
+
+  const artistEl = document.querySelector('#heading a[href*="displayartist.php"]');
+  const artist = artistEl ? artistEl.textContent.trim() : "";
+
+  const keyEl = document.getElementById("key-select");
+  const key = keyEl
+    ? (keyEl.selectedOptions && keyEl.selectedOptions[0]
+        ? keyEl.selectedOptions[0].textContent.trim()
+        : keyEl.getAttribute("data-base-key") || "")
+    : "";
+
+  const params = new URLSearchParams(window.location.search);
+  const chordpro = params.get("chordpro") || "";
+  const id = chordpro || (window.location.pathname + window.location.search);
+  const url = window.location.pathname + window.location.search;
+
+  const recent = getRecentSongs().filter(item => (item.id || item.url) !== id);
+  recent.unshift({
+    id,
+    title,
+    artist,
+    key,
+    url,
+    playedAt: Date.now()
+  });
+
+  if (recent.length > MAX_RECENT_SONGS) {
+    recent.length = MAX_RECENT_SONGS;
+  }
+  saveRecentSongs(recent);
+}
+
+function formatRecentTime(timestamp) {
+  if (!timestamp) return "";
+  const diffSec = Math.max(0, Math.floor((Date.now() - timestamp) / 1000));
+  if (diffSec < 60) return "Played just now";
+  const diffMin = Math.floor(diffSec / 60);
+  if (diffMin < 60) return `Played ${diffMin}m ago`;
+  const diffHr = Math.floor(diffMin / 60);
+  if (diffHr < 24) return `Played ${diffHr}h ago`;
+  const diffDays = Math.floor(diffHr / 24);
+  if (diffDays === 1) return "Played yesterday";
+  if (diffDays < 7) return `Played ${diffDays}d ago`;
+  return "Played " + new Date(timestamp).toLocaleDateString();
+}
+
+function renderRecentSongs() {
+  const container = document.getElementById("recent-songs-list");
+  if (!container) return;
+
+  const clearBtn = document.getElementById("clear-recent-songs");
+  const songs = getRecentSongs();
+  container.innerHTML = "";
+
+  if (songs.length === 0) {
+    if (clearBtn) clearBtn.style.display = "none";
+    const empty = document.createElement("p");
+    empty.className = "recent-songs-empty";
+    empty.textContent = "No recently played songs yet. Play a song to see it here.";
+    container.appendChild(empty);
+    return;
+  }
+
+  if (clearBtn) clearBtn.style.display = "inline-flex";
+
+  songs.forEach(item => {
+    const card = document.createElement("div");
+    card.className = "song-card";
+
+    const titleDiv = document.createElement("div");
+    titleDiv.className = "song-card-title";
+    const titleLink = document.createElement("a");
+    titleLink.href = item.url;
+    titleLink.textContent = item.title;
+    titleDiv.appendChild(titleLink);
+    card.appendChild(titleDiv);
+
+    const metaDiv = document.createElement("div");
+    metaDiv.className = "song-card-meta";
+    if (item.artist) {
+      metaDiv.appendChild(document.createTextNode("by "));
+      const artistLink = document.createElement("a");
+      artistLink.href = "displayartist.php?artist=" + encodeURIComponent(item.artist);
+      artistLink.textContent = item.artist;
+      metaDiv.appendChild(artistLink);
+    }
+    if (item.key) {
+      metaDiv.appendChild(document.createTextNode((item.artist ? " | " : "") + "Key: " + item.key));
+    }
+    if (metaDiv.childNodes.length > 0) {
+      card.appendChild(metaDiv);
+    }
+
+    const timeText = formatRecentTime(item.playedAt);
+    if (timeText) {
+      const timeDiv = document.createElement("div");
+      timeDiv.className = "song-card-lyrics";
+      timeDiv.textContent = timeText;
+      card.appendChild(timeDiv);
+    }
+
+    container.appendChild(card);
+  });
+}
+
+document.addEventListener("DOMContentLoaded", function () {
+  const container = document.getElementById("recent-songs-list");
+  if (!container) return;
+
+  renderRecentSongs();
+
+  const clearBtn = document.getElementById("clear-recent-songs");
+  if (clearBtn) {
+    clearBtn.addEventListener("click", function () {
+      try {
+        localStorage.removeItem(RECENT_SONGS_KEY);
+      } catch (_) {}
+      renderRecentSongs();
+    });
+  }
+});
 
 

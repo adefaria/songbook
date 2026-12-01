@@ -1051,7 +1051,7 @@ if ($title) {
 } ## end if ($title)
 my $audio_player = '';
 if ($audio_source) {
-  my $style_attr = 'padding:0; margin:0; width: 70%; vertical-align: middle;';
+  my $style_attr = 'padding:0; margin:0; width: 95%; vertical-align: middle;';
 
   my $download_link = $q->a ({
       -id       => 'download-link',
@@ -1107,14 +1107,6 @@ if ($audio_player) {
       -align => 'center',
       -style => 'margin-top: 5px; color: var(--text-color); margin-bottom: 0;'
     },
-    '<select id="playback-speed" class="speed-select" title="Playback Speed">'
-      . '<option value="1">1.0x</option>'
-      . '<option value="0.9">0.9x</option>'
-      . '<option value="0.8">0.8x</option>'
-      . '<option value="0.7">0.7x</option>'
-      . '<option value="0.6">0.6x</option>'
-      . '<option value="0.5">0.5x</option>'
-      . '</select>&nbsp;&nbsp;',
     $q->a (
       {-id => 'btn-mark-a', -class => 'mark-link', -href => '#', -title => 'Set Mark A (A)'},
       $q->span ({-class => 'mark-label'}, "Mark A:")
@@ -1135,7 +1127,21 @@ if ($audio_player) {
       $q->span ({-class => 'not-set'}, "not set")
     ),
     '&nbsp;&nbsp;',
-    '<button type="button" id="clear-loop" class="clear-btn" title="Clear A-B Loop (C)">Clear</button>'
+    '<button type="button" id="clear-loop" class="clear-btn" title="Clear A-B Loop (C)" aria-label="Clear A-B Loop"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>'
+    )
+    . $q->p ({
+      -align => 'center',
+      -style => 'margin-top: 5px; color: var(--text-color); margin-bottom: 0;'
+    },
+    '<label for="playback-speed" class="mark-label">Playback Speed:</label> ',
+    '<select id="playback-speed" class="speed-select" title="Playback Speed">'
+      . '<option value="1">1.0x</option>'
+      . '<option value="0.9">0.9x</option>'
+      . '<option value="0.8">0.8x</option>'
+      . '<option value="0.7">0.7x</option>'
+      . '<option value="0.6">0.6x</option>'
+      . '<option value="0.5">0.5x</option>'
+      . '</select>'
     );
 } ## end if ($audio_player)
 
@@ -1324,7 +1330,7 @@ print $q->table (
     # Cell 2: Title and Links (Merged center)
     $q->td ({
         -align => 'center',
-        -width => '60%',
+        -width => '55%',
       },
       $q->h1 (
         $q->a ({
@@ -1377,7 +1383,7 @@ print $q->table (
 
     # Cell 3: Audio Player / Marks
     $q->td (
-      {-align => 'center', -width => '30%', -valign => 'middle'},
+      {-align => 'center', -width => '35%', -valign => 'middle'},
 
       # Set line and icons (centered above audio player)
       $q->div ({

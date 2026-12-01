@@ -142,7 +142,16 @@
 
     </div>
 
+    <!-- Recently Played Songs -->
+    <div id="recent-songs-section">
+      <div class="recent-songs-header">
+        <h2>Recently Played</h2>
+        <button type="button" id="clear-recent-songs" class="btn recent-clear-btn" title="Clear recently played history" style="display: none;">Clear</button>
+      </div>
+      <div id="recent-songs-list" class="song-list-container"></div>
+    </div>
 
+  </div>
 
 </body>
 
