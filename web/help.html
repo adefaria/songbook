@@ -77,19 +77,26 @@
       margin: 15px 0;
     }
 
-    kbd {
+    kbd, code {
       background-color: var(--bg-color);
       border: 1px solid var(--border-color);
       border-radius: 4px;
-      box-shadow: 0 1px 1px rgba(0, 0, 0, 0.15);
       color: var(--text-color);
       display: inline-block;
       font-size: 0.85em;
-      font-family: inherit;
-      font-weight: 600;
       line-height: 1.2;
       padding: 2px 6px;
       white-space: nowrap;
+    }
+
+    kbd {
+      box-shadow: 0 1px 1px rgba(0, 0, 0, 0.15);
+      font-family: inherit;
+      font-weight: 600;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
 
     sup {
@@ -159,35 +166,35 @@
 <body>
 
   <header>
-    <h1><a href="/songs" target="_top" style="text-decoration: none; color: inherit;">Songbook</a></h1>
-    <p class="subtitle">Quick Start User Guide & Explainer</p>
+    <h1><a href="/songs" target="_top" style="text-decoration: none; color: inherit;">Songbook 4.0</a></h1>
+    <p class="subtitle">User Guide &amp; Feature Reference</p>
   </header>
 
   <main>
     <section>
       <h2>Introduction</h2>
-      <p>The Songbook application (<a href="/songbook" target="_top">https://defaria.com/songbook</a>) is customized to present leadsheets and play audio dynamically. To navigate back to the main landing page of the Songbook at any time, you can click either the little music note in the top left<sup>1</sup> or the main "Songbook" title header<sup>2</sup>.</p>
+      <p>The Songbook application (<a href="/songbook" target="_top">https://defaria.com/songbook</a>) presents ChordPro lead sheets and plays synchronized audio dynamically. To return to the main landing page at any time, click the music note (<span class="accent">&#9835;</span>)<sup>1</sup> in the top-left corner or the main <span class="accent">Songbook</span> title header<sup>2</sup>. Songbook also automatically adapts to your system or parent-site light and dark theme preferences.</p>
     </section>
 
     <section>
-      <h2>Artist and Set Navigation</h2>
-      <p>The system provides two intuitive selection dropdowns to locate your music: one for <span class="accent">Artists</span><sup>3</sup> and one for <span class="accent">Sets</span><sup>4</sup>. </p>
-      <p>There is also an interactive <span class="accent">Search song title / lyrics</span><sup>6</sup> tool. This allows you to find songs by typing key terms present in the title or the body of the lyrics. There is no need to type the exact title; choosing a relatively unique keyword yields the best results. For example, searching for "love" will return too many matches, whereas a unique word like "breeze" is far more efficient. As you type, qualifying matches will immediately appear below the search bar.</p>
-      
+      <h2>Main Landing Page &amp; Recently Played</h2>
+      <p>From the main page you can browse by <span class="accent">Artists</span><sup>3</sup> or <span class="accent">Sets</span><sup>4</sup> using the dropdown menus, or create a new setlist with the <span class="accent">+ New Set</span><sup>5</sup> button.</p>
+      <p>Below the navigation bar, the <span class="accent">Recently Played</span><sup>6</sup> section displays a card list of up to 9 recently played songs (saved in your browser). Each card shows the song title, artist, key, and when it was last played, so you can jump straight back into what you were practicing. Use the <span class="accent">Clear</span> button in the section header to reset your history at any time.</p>
+
       <div class="image-container">
-        <!-- If Image1.png is uploaded to this directory, it will display here automatically -->
-        <img src="Image1.png" alt="Search and Autocomplete Interface" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+        <img src="Image1.png" alt="Main Landing Page and Recently Played" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
         <div class="image-placeholder" style="display:none;">
           <svg width="48" height="48" viewBox="0 0 24 24"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 5H5l3.5-4.5z"/></svg>
-          <div>[Screenshot Placeholder: Image1.png - Autocomplete List for "breeze"]</div>
+          <div>[Screenshot Placeholder: Image1.png - Main Landing Page &amp; Recently Played]</div>
         </div>
       </div>
     </section>
 
     <section>
-      <h2>Omni Search Cards</h2>
-      <p>Located on the left is the <span class="accent">Omni Search</span><sup>5</sup> box. The Omni Search scans multiple criteria at once, querying for individual songs<sup>2</sup> as well as artists<sup>1</sup>, and organizing the findings into clean cards for your selection. The song titles<sup>3</sup> and artist profiles<sup>4</sup> are mapped with links for immediate navigation.</p>
-      
+      <h2>Search &amp; Omni Search Cards</h2>
+      <p>The interactive <span class="accent">Search song title / lyrics</span> bar lets you find songs by typing keywords from either the title or the lyrics. Choosing a distinctive word (such as "breeze" rather than "love") narrows results quickly—matching songs appear immediately in an autocomplete dropdown as you type.</p>
+      <p>The <span class="accent">Omni Search</span> box scans both songs<sup>2</sup> and artists<sup>1</sup> at once, organizing matches into cards with direct links to song lead sheets<sup>3</sup> and artist pages<sup>4</sup>.</p>
+
       <div class="image-container">
         <img src="Image2.png" alt="Omni Search Cards" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
         <div class="image-placeholder" style="display:none;">
@@ -198,53 +205,70 @@
     </section>
 
     <section>
-      <h2>Setlist Player</h2>
-      <p>Once you select an Artist or a Set (e.g. Set &rarr; <span class="accent">RRSet1</span>), the setlist details will load. The interface lists all songs included in the set along with their key signature and capo settings. </p>
-      <p>Selecting any song title<sup>1</sup> will open the song player page. While in setlist mode, the system automatically advances to the next song in the set list once the current track completes. The footer display also shows the calculated total duration<sup>2</sup> of the entire set list.</p>
-      
+      <h2>Setlists, Autoplay &amp; Setlist Editor</h2>
+      <p>Selecting a set from the <span class="accent">Sets</span> dropdown opens the setlist view, displaying every song<sup>1</sup> in the set along with its key signature, capo setting, and track duration<sup>2</sup>.</p>
+      <p>Opening a song from a setlist enables <span class="accent">Previous</span> and <span class="accent">Next</span> navigation links around the song title. Use the <span class="accent">Autoplay</span> checkbox in the top-left header (under the music note) to control whether playback automatically advances to the next song in the setlist when the current track finishes.</p>
+
       <div class="image-container">
         <img src="Image3.png" alt="Setlist View" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
         <div class="image-placeholder" style="display:none;">
           <svg width="48" height="48" viewBox="0 0 24 24"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 5H5l3.5-4.5z"/></svg>
-          <div>[Screenshot Placeholder: Image3.png - Set List Table & Navigation]</div>
+          <div>[Screenshot Placeholder: Image3.png - Set List Table &amp; Navigation]</div>
+        </div>
+      </div>
+
+      <p>To create or modify a setlist, click <span class="accent">+ New Set</span> on the main page (or <span class="accent">Edit Set List</span> on a set page) to open the <span class="accent">Setlist Editor</span>, where you can search and add songs<sup>1</sup>, reorder tracks via drag-and-drop<sup>2</sup>, remove entries, and click <span class="accent">Save Set List</span><sup>3</sup>.</p>
+
+      <div class="image-container">
+        <img src="Image6.png" alt="Setlist Editor" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+        <div class="image-placeholder" style="display:none;">
+          <svg width="48" height="48" viewBox="0 0 24 24"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 5H5l3.5-4.5z"/></svg>
+          <div>[Screenshot Placeholder: Image6.png - Setlist Editor]</div>
         </div>
       </div>
     </section>
 
     <section>
-      <h2>Song Player & Controls</h2>
-      <p>The song page renders lyrics and chord symbols (when available) in a clean, readable two-column layout. When you load a song from a setlist, the page activates supplementary navigation controls:</p>
+      <h2>Song Player &amp; Controls</h2>
+      <p>The song page renders lyrics and chord symbols in a responsive two-column layout. In the header, you can toggle <span class="accent">Autoplay</span><sup>1</sup>, click the <span class="accent">Song Title</span><sup>3</sup> to view the raw ChordPro source file, or change the <span class="accent">Key</span><sup>5</sup> dropdown.</p>
       
       <div class="image-container">
         <img src="Image4.png" alt="Song Playback View" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
         <div class="image-placeholder" style="display:none;">
           <svg width="48" height="48" viewBox="0 0 24 24"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 5H5l3.5-4.5z"/></svg>
-          <div>[Screenshot Placeholder: Image4.png - Chords & Lyrics Display Page]</div>
+          <div>[Screenshot Placeholder: Image4.png - Chords &amp; Lyrics Display Page]</div>
         </div>
       </div>
 
-      <p>Navigation options include:</p>
-      <ul>
-        <li><span class="accent">Previous Song</span><sup>1</sup></li>
-        <li><span class="accent">Song Title Link</span><sup>2</sup> (reveals the raw text files)</li>
-        <li><span class="accent">Next Song</span><sup>3</sup> (supports uninterrupted rehearsing)</li>
-      </ul>
-
-      <p>The top-right corner displays the custom media player<sup>4</sup>. It is equipped with quick utility controls: the download icon (down-arrow)<sup>5</sup> saves the MP3 locally, the share icon<sup>6</sup> copies a direct URL of the song page, and the question mark (?) icon<sup>7</sup> displays the modal containing keyboard shortcut mappings.</p>
+      <p>The top-right area houses the expanded <span class="accent">Audio Player</span><sup>6</sup>, utility icons<sup>7</sup> (<span class="accent">Download &#11015;</span>, <span class="accent">Copy Link &#128279;</span>, and <span class="accent">Keyboard Shortcuts ?</span>), <span class="accent">Mark A / Mark B</span><sup>8</sup> loop controls with the <span class="accent">&times;</span> clear icon<sup>9</sup>, and the <span class="accent">Playback Speed</span><sup>10</sup> selector.</p>
+      <p>While audio is playing, a subtle animated equalizer indicator also runs to keep Cast/Chromecast tab audio and video in sync.</p>
       
       <div class="image-container">
-        <img src="Image5.png" alt="Playback Control Details" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+        <img src="Image5.png" alt="Keyboard Shortcuts Overlay" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
         <div class="image-placeholder" style="display:none;">
           <svg width="48" height="48" viewBox="0 0 24 24"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 5H5l3.5-4.5z"/></svg>
-          <div>[Screenshot Placeholder: Image5.png - Audio Player Controls Detail]</div>
+          <div>[Screenshot Placeholder: Image5.png - Keyboard Shortcuts Overlay]</div>
         </div>
       </div>
     </section>
 
     <section>
-      <h2>Mark A &amp; B Loop Modifiers</h2>
-      <p>The <span class="accent">Mark A</span><sup>9</sup> and <span class="accent">Mark B</span> loop points are extremely useful for practicing. You can isolate any segment of a song to loop continuously during playback. To define loop limits during a song, simply type <kbd>a</kbd> on your keyboard to set the start marker and <kbd>b</kbd> to set the end marker. The player will instantly repeat the selection, helping you lock down challenging transitions.</p>
+      <h2>Key Transposition &amp; Playback Speed</h2>
+      <p>Use the <span class="accent">Key</span><sup>5</sup> dropdown in the song header to transpose all chord symbols in real time. When audio is available, Songbook simultaneously pitch-shifts the audio playback to match your selected key without altering the tempo. Transposed keys are reflected in the URL (<code>?key=...</code> or <code>?transpose=...</code>) so you can bookmark or share a specific key.</p>
+      <p>Below the A/B loop controls, the <span class="accent">Playback Speed</span><sup>10</sup> selector lets you slow down playback from <span class="accent">1.0x</span> down to <span class="accent">0.5x</span> while preserving pitch—ideal for learning fast solos or tricky chord changes.</p>
     </section>
+
+    <section>
+      <h2>Mark A &amp; Mark B Loop Controls</h2>
+      <p>The <span class="accent">Mark A</span> and <span class="accent">Mark B</span><sup>8</sup> loop controls let you isolate any section of a song and repeat it continuously during practice:</p>
+      <ul>
+        <li>Press <kbd>a</kbd> or click <span class="accent">Mark A:</span> to set or toggle the loop start point at the current playback position.</li>
+        <li>Press <kbd>b</kbd> or click <span class="accent">Mark B:</span> to set or toggle the loop end point.</li>
+        <li>Click either timestamp badge (<code>not set</code> or <code>M:SS</code>) to type in an exact time inline (e.g., <code>1:15</code> or <code>75</code>).</li>
+        <li>Press <kbd>c</kbd> or click the <span class="accent">&times;</span> clear icon<sup>9</sup> button after Mark B to clear both markers.</li>
+      </ul>
+    </section>
+
     <section>
       <h2>Keyboard Shortcuts</h2>
       <p>Songbook features single-key keyboard shortcuts for rapid rehearsal and playback control on the song page:</p>
@@ -254,8 +278,8 @@
         <li><kbd>&larr;</kbd> / <kbd>&rarr;</kbd> &ndash; <span class="accent">Rewind / Fast forward</span> by 10 seconds.</li>
         <li><kbd>1</kbd>&ndash;<kbd>9</kbd> &ndash; <span class="accent">Jump to 10%&ndash;90%</span> of the song (e.g. <kbd>1</kbd> starts at 10%, <kbd>5</kbd> at 50%, <kbd>9</kbd> at 90%).</li>
         <li><kbd>0</kbd> &ndash; <span class="accent">Restart from beginning (0%)</span>.</li>
-        <li><kbd>a</kbd> &ndash; <span class="accent">Set Mark A</span> loop start marker.</li>
-        <li><kbd>b</kbd> &ndash; <span class="accent">Set Mark B</span> loop end marker.</li>
+        <li><kbd>a</kbd> &ndash; <span class="accent">Set / Toggle Mark A</span> loop start marker.</li>
+        <li><kbd>b</kbd> &ndash; <span class="accent">Set / Toggle Mark B</span> loop end marker.</li>
         <li><kbd>c</kbd> &ndash; <span class="accent">Clear</span> the active A/B loop.</li>
         <li><kbd>d</kbd> &ndash; <span class="accent">Download</span> the song audio file.</li>
         <li><kbd>n</kbd> &ndash; Go to the <span class="accent">Next song</span> in the setlist.</li>
