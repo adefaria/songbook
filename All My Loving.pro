@@ -33,5 +33,3 @@ I'll write home every day
 And I'll send all my loving to you
 
 {c:Chorus}
-
-{musicpath:Music/Turn, Turn, Turn.mp3}
