@@ -205,19 +205,27 @@
     </section>
 
     <section>
-      <h2>Setlists, Autoplay &amp; Setlist Editor</h2>
-      <p>Selecting a set from the <span class="accent">Sets</span> dropdown opens the setlist view, displaying every song<sup>1</sup> in the set along with its key signature, capo setting, and track duration<sup>2</sup>.</p>
+      <h2>Setlists &amp; Autoplay</h2>
+      <p>Selecting a set from the <span class="accent">Sets</span> dropdown opens the setlist view, displaying every song<sup>1</sup> in the set along with its key signature, capo setting, track duration, and the calculated <span class="accent">Total Duration</span><sup>2</sup> at the bottom.</p>
       <p>Opening a song from a setlist enables <span class="accent">Previous</span> and <span class="accent">Next</span> navigation links around the song title. Use the <span class="accent">Autoplay</span> checkbox in the top-left header (under the music note) to control whether playback automatically advances to the next song in the setlist when the current track finishes.</p>
 
       <div class="image-container">
         <img src="Image3.png" alt="Setlist View" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
         <div class="image-placeholder" style="display:none;">
           <svg width="48" height="48" viewBox="0 0 24 24"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 5H5l3.5-4.5z"/></svg>
-          <div>[Screenshot Placeholder: Image3.png - Set List Table &amp; Navigation]</div>
+          <div>[Screenshot Placeholder: Image3.png - Set List Table &amp; Total Duration]</div>
         </div>
       </div>
+    </section>
 
-      <p>To create or modify a setlist, click <span class="accent">+ New Set</span> on the main page (or <span class="accent">Edit Set List</span> on a set page) to open the <span class="accent">Setlist Editor</span>, where you can search and add songs<sup>1</sup>, reorder tracks via drag-and-drop<sup>2</sup>, remove entries, and click <span class="accent">Save Set List</span><sup>3</sup>.</p>
+    <section>
+      <h2>Setlist Editor</h2>
+      <p>To create a new setlist or modify an existing one, click <span class="accent">+ New Set</span> on the main page or <span class="accent">Edit Set List</span> on a setlist page. The <span class="accent">Setlist Editor</span> lets you:</p>
+      <ul>
+        <li>Search songs by title or lyrics to add them to the set<sup>1</sup>.</li>
+        <li>Reorder tracks via drag-and-drop or remove individual songs<sup>2</sup> while watching the live song count and total duration update.</li>
+        <li>Click <span class="accent">Save Set List</span><sup>3</sup> to persist your changes (or print / delete the setlist).</li>
+      </ul>
 
       <div class="image-container">
         <img src="Image6.png" alt="Setlist Editor" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
@@ -230,7 +238,7 @@
 
     <section>
       <h2>Song Player &amp; Controls</h2>
-      <p>The song page renders lyrics and chord symbols in a responsive two-column layout. In the header, you can toggle <span class="accent">Autoplay</span><sup>1</sup>, click the <span class="accent">Song Title</span><sup>3</sup> to view the raw ChordPro source file, or change the <span class="accent">Key</span><sup>5</sup> dropdown.</p>
+      <p>The song page renders lyrics and chord symbols in a responsive two-column layout, with full playback, transposition, and navigation controls in the header:</p>
       
       <div class="image-container">
         <img src="Image4.png" alt="Song Playback View" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
@@ -240,8 +248,17 @@
         </div>
       </div>
 
-      <p>The top-right area houses the expanded <span class="accent">Audio Player</span><sup>6</sup>, utility icons<sup>7</sup> (<span class="accent">Download &#11015;</span>, <span class="accent">Copy Link &#128279;</span>, and <span class="accent">Keyboard Shortcuts ?</span>), <span class="accent">Mark A / Mark B</span><sup>8</sup> loop controls with the <span class="accent">&times;</span> clear icon<sup>9</sup>, and the <span class="accent">Playback Speed</span><sup>10</sup> selector.</p>
-      <p>While audio is playing, a subtle animated equalizer indicator also runs to keep Cast/Chromecast tab audio and video in sync.</p>
+      <ul>
+        <li><span class="accent">Autoplay</span><sup>1</sup> &ndash; Automatically advances to the next song in the setlist when playback ends.</li>
+        <li><span class="accent">Previous Song</span><sup>2</sup> (or <kbd>p</kbd>) / <span class="accent">Next Song</span><sup>4</sup> (or <kbd>n</kbd>) &ndash; Step backward or forward through the active setlist.</li>
+        <li><span class="accent">Song Title</span><sup>3</sup> &ndash; Opens the raw ChordPro source file.</li>
+        <li><span class="accent">Key Transpose &amp; Audio Pitch Shift</span><sup>5</sup> &ndash; Transposes all chord symbols in real time and simultaneously pitch-shifts the audio playback to match without altering tempo.</li>
+        <li><span class="accent">Audio Player</span><sup>6</sup> &ndash; Expanded HTML5 audio player with play/pause, scrubbing, and volume controls.</li>
+        <li><span class="accent">Utility Icons</span><sup>7</sup> &ndash; <span class="accent">Download (&#11015;)</span> saves the audio file, <span class="accent">Copy Link (&#128279;)</span> copies the song URL (preserving any active key), and <span class="accent">?</span> opens the Keyboard Shortcuts modal.</li>
+        <li><span class="accent">Mark A &amp; Mark B</span><sup>8</sup> &amp; <span class="accent">Clear (&times;)</span><sup>9</sup> &ndash; Set, inline-edit, and clear A/B loop markers.</li>
+        <li><span class="accent">Playback Speed</span><sup>10</sup> &ndash; Slows playback from <span class="accent">1.0x</span> down to <span class="accent">0.5x</span> while preserving pitch.</li>
+      </ul>
+      <p>While audio is playing, a subtle animated equalizer indicator also runs in the bottom-right corner to keep Cast/Chromecast tab audio and video in sync.</p>
       
       <div class="image-container">
         <img src="Image5.png" alt="Keyboard Shortcuts Overlay" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
