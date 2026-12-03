@@ -1011,7 +1011,6 @@ print $q->start_html (
   ]
 );
 
-print qq{<div class="help-icon"><a href="/songs/help.html" target="_top" title="Help / User Guide">&#128735;</a></div>\n};
 
 my $home_link = $q->a (
   {-href => '/songbook'},
@@ -1037,7 +1036,8 @@ my $artist_link = $q->a ({
 );
 my $audio_source        = '';
 my $music_file_web_path = '';
-my $icons_html          = '';
+my $download_menu_item  = '';
+my $speed_menu_item     = '';
 
 # Check for music file using the potentially updated title
 if ($title) {
@@ -1053,51 +1053,63 @@ my $audio_player = '';
 if ($audio_source) {
   my $style_attr = 'padding:0; margin:0; width: 95%; vertical-align: middle;';
 
-  my $download_link = $q->a ({
-      -id       => 'download-link',
-      -href     => $music_file_web_path,
-      -download => '',
-      -class    => 'accent-text',
-      -style    =>
-'text-decoration: none; margin-left: 5px; font-size: 1.5em; vertical-align: middle;',
-      -title => 'Download Audio'
-    },
-    '&#11015;'
-  );    # Down arrow
+  $download_menu_item =
+    qq{<a id="download-link" href="$music_file_web_path" download="" class="audio-options-item audio-options-action" role="menuitem" title="Download Audio">}
+    . qq{<span class="audio-options-icon">&#11015;</span><span>Download Audio</span>}
+    . qq{</a>};
 
-  my $clipboard_icon = $q->span ({
-      -class => 'accent-text',
-      -style =>
-'color: #4285F4; cursor: pointer; margin-left: 10px; font-size: 1.0em; vertical-align: middle;',
-      -title   => 'Copy Link to Clipboard',
-      -onclick => "copyCurrentUrlToClipboard()"
-    },
-    '&#128279;'    # Link symbol
-  );
-
-  my $help_icon = $q->span ({
-      -class => 'accent-text',
-      -style =>
-'color: #4285F4; cursor: pointer; margin-left: 10px; font-size: 1.5em; vertical-align: middle;',
-      -title   => 'Keyboard Shortcuts',
-      -onclick =>
-"document.getElementById('helpUnderlay').classList.add('help-isVisible');"
-    },
-    '&#63;'        # Question mark
-  );
-
-  $icons_html = $q->span (
-    { -style => 'vertical-align: middle;' },
-    $download_link,
-    $clipboard_icon,
-    $help_icon
-  );
+  $speed_menu_item =
+    qq{<div class="audio-options-item audio-options-speed">}
+    . qq{<label for="playback-speed">Playback Speed</label>}
+    . qq{<select id="playback-speed" class="speed-select" title="Playback Speed">}
+    . qq{<option value="1">1.0x</option>}
+    . qq{<option value="0.9">0.9x</option>}
+    . qq{<option value="0.8">0.8x</option>}
+    . qq{<option value="0.7">0.7x</option>}
+    . qq{<option value="0.6">0.6x</option>}
+    . qq{<option value="0.5">0.5x</option>}
+    . qq{</select>}
+    . qq{</div>};
 
   $audio_player =
 qq{<audio id="song_audio_player" controls controlslist="nodownload noplaybackrate" style="$style_attr" data-next-song-url="$next_song_url_for_js">\n}
     . $audio_source
     . qq{\nYour browser does not support HTML5 Audio.\n</audio>};
 } ## end if ($audio_source)
+
+my $options_dropdown_html = qq{
+<div class="audio-options-dropdown">
+  <button type="button" id="audio-options-btn" class="audio-options-btn" aria-expanded="false" aria-haspopup="true" title="Player &amp; Page Options">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/>
+      <line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/>
+      <line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/>
+      <line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/>
+      <line x1="17" y1="16" x2="23" y2="16"/>
+    </svg>
+    <span>Options</span>
+    <span class="audio-options-caret" aria-hidden="true">&#9662;</span>
+  </button>
+  <div id="audio-options-menu" class="audio-options-menu" role="menu" hidden>
+    <label class="audio-options-item audio-options-toggle" for="autoplay_toggle">
+      <input type="checkbox" id="autoplay_toggle" name="autoplay_toggle">
+      <span>Autoplay</span>
+    </label>
+    $speed_menu_item
+    <div class="audio-options-divider"></div>
+    $download_menu_item
+    <button type="button" class="audio-options-item audio-options-action" role="menuitem" onclick="copyCurrentUrlToClipboard(); if (window.closeAudioOptionsMenu) window.closeAudioOptionsMenu();" title="Copy Link to Clipboard">
+      <span class="audio-options-icon">&#128279;</span><span>Copy Link</span>
+    </button>
+    <button type="button" class="audio-options-item audio-options-action" role="menuitem" onclick="document.getElementById('helpUnderlay').classList.add('help-isVisible'); if (window.closeAudioOptionsMenu) window.closeAudioOptionsMenu();" title="Keyboard Shortcuts">
+      <span class="audio-options-icon">&#63;</span><span>Keyboard Shortcuts</span>
+    </button>
+    <a href="/songs/help.html" target="_top" class="audio-options-item audio-options-action" role="menuitem" title="Help / User Guide">
+      <span class="audio-options-icon">&#128735;</span><span>Help / User Guide</span>
+    </a>
+  </div>
+</div>
+};
 
 # --- Build the content for the last cell (Audio/Marks) ---
 my $last_cell_content = $audio_player;
@@ -1128,20 +1140,6 @@ if ($audio_player) {
     ),
     '&nbsp;&nbsp;',
     '<button type="button" id="clear-loop" class="clear-btn" title="Clear A-B Loop (C)" aria-label="Clear A-B Loop"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>'
-    )
-    . $q->p ({
-      -align => 'center',
-      -style => 'margin-top: 5px; color: var(--text-color); margin-bottom: 0;'
-    },
-    '<label for="playback-speed" class="mark-label">Playback Speed:</label> ',
-    '<select id="playback-speed" class="speed-select" title="Playback Speed">'
-      . '<option value="1">1.0x</option>'
-      . '<option value="0.9">0.9x</option>'
-      . '<option value="0.8">0.8x</option>'
-      . '<option value="0.7">0.7x</option>'
-      . '<option value="0.6">0.6x</option>'
-      . '<option value="0.5">0.5x</option>'
-      . '</select>'
     );
 } ## end if ($audio_player)
 
@@ -1210,6 +1208,8 @@ document.addEventListener('DOMContentLoaded', function() {
                 target.closest('.mark-label') ||
                 target.closest('.mark-link') ||
                 target.closest('.clear-btn') ||
+                target.closest('.audio-options-dropdown') ||
+                (document.getElementById('audio-options-menu') && !document.getElementById('audio-options-menu').hidden) ||
                 target.closest('.autocomplete-results') ||
                 target.closest('#mobile-search-bar-top') ||
                 target.closest('footer') || /* Footer buttons */
@@ -1309,21 +1309,7 @@ print $q->table (
       $q->div ({
           -class => 'version-text',
         },
-        "4.0"
-      ),
-      $q->div ({
-        -style => 'margin-top: 5px; color: var(--text-color);'
-      },
-        $q->input ({
-          -type => 'checkbox',
-          -id => 'autoplay_toggle',
-          -name => 'autoplay_toggle',
-          -style => 'vertical-align: middle; cursor: pointer;'
-        }),
-        $q->label ({
-            -for => 'autoplay_toggle',
-            -style => 'cursor: pointer; margin-left: 4px; font-size: 0.9em; vertical-align: middle;'
-        }, "Autoplay")
+        "4.5"
       )
     ),
 
@@ -1385,12 +1371,12 @@ print $q->table (
     $q->td (
       {-align => 'center', -width => '35%', -valign => 'middle'},
 
-      # Set line and icons (centered above audio player)
+      # Set line and options dropdown (centered above audio player)
       $q->div ({
-          -style => 'font-size: 1.1em; margin: 0 0 10px 0; text-align: center; display: flex; align-items: center; justify-content: center; gap: 15px;'
+          -style => 'font-size: 1.1em; margin: 0 0 8px 0; text-align: center; display: flex; align-items: center; justify-content: center; gap: 15px;'
         },
         ($setlist_link_html_wrapped ? $setlist_link_html_wrapped : ''),
-        ($icons_html ? $icons_html : '')
+        $options_dropdown_html
       ),
       $last_cell_content
     )

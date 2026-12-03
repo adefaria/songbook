@@ -1367,6 +1367,39 @@ window.copyCurrentUrlToClipboard = function() {
   }
 };
 
+window.closeAudioOptionsMenu = function() {
+  const btn = document.getElementById("audio-options-btn");
+  const menu = document.getElementById("audio-options-menu");
+  if (menu) menu.hidden = true;
+  if (btn) btn.setAttribute("aria-expanded", "false");
+};
+
+document.addEventListener("DOMContentLoaded", function () {
+  const btn = document.getElementById("audio-options-btn");
+  const menu = document.getElementById("audio-options-menu");
+  if (!btn || !menu) return;
+
+  btn.addEventListener("click", function (e) {
+    e.stopPropagation();
+    const isOpen = !menu.hidden;
+    menu.hidden = isOpen;
+    btn.setAttribute("aria-expanded", String(!isOpen));
+  });
+
+  document.addEventListener("click", function (e) {
+    if (!menu.hidden && !e.target.closest(".audio-options-dropdown")) {
+      window.closeAudioOptionsMenu();
+    }
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && !menu.hidden) {
+      window.closeAudioOptionsMenu();
+      btn.focus();
+    }
+  });
+});
+
 // ============================================================================
 // Musical Key Transposition & Real-Time Inline Audio Pitch Shifting
 // (Matches OpenSongBook ChordTransposer & AudioPitch behavior)
