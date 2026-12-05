@@ -2,7 +2,7 @@
 {subtitle:Big and Rich}
 {duration:3:21}
 {musicpath:Music/Save a Horse.mp3}
-{key:Em}
+{key:E}
 
 DUM-DE-DE-DUM, DE-DE-DUM-DE-DE-DUM, DE-DAA-DAAAAA
 DUM-DE-DE-DUM, DE-DE-DUM-DE-DE-DUM, DE-DAA-DAA-DAA-DAA-DAAAA!
@@ -23,7 +23,7 @@ Riding up and down Broadway
 on my old stud Leroy
 And the girls say
 Save a horse, ride a cowboy.
-Everybody says
+Everybody sayscat
 Save a horse, Ride a cowboy
 
 Well I don't give a dang about nothing

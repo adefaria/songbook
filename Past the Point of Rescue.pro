@@ -2,7 +2,7 @@
 {subtitle:Hal Ketchum}
 {duration:3:47}
 {musicpath:Music/Passed the Point of Rescue.mp3}
-{key:Fm}
+{key:Eb}
 
 Last night I dreamed you were back again
 Larger than life again, holding me tight again

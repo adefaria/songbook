@@ -2,7 +2,7 @@
 {subtitle:Luke Bryan}
 {duration:4:21}
 {musicpath:Music/Country Girl.mp3}
-{key:E}
+{key:Em}
 
 Hey girl, go on now
 You know you've got everybody lookin'

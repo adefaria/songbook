@@ -1,8 +1,8 @@
 {title:Suspicious Minds}
-{subtitle:Dwight Yoakam cover}
+{subtitle:Dwight Yoakam}
 {duration:3:34}
 {musicpath:Music/Suspicious Minds.mp3}
-{key:F}
+{key:G}
 
 We're caught in a trap
 I can't walk out
