@@ -2,7 +2,7 @@
 {subtitle:Vince Gill}
 {duration:3:41}
 {musicpath:Music/Whenever You Come Around.mp3}
-{key:B}
+{key:A}
 
 The face of an angel, pretty eyes that shine
 I lie awake at night wishing you were mine
