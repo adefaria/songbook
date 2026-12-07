@@ -1306,7 +1306,19 @@ html.scroll-enabled {
   font-size: 0.95rem;
 }
 
-.setlist-table a,
+.setlist-table a {
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: var(--link-color);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.setlist-table a:hover {
+  color: #4285F4;
+  text-decoration: none;
+}
+
 .item-title-link {
   flex-grow: 1;
   font-size: 1.05rem;
@@ -1319,7 +1331,6 @@ html.scroll-enabled {
   text-overflow: ellipsis;
 }
 
-.setlist-table a:hover,
 .item-title-link:hover {
   color: #4285F4 !important;
   text-decoration: none !important;
