@@ -352,7 +352,6 @@ switch ($action) {
                         'rel_path' => $resolved,
                         'size' => filesize($full),
                         'mtime_ms' => (int)(filemtime($full) * 1000),
-                        'md5' => md5_file($full) ?: '',
                     ];
                 }
             }
