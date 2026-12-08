@@ -135,6 +135,65 @@ function ensureUpstreamCachedAudio(string $musicRoot, string $upstreamUrl, strin
     return is_file($full) ? $rel : null;
 }
 
+function collectReferencedAudioStems(string $songbookRoot, array $excludedDirs): array {
+    $files = listSongbookFiles($songbookRoot, $excludedDirs, ['pro']);
+    $stems = [];
+    foreach ($files as $entry) {
+        if ($entry['is_dir']) {
+            continue;
+        }
+        $content = @file_get_contents($songbookRoot . '/' . $entry['path']);
+        if ($content === false) {
+            continue;
+        }
+        if (preg_match('/\{musicpath:\s*([^}]+)\}/i', $content, $m)) {
+            $norm = str_replace('\\', '/', trim($m[1]));
+            $norm = preg_replace('#^/?Music/#i', '', $norm);
+            $rel = sanitizeRelativePath($norm);
+            if ($rel !== null) {
+                $stem = strtolower(preg_replace('/\.(mp3|flac)$/i', '', $rel));
+                $stems[$stem] = true;
+            }
+        }
+    }
+    return $stems;
+}
+
+function pruneOrphanedCacheFiles(string $songbookRoot, array $excludedDirs): array {
+    $cacheRoot = $songbookRoot . '/Music';
+    if (is_link($cacheRoot) || !is_dir($cacheRoot)) {
+        return [];
+    }
+    $referencedStems = collectReferencedAudioStems($songbookRoot, $excludedDirs);
+    $pruned = [];
+
+    $iter = new RecursiveIteratorIterator(
+        new RecursiveDirectoryIterator($cacheRoot, FilesystemIterator::SKIP_DOTS),
+        RecursiveIteratorIterator::CHILD_FIRST
+    );
+    foreach ($iter as $fileInfo) {
+        $abs = $fileInfo->getPathname();
+        $rel = ltrim(str_replace('\\', '/', substr($abs, strlen($cacheRoot))), '/');
+        if ($fileInfo->isFile()) {
+            $ext = strtolower(pathinfo($rel, PATHINFO_EXTENSION));
+            if ($ext !== 'mp3' && $ext !== 'flac') {
+                continue;
+            }
+            $stem = strtolower(preg_replace('/\.(mp3|flac)$/i', '', $rel));
+            if (!isset($referencedStems[$stem]) && @unlink($abs)) {
+                $pruned[] = $rel;
+            }
+        } elseif ($fileInfo->isDir()) {
+            $entries = @scandir($abs);
+            if (is_array($entries) && count($entries) <= 2) {
+                @rmdir($abs);
+            }
+        }
+    }
+    sort($pruned);
+    return $pruned;
+}
+
 function listSongbookFiles(string $root, array $excludedDirs, array $allowedExts): array {
     $results = [];
     $iter = new RecursiveIteratorIterator(
@@ -268,6 +327,9 @@ switch ($action) {
     }
 
     case 'audio_list': {
+        if (!$HAS_LOCAL_MUSIC_LIBRARY) {
+            pruneOrphanedCacheFiles($SONGBOOK_ROOT, $EXCLUDED_DIRS);
+        }
         $files = listSongbookFiles($SONGBOOK_ROOT, $EXCLUDED_DIRS, ['pro']);
         $seen = [];
         $tracks = [];
@@ -333,6 +395,11 @@ switch ($action) {
         header('Content-Length: ' . filesize($full));
         readfile($full);
         exit;
+    }
+
+    case 'prune_cache': {
+        $pruned = pruneOrphanedCacheFiles($SONGBOOK_ROOT, $EXCLUDED_DIRS);
+        jsonResponse(['ok' => true, 'count' => count($pruned), 'pruned' => $pruned]);
     }
 
     default:
