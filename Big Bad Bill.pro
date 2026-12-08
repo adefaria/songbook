@@ -1,6 +1,6 @@
 {title:Big Bad Bill}
 {subtitle:Jack Yellen}
-{musicpath:Music/Big Bad Bill.mp3}
+{musicpath:Heavy Metal/Van Halen/Diver Down/Big Bad Bill}
 {duration:2:44}
 {key:E}
 

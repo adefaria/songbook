@@ -1,6 +1,6 @@
 {title:Behind Blue Eyes}
 {subtitle:The Who}
-{musicpath:Music/Behind Blue Eyes.mp3}
+{musicpath:Staging/The Who/Singles/Behind Blue Eyes}
 {duration:1:50}
 {key:Em}
 

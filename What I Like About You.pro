@@ -1,7 +1,7 @@
 {title:What I Like About You}
 {subtitle:The Romantics}
 {duration:2:56}
-{musicpath:Music/What I Like About You.mp3}
+{musicpath:Rock/Bottoms Up/Bottoming Out in Monterey/What I Like About You}
 {key:E}
 
 Hey! Uh-huh Hey! Uh-huh

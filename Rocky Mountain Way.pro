@@ -1,7 +1,7 @@
 {title:Rocky Mountain Way}
 {subtitle:Joe Walsh}
 {duration:5:07}
-{musicpath:Music/Rocky Mountain Way.mp3}
+{musicpath:Rock/Joe Walsh/The Smoker You Drink, the Player You Get/Rocky Mountain Way}
 {key:E}
 
 Spent the last year

@@ -1,6 +1,6 @@
 {title:Venus}
 {subtitle:Shocking Blue}
-{musicpath:Music/Venus.mp3}
+{musicpath:Dance/Bananarama/Venus}
 {duration:3:04}
 {key:Em}
 

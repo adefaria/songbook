@@ -1,6 +1,6 @@
 {title:Me and Julio Down by the Schoolyard}
 {subtitle:Paul Simon}
-{musicpath:Music/Me and Julio Down by the Schoolyard.mp3}
+{musicpath:Acoustic/Paul Simon/Singles/Me and Julio Down by the Schoolyard}
 {duration:2:47}
 {key:A}
 

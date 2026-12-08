@@ -1,6 +1,6 @@
 {title:Turn the Page}
 {subtitle:Bob Seger}
-{musicpath:Music/Turn the Page.mp3}
+{musicpath:Heavy Metal/Rush/A Show of Hands/Turn the Page}
 {duration:5:04}
 {key:Em}
 

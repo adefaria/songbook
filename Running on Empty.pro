@@ -1,6 +1,6 @@
 {title:Running on Empty}
 {subtitle:Jackson Browne}
-{musicpath:Music/Running on Empty.mp3}
+{musicpath:Staging/Jackson Browne/Singles/Running on Empty}
 {duration:4:59}
 {key:A}
 

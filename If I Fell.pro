@@ -1,6 +1,6 @@
 {title:If I Fell}
 {subtitle:Beatles}
-{musicpath:Music/If I Fell.mp3}
+{musicpath:Rock/Beatles/Hard Day's Night/If I Fell}
 {duration:2:20}
 {key:C}
 

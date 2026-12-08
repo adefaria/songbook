@@ -1,6 +1,6 @@
 {title:The Load Out - Stay}
 {subtitle:Jackson Browne}
-{musicpath:Music/The Load Out - Stay.mp3}
+{musicpath:Staging/Jackson Browne/Singles/The Load Out - Stay}
 {duration:9:50)}
 {key:G}
 

@@ -1,6 +1,6 @@
 {title:Nothing Can Stop Us Now}
 {subtitle:Tim Minchin}
-{musicpath:Music/Nothing Can Stop Us Now.mp3}
+{musicpath:Staging/Tim Minchin/Singles/Nothing Can Stop Us Now}
 {duration:2:04}
 {key:E}
 

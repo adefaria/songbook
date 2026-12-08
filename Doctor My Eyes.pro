@@ -1,6 +1,6 @@
 {title:Doctor My Eyes}
 {subtitle:Jackson Browne}
-{musicpath:Music/Doctor My Eyes.mp3}
+{musicpath:Staging/Jackson Browne/Singles/Doctor My Eyes}
 {capo:1}
 {duration:3:25}
 {key:F}

@@ -1,7 +1,7 @@
 {title:Don't Tell Me You Love Me}
 {subtitle:Night Ranger}
 {duration:4:23}
-{musicpath:Music/Don't Tell Me You Love Me}
+{musicpath:Rock/Cast of Shadows/Demo - Practice/Don't Tell Me You Love Me}
 {key:F#m}
 
 It ain't the way you move

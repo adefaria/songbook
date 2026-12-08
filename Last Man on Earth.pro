@@ -1,6 +1,6 @@
 {title:Last Man on Earth}
 {subtitle:Alice Cooper}
-{musicpath:Music/Last Man on Earth.mp3}
+{musicpath:Rock/Alice Cooper/Welcome 2 My Nightmare/Last Man On Earth}
 {duration:3:48}
 {key:Gm}
 

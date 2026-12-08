@@ -1,7 +1,7 @@
 {title:Your Fate Has Been Made}
 {subtitle:Andrew DeFaria}
 {duration:4:23}
-{musicpath:Music/Your Fate Has Been Made.flac}
+{musicpath:Rock/Andrew DeFaria/Jersey 80s/Your Fate Has Been Made}
 {key:Am}
 
 {c:Verse 1}

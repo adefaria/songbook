@@ -1,6 +1,6 @@
 {title:I Saw Her Standing There}
 {subtitle:Beatles}
-{musicpath:Music/I Saw Her Standing There.mp3}
+{musicpath:Rock/Paul McCartney/Discography/1990 - Tripping The Live Fantastic @320/CD 2/06 - I Saw Her Standing There}
 {duration:2:54}
 {key:E}
 

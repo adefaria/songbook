@@ -1,6 +1,6 @@
 {title:Rockin' Around the Christmas Tree}
 {subtitle:Traditional}
-{musicpath:Music/Rockin' Around the Christmas Tree.mp3}
+{musicpath:Jazz/Tommy Emmanuel/Christmas Memories/Rockin' Around the Christmas Tree}
 {duration:2:38}
 {key:G}
 

@@ -1,7 +1,7 @@
 {title:All My Loving}
 {subtitle:Beatles}
 {duration:2:10}
-{musicpath:Music/All My Loving.mp3}
+{musicpath:Rock/Paul McCartney/Discography/2003 - Back In The World (Live)/03 - All My Loving}
 {key:F#m}
 
 Close your [F#m]eyes and I'll [B]kiss you

@@ -1,7 +1,7 @@
 {title:Hanging on the Telephone}
 {subtitle:Blondie}
 {duration:2:22}
-{musicpath:Music/Hanging on the Telephone.mp3}
+{musicpath:Staging/Blondie/Singles/Hanging on the Telephone}
 {key:Em}
 
 I'm in the phone booth, it's the one across the hall

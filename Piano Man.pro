@@ -1,6 +1,6 @@
 {title:Piano Man}
 {subtitle:Billy Joel}
-{musicpath:Music/Piano Man.mp3}
+{musicpath:Staging/Billy Joel/Singles/Piano Man}
 {duration:5:42}
 {key:C}
 

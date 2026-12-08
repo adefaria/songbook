@@ -1,6 +1,6 @@
 {title:Margaritaville}
 {subtitle:Jimmy Buffett}
-{musicpath:Music/Margaritaville.mp3}
+{musicpath:Rock/Jimmy Buffett/Changes In Latitudes, Changes In Attitudes/Margaritaville}
 {duration:4:09}
 {key:D}
 

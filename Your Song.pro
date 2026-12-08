@@ -1,6 +1,6 @@
 {title:Your Song}
 {subtitle:Elton John}
-{musicpath:Music/Your Song.mp3}
+{musicpath:Rock/Elton John/Singles/Your Song}
 {key:D}
 {duration:3:48}
 

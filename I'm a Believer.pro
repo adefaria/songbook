@@ -1,6 +1,6 @@
 {title:I'm a Believer}
 {subtitle:The Monkees}
-{musicpath:Music/I'm a Believer.mp3}
+{musicpath:Pop/Monkees/I'm a Believer}
 {duration:2:46}
 {key:G}
 

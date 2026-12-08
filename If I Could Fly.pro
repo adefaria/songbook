@@ -1,6 +1,6 @@
 {title:If I could Fly}
 {subtitle:Joe Satriani}
-{musicpath:Music/If I could Fly.mp3}
+{musicpath:Rock/Joe Satriani/Is There Love In Space/If I Could Fly}
 {duration:6:32}
 {key:G}
 

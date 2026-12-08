@@ -1,6 +1,6 @@
 {title:Long Cool Woman in a Black Dress}
 {subtitle:The Hollies}
-{musicpath:Music/Long Cool Woman in a Black Dress.mp3}
+{musicpath:Staging/The Hollies/Singles/Long Cool Woman in a Black Dress}
 {duration:3:25}
 {key:Em}
 

@@ -1,6 +1,6 @@
 {title:It's Too Late}
 {subtitle:Carly Simon}
-{musicpath:/Storage/Emulated/0/Music/It's Too Late.mp3}
+{musicpath:Heavy Metal/Aldo Nova/A Portrait Of Aldo Nova/It's Too Late}
 {duration:3:55}
 {key:Am}
 

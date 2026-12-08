@@ -1,6 +1,6 @@
 {title:Gentle on My Mind}
 {subtitle:Glen Campbell}
-{musicpath:Music/Gentle on My Mind.mp3}
+{musicpath:Staging/Glen Campbell/Singles/Gentle on My Mind}
 {duration:2:59}
 {key:D}
 

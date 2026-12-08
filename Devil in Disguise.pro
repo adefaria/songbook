@@ -2,7 +2,7 @@
 {subtitle:Elvis Presley}
 {duration:2:21}
 {key:}
-{musicpath:Music/Devil in Disguise.mp3}
+{musicpath:Rock/Elvis Presley/30 #1 Hits/Devil in Disguise}
 
 [F]
 You look like an angel (look like an angel)

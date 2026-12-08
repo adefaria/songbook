@@ -1,6 +1,6 @@
 {title:Keep On Rocking}
 {subtitle:Steve Miller}
-{musicpath:Music/Keep On Rockin Me.mp3}
+{musicpath:Rock/Steve Miller/Singles/Keep On Rockin Me}
 {duration:3:09}
 {key:A}
 

@@ -1,6 +1,6 @@
 {title:Crossroads}
 {subtitle:Eric Clapton}
-{musicpath:Music/Crossroads.mp3}
+{musicpath:Rock/Eric Clapton/Singles/Crossroads}
 {duration:4:16}
 {key:A}
 

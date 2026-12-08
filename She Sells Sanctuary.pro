@@ -1,7 +1,7 @@
 {title:She Sells Sanctuary}
 {subtitle:The Cult}
 {duration:4:31}
-{musicpath:Music/She Sells Sanctuary.mp3}
+{musicpath:Staging/The Cult/Singles/She Sells Sanctuary}
 {key:D}
 
 {c:Run 1}

@@ -1,7 +1,7 @@
 {title:Wonderfull Tonight}
 {subtitle:Eric Clapton}
 {duration:3:42}
-{musicpath:Music/Wonderfull Tonight.mp3}
+{musicpath:Rock/Eric Clapton/Singles/Wonderfull Tonight}
 {key:G}
 
 [G]It's late in the [D]evening

@@ -1,6 +1,6 @@
 {title:Just a Gigolo}
 {subtitle:Louis Prima}
-{musicpath:Music/Just a Gigolo.mp3}
+{musicpath:Staging/Louis Prima/Singles/Just a Gigolo}
 {duration:4:44}
 
 [G]  [Am]  [D7] 2x

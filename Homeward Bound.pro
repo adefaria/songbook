@@ -1,7 +1,7 @@
 {title:Homeward Bound}
 {subtitle:Andrew DeFaria}
 {duration:3:09}
-{musicpath:Music/Homeward Bound.mp3}
+{musicpath:Rock/Andrew DeFaria/Jersey 80s/Homeward Bound}
 {key:Em}
 
 {c:Verse 1}

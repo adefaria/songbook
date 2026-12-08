@@ -1,6 +1,6 @@
 {title:I'll Melt With You}
 {subtitle:Modern English}
-{musicpath:Music/I'll Melt With You.mp3}
+{musicpath:Pop/Modern English/Singles/I'll Melt With You}
 {duration:3:48}
 {key:C}
 

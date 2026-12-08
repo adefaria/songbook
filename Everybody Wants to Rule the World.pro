@@ -1,6 +1,6 @@
 {title:Everybody Wants to Rule the World}
 {subtitle:Tears For Fears}
-{musicpath:Music/Everybody Wants to Rule the World.mp3}
+{musicpath:Staging/Tears for Fears/Singles/Everybody Wants to Rule the World}
 {duration:4:51}
 {key:D}
 

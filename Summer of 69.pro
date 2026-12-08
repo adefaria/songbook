@@ -1,7 +1,7 @@
 {title:Summer of 69}
 {subtitle:Bryan Adams}
 {duration:3:28}
-{musicpath:Music/Summer of 69.mp3}
+{musicpath:Staging/Bryan Adams/Singles/Summer of 69}
 {key:D}
 
 [D]I got my first real six-string

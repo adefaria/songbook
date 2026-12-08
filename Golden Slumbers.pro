@@ -1,6 +1,6 @@
 {title:Golden Slumbers}
 {subtitle:Beatles}
-{musicpath:Music/Golden Slumbers.mp3}
+{musicpath:Rock/Beatles/Singles/Golden Slumbers}
 {key:Am}
 
 [Am7]Once there was a way, to get back [Dm]homeward

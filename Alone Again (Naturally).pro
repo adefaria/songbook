@@ -1,7 +1,7 @@
 {title:Alone Again (Naturally)}
 {subtitle:Gilbert O'Sullivan}
 {duration:3:35}
-{musicpath:Music/Alone Again (Naturally).mp3}
+{musicpath:Staging/Gilbert O'Sullivan/Singles/Alone Again (Naturally)}
 
 {key:E}
 

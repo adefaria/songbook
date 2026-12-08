@@ -1,7 +1,7 @@
 {title:Trained Runner}
 {subtitle:Andrew DeFaria}
 {duration:4:58}
-{musicpath:Music/Trained Runner.mp3}
+{musicpath:Rock/Andrew DeFaria/Jersey 80s/Trained Runner}
 {key:F#m}
 
 Shuttles out of DC, it must be 5 AM

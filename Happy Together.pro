@@ -1,6 +1,6 @@
 {title:Happy Together}
 {subtitle:The Turtles}
-{musicpath:Music/Happy Together.mp3}
+{musicpath:Staging/The Turtles/Singles/Happy Together}
 {duration:2:58}
 {key:F#m}
 {capo:2}

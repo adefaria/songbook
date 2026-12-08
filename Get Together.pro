@@ -1,6 +1,6 @@
 {title:Get Together}
 {subtitle:The Youngbloods}
-{musicpath:Music/Get Together.mp3}
+{musicpath:Staging/The Youngbloods/Singles/Get Together}
 {duration:4:41}
 {key:G}
 {capo:2}

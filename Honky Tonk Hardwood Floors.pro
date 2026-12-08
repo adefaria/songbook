@@ -1,7 +1,7 @@
 {title:Honky Tonk Hardwood Floors}
 {subtitle:Cody Johnson}
 {duration:3:20}
-{musicpath:Music/Honky Tonk Hardwood Floors.mp3}
+{musicpath:Country/Lefty/Honky Tonk Hardwood Floors}
 {key:Em}
 
 Every single night under a big ol' Texas sky

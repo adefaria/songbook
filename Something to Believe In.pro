@@ -1,6 +1,6 @@
 {title:Something to Believe In}
 {subtitle:Poison}
-{musicpath:Music/Something to Believe In.mp3}
+{musicpath:Rock/Poison/Flesh & Blood/Something to Believe In}
 {duration:5:28}
 {key:D}
 

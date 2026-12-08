@@ -1,7 +1,7 @@
 {title:I Need You Right Now}
 {subtitle:Andrew DeFaria}
 {duration:3:34}
-{musicpath:Music/I Need You Right Now.mp3}
+{musicpath:Rock/Andrew DeFaria/Songs From the Heart/I Need You Right Now}
 {key:A}
 {capo:2}
 

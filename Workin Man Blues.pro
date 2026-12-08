@@ -1,6 +1,6 @@
 {title:Workin Man Blues}
 {subtitle:Merle Haggard}
-{musicpath:Music/Workin Man Blues.mp3}
+{musicpath:Jazz/Tommy Emmanuel/Center Stage/Workin' Man Blues}
 {duration:2:33}
 {key:A}
 

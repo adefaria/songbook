@@ -1,7 +1,7 @@
 {title:The Fool You Never Knew}
 {subtitle:Andrew DeFaria}
 {duration:4:08}
-{musicpath:Music/The Fool You Never Knew.flac}
+{musicpath:Rock/Andrew DeFaria/Jersey 80s/The Fool You Never Knew}
 {key:D}
 
 {c:Verse 1}

@@ -1,6 +1,6 @@
 {title:Kodachrome}
 {subtitle:Paul Simon}
-{musicpath:Music/Kodachrome.mp3}
+{musicpath:Acoustic/Paul Simon/Singles/Kodachrome}
 {duration:3:37}
 {key:E}
 

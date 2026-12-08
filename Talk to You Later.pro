@@ -1,6 +1,6 @@
 {title:Talk to You Later}
 {subtitle:The Tubes}
-{musicpath:Music/Talk to You Later.mp3}
+{musicpath:Rock/Andrew DeFaria/Portrait/Talk To You Later}
 {duration:4:32}
 {key:E}
 

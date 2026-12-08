@@ -1,6 +1,6 @@
 {title:Hey Jude}
 {subtitle:Beatles}
-{musicpath:Music/Hey Jude.mp3}
+{musicpath:Rock/Beatles/One/Hey jude}
 {duration:8:10}
 {key:E}
 

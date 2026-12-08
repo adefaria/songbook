@@ -1,6 +1,6 @@
 {title:Sitting on the Dock of the Bay}
 {subtitle:Otis Redding}
-{musicpath:Music/Sitting on the Dock of the Bay.mp3}
+{musicpath:Rock/Aztec/Sitting on the Dock of the Bay}
 {duration:2:47}
 {key:G}
 

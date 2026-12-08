@@ -1,6 +1,6 @@
 {title:Reason to Believe}
 {subtitle:Tim Hardin}
-{musicpath:Music/Reason to Believe.mp3}
+{musicpath:Rock/Rod Stewart/You Wear It Well - The Collection/Reason to Believe}
 {duration:4:10}
 
 If I listened long enough to you

@@ -1,6 +1,6 @@
 {title:Who'll Stop The Rain}
 {subtitle:Creedence Clearwater Revival}
-{musicpath:Music/Who'll Stop The Rain.mp3}
+{musicpath:Staging/Creedence Clearwater Revival/Singles/Who'll Stop The Rain}
 {duration:2:31}
 {key:G}
 

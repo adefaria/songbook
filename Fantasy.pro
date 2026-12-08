@@ -2,7 +2,7 @@
 {subtitle:Aldo Nova}
 {duration:4:02}
 {key:Gm}
-{musicpath:Music/Fantasy.mp3}
+{musicpath:Heavy Metal/Aldo Nova/A Portrait Of Aldo Nova/Fantasy}
 
 City nights, summer breeze make you feel all right
 Neon lights, shinin' brightly make your brain ignite

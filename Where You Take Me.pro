@@ -1,6 +1,6 @@
 {title:Where You Take Me}
 {subtitle:Jen Hajj}
-{musicpath:Music/Where You Take Me.mp3}
+{musicpath:Bluegrass/Jen Hajj/Where You Take Me}
 {key:A}
 
 {c:Intro}

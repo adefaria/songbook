@@ -1,6 +1,6 @@
 >{title:When I Grow Up}
 {subtitle:Tim Minchin}
-{musicpath:Music/When I Grow Up.mp3}
+{musicpath:Staging/Tim Minchin/Matilida/When I Grow Up}
 {duration:3:55}
 {key:G}
 

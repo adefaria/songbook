@@ -1,7 +1,7 @@
 {title:Guitar Camp}
 {subtitle:Andrew DeFaria}
 {duration:2:42}
-{musicpath:Music/Guitar Camp.mp3}
+{musicpath:Rock/Andrew DeFaria/Songs From the Heart/Guitar Camp}
 {key:A}
 
 {c:Verse 1}

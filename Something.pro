@@ -1,6 +1,6 @@
 {title:Something}
 {subtitle:Beatles}
-{musicpath:Music/Something.mp3}
+{musicpath:Rock/Beatles/One/Something}
 {duration:3:08}
 {key:C}
 

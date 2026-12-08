@@ -1,6 +1,6 @@
 {title:I'll be Home for Christmas}
 {subtitle:Traditional}
-{musicpath:Music/I'll be Home for Christmas.mp3}
+{musicpath:Christmas/Tommy Emmanuel/All I Want for Christmas/I'll Be Home for Christmas}
 {duration:2:55}
 {key:G}
 

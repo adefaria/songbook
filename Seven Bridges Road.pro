@@ -1,6 +1,6 @@
 {title:Seven Bridges Road}
 {subtitle:Eagles}
-{musicpath:Music/Seven Bridges Road.mp3}
+{musicpath:Rock/The Eagles/Singles/Seven Bridges Road}
 {duration:3:14}
 {key:D}
 

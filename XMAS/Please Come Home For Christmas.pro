@@ -1,6 +1,6 @@
 {title:Please Come Home For Christmas}
 {subtitle:Eagles}
-{musicpath:Music/Please Come Home For Christmas.mp3}
+{musicpath:Christmas/The Eagles/Singles/Please Come Home For Christmas}
 {duration:2:57}
 {key:A}
 

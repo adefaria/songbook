@@ -2,7 +2,7 @@
 {subtitle:Heart}
 {duration:4:53}
 {key:Am}
-{musicpath:Music/Crazy on You.mp3}
+{musicpath:Rock/Heart/Singles/Crazy on You}
 
 {c:Intro}
 

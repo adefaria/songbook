@@ -1,6 +1,6 @@
 {title:Oh! Darling}
 {subtitle:Beatles}
-{musicpath:Music/Oh! Darling.mp3}
+{musicpath:Rock/Beatles/Singles/Oh! Darling}
 {duration:3:28}
 {key:G}
 

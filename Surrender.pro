@@ -1,6 +1,6 @@
 {title:Surrender}
 {subtitle:Cheap Trick}
-{musicpath:Music/Surrender.mp3}
+{musicpath:Rock/Cheap Trick/Surrender}
 {duration:4:15}
 {key:B}
 

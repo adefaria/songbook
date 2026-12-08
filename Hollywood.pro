@@ -1,6 +1,6 @@
 {title:Hollywood}
 {subtitle:Los Lonely Boys}
-{musicpath:Music/Hollywood.mp3}
+{musicpath:Rock/Los Lonely Boys/Hollywood}
 {key:C}
 {duration:4:14}
 

@@ -1,6 +1,6 @@
 {title:Goodbye Yellow Brick Road}
 {subtitle:Elton John}
-{musicpath:Music/Goodbye Yellow Brick Road.mp3}
+{musicpath:Rock/Elton John/Singles/Goodbye Yellow Brick Road}
 {duration:3:13}
 {key:E}
 

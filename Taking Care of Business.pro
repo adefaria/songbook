@@ -1,6 +1,6 @@
 {title:Taking Care of Business}
 {subtitle:Bachman Turner Overdrive}
-{musicpath:Music/Taking Care of Business.mp3}
+{musicpath:Staging/Bachman Turner Overdrive/Singles/Taking Care of Business}
 {duration:4:57}
 {key:C}
 

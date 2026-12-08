@@ -1,7 +1,7 @@
 {title:Fortunate Son}
 {subtitle:Creedence Clearwater Revival}
 {duration:2:18}
-{musicpath:Music/Fortunate Son.mp3}
+{musicpath:Staging/Creedence Clearwater Revival/Singles/Fortunate Son}
 {key:G}
 
 [G]Some folks are born [F]made to wave the flag

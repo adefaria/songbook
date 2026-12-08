@@ -1,6 +1,6 @@
 {title:Never Ending Love For You}
 {subtitle:Delaney and Bonnie}
-{musicpath:Music/Never Ending Song of Love.mp3}
+{musicpath:Staging/Delaney and Bonnie/Singles/Never Ending Song of Love}
 {duration:3:25}
 
 {c:Run down}

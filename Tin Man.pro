@@ -1,6 +1,6 @@
 {title:Tin Man}
 {subtitle:America}
-{musicpath:Music/Tin Man.mp3}
+{musicpath:Rock/Various Artists/History_ America's Greatest Hits/Tin Man}
 {duration:3:30}
 {key:G}
 

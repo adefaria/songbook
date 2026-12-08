@@ -1,7 +1,7 @@
 {title:Born To Be Wild}
 {subtitle:Steppenwolf}
 {duration:3:29}
-{musicpath:Music/Born To Be Wild.mp3}
+{musicpath:Staging/Steppenwolf/Singles/Born To Be Wild}
 {key:E}
 
 [E]Get your motor runnin'

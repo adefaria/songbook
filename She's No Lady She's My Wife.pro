@@ -1,6 +1,6 @@
 {title:She's No Lady She's My Wife}
 {subtitle:Lyle Lovett}
-{musicpath:Music/She's No Lady She's My Wife.mp3}
+{musicpath:Staging/Lyle Lovett/Singles/She's No Lady She's My Wife}
 {duration:3:45}
 {key:G}
 

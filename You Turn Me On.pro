@@ -1,7 +1,7 @@
 {title:You Turn Me On}
 {subtitle:Andrew DeFaria}
 {duration:3:34}
-{musicpath:Music/You Turn Me On.mp3}
+{musicpath:Rock/Andrew DeFaria/Songs From the Heart/You Turn Me On}
 {key:F#}
 
 {c:Verse 1}

@@ -1,6 +1,6 @@
 {title:Go Tell it on the Mountain}
 {subtitle:Traditional}
-{musicpath:Music/Go Tell it on the Mountain.mp3}
+{musicpath:Christmas/Traditional/Singles/Go Tell it on the Mountain}
 {duration:3:31}
 {key:D}
 

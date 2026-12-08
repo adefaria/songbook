@@ -2,7 +2,7 @@
 {subtitle:Pat Benitar}
 {duration:2:52}
 {key:E}
-{musicpath:Music/Hit Me With Your Best Shot.mp3}
+{musicpath:Staging/Pat Benitar/Singles/Hit Me With Your Best Shot}
 
 [E]  [A]  [C#m]  [B]
 [E]  [A]  [C#m]  [B]  [A]  [B]

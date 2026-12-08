@@ -2,7 +2,7 @@
 {subtitle:Blondie}
 {duration:3:35}
 {key:D}
-{musicpath:Music/One Way or Another.mp3}
+{musicpath:Staging/Blondie/Singles/One Way or Another}
 
 [D]   [B]   [D]   [B]
 

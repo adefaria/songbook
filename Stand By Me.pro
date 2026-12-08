@@ -1,6 +1,6 @@
 {title:Stand By Me}
 {subtitle:John Lennon}
-{musicpath:Music/Stand By Me.mp3}
+{musicpath:Rock/John Lennon/Rock 'N' Roll (1975)/Stand By Me}
 {duration:2:58}
 {key:A}
 

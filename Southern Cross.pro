@@ -1,6 +1,6 @@
 {title:Southern Cross}
 {subtitle:Crosby, Stills and Nash}
-{musicpath:Music/Southern Cross.mp3}
+{musicpath:Staging/Crosby, Stills and Nash/Singles/Southern Cross}
 {duration:4:41}
 {key:A}
 

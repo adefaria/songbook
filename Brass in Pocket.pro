@@ -1,7 +1,7 @@
 {title:Brass in Pocket}
 {subtitle:Pretenders}
 {duration:3:04}
-{musicpath:Music/Brass in Pocket.mp3}
+{musicpath:Staging/Pretenders/Singles/Brass in Pocket}
 {key:A}
 
 [A] [Aadd2]I got brass [Asus4] [A]in a pocket

@@ -1,6 +1,6 @@
 {title:Lay Down Sally}
 {subtitle:Eric Clapton}
-{musicpath:Music/Lay Down Sally.mp3}
+{musicpath:Rock/Eric Clapton/Billboard 1978/Lay Down Sally}
 {duration:3:49}
 {key:A}
 

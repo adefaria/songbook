@@ -1,6 +1,6 @@
 {title:She's Not There}
 {subtitle:The Zombies}
-{musicpath:Music/She's Not There.mp3}
+{musicpath:Staging/The Zombies/Singles/She's Not There}
 {duration:2:24}
 {key:Am}
 

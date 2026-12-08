@@ -1,6 +1,6 @@
 {title:Blackbird}
 {subtitle:Beatles}
-{musicpath:Music/Blackbird.mp3}
+{musicpath:Rock/Paul McCartney/Wings/Albums/1977 - Wings Over America/CD1/14 -  Blackbird}
 {duration:2:19}
 {metronome:92}
 

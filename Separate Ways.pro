@@ -1,7 +1,7 @@
 {title:Separate Ways}
 {subtitle:Journey}
 {duration:5:23}
-{musicpath:Music/Separate Ways}
+{musicpath:Rock/Andrew DeFaria/Portrait/Separate Ways}
 {key:Em}
 
 Here we stand

@@ -1,6 +1,6 @@
 {title:Sweet Melissa}
 {subtitle:Allman Brothers}
-{musicpath:Music/Sweet Melissa.mp3}
+{musicpath:Rock/Allman Brothers Band/Singles/Sweet Melissa}
 {duration:3:34}
 {key:E}
 

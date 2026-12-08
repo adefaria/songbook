@@ -1,6 +1,6 @@
 {title:I'll Cry Instead}
 {subtitle:Beatles}
-{musicpath:Music/I'll Cry Instead.mp3}
+{musicpath:Rock/Beatles/Hard Day's Night/I'll Cry Instead}
 {duration:1:46}
 {key:C}
 

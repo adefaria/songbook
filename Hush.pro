@@ -1,7 +1,7 @@
 {title:Hush}
 {subtitle:Deep Purple}
 {duration:4:25}
-{musicpath:Music/Hush.mp3}
+{musicpath:Heavy Metal/Deep Purple/Shades 1968-1998/Hush}
 {key:C}
 
 [Bb]  [Ab]  [F]  [G]

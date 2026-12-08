@@ -1,6 +1,6 @@
 {title:Maybe I'm Amazed}
 {subtitle:Paul McCartney}
-{musicpath:Music/Maybe I'm Amazed.mp3}
+{musicpath:Rock/Paul McCartney/Wings/Albums/1976 - Rrrrooock Show @320/06 - Maybe I'm Amazed}
 {duration:5:31}
 {key:Bb}
 

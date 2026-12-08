@@ -1,7 +1,7 @@
 {title:Just What I Needed}
 {subtitle:The Cars}
 {duration:3:43}
-{musicpath:Music/Just What I Needed.mp3}
+{musicpath:Rock/The Cars/Just What I Needed- The Cars Anthology Disc 1/Just What I Needed}
 {key:E}
 
 [E]

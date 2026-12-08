@@ -1,7 +1,7 @@
 {title:Rock and Roll}
 {subtitle:Led Zeppelin}
 {duration:3:40}
-{musicpath:Music/Rock and Roll.mp3}
+{musicpath:Heavy Metal/Led Zeppelin/Celebration Day/Rock And Roll}
 {key:A}
 
 [A]It's been a long time since I rock and rolled

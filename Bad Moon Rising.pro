@@ -32,4 +32,4 @@ One eye is taken for an eye
 
 {c:Chorus} 2x
 
-{musicpath:Music/Bad Moon Rising.mp3}
+{musicpath:Staging/John Fogerty/Singles/Bad Moon Rising}

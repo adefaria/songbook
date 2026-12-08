@@ -1,6 +1,6 @@
 {title:You Ain't Seen Nothing Yet}
 {subtitle:Bachman Turner Overdrive}
-{musicpath:Music/You Ain't Seen Nothing Yet.mp3}
+{musicpath:Staging/Bachman Turner Overdrive/Singles/You Ain't Seen Nothing Yet}
 {duration:3:45}
 
 {c:Intro}

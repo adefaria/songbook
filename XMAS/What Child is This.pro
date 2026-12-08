@@ -1,6 +1,6 @@
 {title:What Child is This}
 {subtitle:Traditional}
-{musicpath:Music/What Child is This.mp3}
+{musicpath:Christmas/Traditional/Singles/What Child is This}
 {duration:2:49}
 {key:C}
 

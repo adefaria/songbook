@@ -1,6 +1,6 @@
 {title:Frosty the Snowman}
 {subtitle:Traditional}
-{musicpath:Music/Frosty the Snowman.mp3}
+{musicpath:Christmas/Traditional/Singles/Frosty the Snowman}
 {duration:3:08}
 {key:C}
 

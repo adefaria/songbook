@@ -1,6 +1,6 @@
 {title:Wish You Were Here}
 {subtitle:Pink Floyd}
-{musicpath:Music/Wish You Were Here.mp3}
+{musicpath:Progressive/Pink Floyd/Trance Remixes/Wish You Were Here}
 {duration:4:54}
 {key:G}
 

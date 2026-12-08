@@ -1,6 +1,6 @@
 {title:You've Got a Friend}
 {subtitle:Carol King}
-{musicpath:Music/You've Got a Friend.mp3}
+{musicpath:Staging/Carol King/Singles/You've Got a Friend}
 {duration:6:28}
 {key:G}
 

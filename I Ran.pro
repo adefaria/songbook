@@ -2,7 +2,7 @@
 {subtitle:Flock of Seagulls}
 {duration:4:00}
 {key:?}
-{musicpath:Music/I Ran.mp3}
+{musicpath:Staging/Flock of Seagulls/Singles/I Ran}
 
 {c:TBD}
 

@@ -1,6 +1,6 @@
 {title:Sister Golden Hair}
 {subtitle:America}
-{musicpath:Music/Sister Golden Hair.mp3}
+{musicpath:Rock/America/Sister Golden Hair}
 {duration:3:14}
 {key:A}
 {duration:3:13}

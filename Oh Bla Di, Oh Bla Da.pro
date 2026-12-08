@@ -1,6 +1,6 @@
 {title:Ob-La-Di, Ob-La-Da}
 {subtitle:Beatles}
-{musicpath:Music/Ob-La-Di, Ob-La-Da.mp3}
+{musicpath:Rock/Beatles/Singles/Ob-La-Di, Ob-La-Da}
 {duration:3:12}
 {key:A}
 

@@ -1,6 +1,6 @@
 {title:Do You Want to Know a Secret}
 {subtitle:Beatles}
-{musicpath:Music/Do You Want to Know a Secret.mp3}
+{musicpath:Rock/Beatles/Singles/Do You Want to Know a Secret}
 {key:E}
 {duration:1:28}
 

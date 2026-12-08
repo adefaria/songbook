@@ -1,6 +1,6 @@
 {title:Hold On}
 {subtitle:Kansas}
-{musicpath:Music/Hold On.mp3}
+{musicpath:Progressive/Kansas/Audio Visions/Hold On}
 {duration:3:50}
 {key:Em}
 

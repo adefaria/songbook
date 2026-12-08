@@ -1,6 +1,6 @@
 {title:I Can't Stop Loving You}
 {subtitle:Tommy Emmanuel}
-{musicpath:Music/I Can't Stop Loving You.mp3}
+{musicpath:Christmas/Tommy Emmanuel/Singles/I Can't Stop Loving You}
 {key:D}
 
 [A] [D/A] [Eb/A] [E] [D/E] [C#m/E] [Bm/E] [E] [A] [D] [E] [A]

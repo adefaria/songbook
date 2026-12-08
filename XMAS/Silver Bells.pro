@@ -1,6 +1,6 @@
 {title:Silver Bells}
 {subtitle:Traditional}
-{musicpath:Music/Silver Bells.mp3}
+{musicpath:Jazz/Joe Robinson/Christmas au chalet/Silver Bells}
 {duration:3:45}
 {key:D}
 

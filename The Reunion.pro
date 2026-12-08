@@ -1,6 +1,6 @@
 {title:The Reunion}
 {subtitle:Mike Fraser}
-{musicpath:Music/The Reunion.mp3}
+{musicpath:Rock/Cast of Shadows/Face the Time/The Reunion}
 {duration:3:57}
 {key:G}
 

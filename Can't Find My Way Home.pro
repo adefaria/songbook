@@ -1,6 +1,6 @@
 {title:Can't Find My Way Home}
 {subtitle:Blind Faith}
-{musicpath:Music/Can't Find My Way Home.mp3}
+{musicpath:Jazz/cjr/Singles/Can't Find My Way Home}
 {duration:3:19}
 {key:D}
 

@@ -1,6 +1,6 @@
 {title:Best of My Love}
 {subtitle:Eagles}
-{musicpath:Music/Best of My Love.mp3}
+{musicpath:Rock/The Eagles/Their Greatest Hits/Best of My Love}
 {duration:4:35}
 {key:C}
 

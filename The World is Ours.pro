@@ -1,6 +1,6 @@
 {title:The World is Ours}
 {subtitle:Red Shoes for Romeo}
-{musicpath:Music/The World is Ours.mp3}
+{musicpath:Rock/Red Shoes For Romeo/Gypsy Fortune Teller/The World is Ours}
 {duration:3:49}
 {key:A}
 

@@ -1,6 +1,6 @@
 {title:Flying in a Blue Dream}
 {subtitle:Joe Satriani}
-{musicpath:Music/Flying in a Blue Dream.mp3}
+{musicpath:Rock/Joe Satriani/Flying in a Blue Dream/Flying In A Blue Dream}
 {duration:5:24}
 {key:C}
 

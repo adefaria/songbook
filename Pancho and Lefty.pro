@@ -1,6 +1,6 @@
 {title:Pancho and Lefty}
 {subtitle:Townes Van Zandt}
-{musicpath:Music/Pancho and Lefty.mp3}
+{musicpath:Staging/Townes Van Zandt/Singles/Pancho and Lefty}
 {duration:4:47}
 
 [D]Livin' on the road, my friend

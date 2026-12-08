@@ -1,6 +1,6 @@
 {title:Rain Song}
 {subtitle:Led Zeppelin}
-{musicpath:Music/Rain Song.mp3}
+{musicpath:Heavy Metal/Led Zeppelin/Led Zeppelin III/Rain Song}
 {duration:7:33}
 {key:G}
 {tuning:D G C G C D}

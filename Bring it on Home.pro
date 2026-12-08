@@ -1,6 +1,6 @@
 {title:Bring it on Home}
 {subtitle:Sam Cooke}
-{musicpath:Music/Bring it on Home.mp3}
+{musicpath:Staging/Sam Cooke/Singles/Bring it on Home}
 {duration:2:46}
 {key:C}
 

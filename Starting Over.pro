@@ -1,6 +1,6 @@
 {title:Starting Over}
 {subtitle:John Lennon}
-{musicpath:Music/Starting Over.mp3}
+{musicpath:Rock/John Lennon/Double Fantasy/Starting Over}
 {duration:3:56}
 {key:A}
 

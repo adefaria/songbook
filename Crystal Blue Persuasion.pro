@@ -1,6 +1,6 @@
 {title:Crystal Blue Persuasion}
 {subtitle:Tommy James and the Shondells}
-{musicpath:Music/Crystal Blue Persuasion.mp3}
+{musicpath:Aztec/Crystal Blue Persuasion}
 {duration:4:08}
 {key:G}
 

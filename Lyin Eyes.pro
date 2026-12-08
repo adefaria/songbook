@@ -1,6 +1,6 @@
 {title:Lyin' Eyes}
 {subtitle:Eagles}
-{musicpath:Music/Lyin Eyes.mp3}
+{musicpath:Rock/The Eagles/One of These Nights/Lyin' Eyes}
 {duration:6:32}
 {key:G}
 

@@ -1,6 +1,6 @@
 {title:The Letter}
 {subtitle:Joe Cocker}
-{musicpath:Music/The Letter.mp3}
+{musicpath:Staging/Joe Cocker/Singles/The Letter}
 {duration:4:22}
 {key:Am}
 

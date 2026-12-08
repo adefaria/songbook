@@ -1,6 +1,6 @@
 {title:Brown Eyed Girl}
 {subtitle:Van Morrison}
-{musicpath:Music/Brown Eyed Girl.mp3}
+{musicpath:Staging/Van Morrison/Singles/Brown Eyed Girl}
 {duration:3:05}
 {key:G}
 

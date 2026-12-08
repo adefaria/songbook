@@ -1,6 +1,6 @@
 {title:Summer Wind}
 {subtitle:Andrew DeFaria and Mike Fraser}
-{musicpath:Music/Summer Wind.mp3}
+{musicpath:Rock/Andrew DeFaria/Songs From the Heart/Summer Wind}
 {duration:4:11}
 {key:A}
 {capo:2}

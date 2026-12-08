@@ -1,6 +1,6 @@
 {title:Never Going Back Again}
 {subtitle:Fleetwood Mac}
-{musicpath:Music/Never Going Back Again.mp3}
+{musicpath:Staging/Fleetwood Mac/Singles/Never Going Back Again}
 {duration:2:17}
 
 She broke down and let me in

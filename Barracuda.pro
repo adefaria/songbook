@@ -1,7 +1,7 @@
 {title:Barracuda}
 {subtitle:Heart}
 {duration:4:24}
-{musicpath:Music/Barracuda.mp3}
+{musicpath:Rock/Heart/Little Queen/Barracuda}
 {key:Em}
 
 So this ain't the end, I saw you again, today

@@ -1,6 +1,6 @@
 {title:Basket Case}
 {subtitle:Green Day}
-{musicpath:Music/Basket Case.mp3}
+{musicpath:Rock/Green Day/Dookie/Basket Case}
 {duration:3:03}
 {key:Eb}
 

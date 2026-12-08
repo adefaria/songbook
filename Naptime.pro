@@ -1,6 +1,6 @@
 {title:Naptime}
 {subtitle:Jen Hajj}
-{musicpath:Music/Naptime.mp3}
+{musicpath:Bluegrass/Jen Hajj/Naptime}
 {key:E}
 
 {c:Intro}

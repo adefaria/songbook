@@ -1,6 +1,6 @@
 {title:Voices}
 {subtitle:Red Shoes for Romeo}
-{musicpath:Music/Voices.mp3}
+{musicpath:Rock/Red Shoes For Romeo/Gypsy Fortune Teller/Voices}
 {duration:5:05}
 {key:Em}
 

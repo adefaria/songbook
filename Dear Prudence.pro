@@ -1,6 +1,6 @@
 {title:Dear Prudence}
 {subtitle:Beatles}
-{musicpath:Music/Dear Prudence.mp3}
+{musicpath:Rock/Beatles/Singles/Dear Prudence}
 {duration:3:56}
 {key:D}
 

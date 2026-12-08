@@ -1,7 +1,7 @@
 {title:Lips Like Candy}
 {subtitle:Christian Kalafut}
 {duration:4:32}
-{musicpath:Music/Lips Like Candy.mp3}
+{musicpath:Staging/Christian Kalafut/Singles/Lips Like Candy}
 {key:G}
 
 {c:Verse I}

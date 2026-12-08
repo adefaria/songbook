@@ -1,6 +1,6 @@
 {title:The Ballad of John and Yoko}
 {subtitle:Beatles}
-{musicpath:Music/The Ballad of John and Yoko.mp3}
+{musicpath:Rock/Beatles/One/The Ballad Of John and Yoko}
 {duration:3:06}
 {key:E}
 

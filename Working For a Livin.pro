@@ -1,6 +1,6 @@
 {title:Working For a Livin}
 {subtitle:Huey Lewis and The News}
-{musicpath:Music/Working For a Livin.mp3}
+{musicpath:Staging/Huey Lewis and The News/Singles/Working For a Livin}
 {duration:2:38}
 {key:A}
 {metronome:160}

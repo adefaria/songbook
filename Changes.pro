@@ -1,7 +1,7 @@
 {title:Changes}
 {subtitle:Andrew DeFaria}
 {duration:3:37}
-{musicpath:Music/Changes.flac}
+{musicpath:Rock/Andrew DeFaria/Jersey 80s/Changes}
 {key:Em}
 
 {c:Verse 1}

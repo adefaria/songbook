@@ -1,7 +1,7 @@
 {title:Sweet Child of Mine}
 {subtitle:Guns and Roses}
 {duration:5:03}
-{musicpath:Music/Sweet Child of Mine.mp3}
+{musicpath:Rock/Guns n' Roses/Appetite for Destruction/Sweet Child Of Mine}
 {key:D}
 
 She's got a smile that it seems to me

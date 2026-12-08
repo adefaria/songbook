@@ -1,6 +1,6 @@
 {title:Feel Like Making Love}
 {subtitle:Bad Company}
-{musicpath:Music/Feel Like Making Love.mp3}
+{musicpath:Rock/Bad Company/Singles/Feel Like Making Love}
 {duration:5:14}
 {key:D}
 

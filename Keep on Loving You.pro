@@ -2,7 +2,7 @@
 {subtitle:REO Speedwagon}
 {duration:3:22}
 {key:F}
-{musicpath:Music/Keep on Loving You.mp3}
+{musicpath:Rock/REO Speedwagon/Singles/Keep on Loving You}
 
 [F]
 

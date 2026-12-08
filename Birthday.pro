@@ -1,7 +1,7 @@
 {title:Birthday}
 {subtitle:Beatles}
 {duration:2:44}
-{musicpath:Music/Birthday.mp3}
+{musicpath:Rock/Paul McCartney/Discography/1990 - Tripping The Live Fantastic @320/CD 1/07 - Birthday}
 {key:A}
 
 [A]They say it's your birthday

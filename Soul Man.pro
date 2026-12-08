@@ -1,6 +1,6 @@
 {title:Soul Man}
 {subtitle:The Blues Brothers}
-{musicpath:Music/Soul Man.mp3}
+{musicpath:Staging/The Blues Brothers/Singles/Soul Man}
 {duration:2:40}
 {key:E}
 

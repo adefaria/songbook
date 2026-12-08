@@ -1,6 +1,6 @@
 {title:Let the Guitar Do the Talking}
 {subtitle:Joe Robinson}
-{musicpath:Music/Let the Guitar Do the Talking.mp3}
+{musicpath:Acoustic/Joe Robinson/Singles/Let the Guitar Do the Talking}
 {duration:3:40}
 {key:Am}
 

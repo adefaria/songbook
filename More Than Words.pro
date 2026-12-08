@@ -1,6 +1,6 @@
 {title:More Than Words}
 {subtitle:Extreme}
-{musicpath:Music/More Than Words.mp3}
+{musicpath:Rock/Extreme/Extreme II  Pornograffitti/More Than Words}
 {duration:4:16}
 {key:G}
 

@@ -1,6 +1,6 @@
 {title:I've Just Seen a Face}
 {subtitle:Beatles}
-{musicpath:Music/I've Just Seen a Face.mp3}
+{musicpath:Rock/Paul McCartney/Wings/Albums/1976 - Rrrrooock Show @320/14 - I've Just Seen A Face}
 {duration:2:06}
 {key:G}
 

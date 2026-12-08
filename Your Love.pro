@@ -2,7 +2,7 @@
 {subtitle:The Outfield}
 {duration:4:12}
 {key:E}
-{musicpath:Music/Your Love.mp3}
+{musicpath:Staging/The Outfield/Singles/Your Love}
 
 [E]  [C#m]  [B] 8x
 

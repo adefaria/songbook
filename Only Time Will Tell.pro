@@ -1,7 +1,7 @@
 {title:Only Time Will Tell}
 {subtitle:Cory Wilkins}
 {duration:3:57}
-{musicpath:Music/Only Time Will Tell.mp3}
+{musicpath:Country/Lefty/Only Time Will Tell}
 {key:A}
 
 One day I might give up on this gift God's given me

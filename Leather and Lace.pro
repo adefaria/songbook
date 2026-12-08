@@ -62,4 +62,4 @@ I need you to love me...I need you today
 Give to me your leather 
 Take from me...my lace 
 Take from me...my lace 
-Take from me...my lace{musicpath:Music/Leather and Lace.mp3}
+Take from me...my lace{musicpath:www.106themix.com/Fleetwood Mac/Singles/Leather and Lace}

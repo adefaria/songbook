@@ -1,6 +1,6 @@
 {title:Here Comes the Sun}
 {subtitle:George Harrison}
-{musicpath:Music/Here Comes the Sun.mp3}
+{musicpath:Acoustic/Aztec/Here Comes The Sun}
 {duration:3:12}
 {key:A}
 {capo:7}

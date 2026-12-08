@@ -1,6 +1,6 @@
 {title:Our House}
 {subtitle:Crosby, Stills and Nash}
-{musicpath:Music/Our House.mp3}
+{musicpath:Staging/Crosby, Stills and Nash/Singles/Our House}
 {duration:3:00}
 {key:A}
 

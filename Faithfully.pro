@@ -2,7 +2,7 @@
 {subtitle:Journey}
 {duration:4:26}
 {key:B}
-{musicpath:Music/Faithfully.mp3}
+{musicpath:Progressive/Jon Anderson/The More You Know/Faithfully}
 
 [B]  [G#m]  [E]  [B]
 

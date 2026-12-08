@@ -1,6 +1,6 @@
 {title:Black Water}
 {subtitle:Doobie Brothers}
-{musicpath:Music/Black Water.mp3}
+{musicpath:Rock/The Doobie Brothers/The Best of the Doobies [Warner Bros.]/Black Water}
 {duration:4:22}
 {key:D}
 {tuning:D A D G B D}

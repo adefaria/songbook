@@ -1,6 +1,6 @@
 {title:Gimme Three Steps}
 {subtitle:Lynyrd Skynyrd}
-{musicpath:Music/Gimme Three Steps.mp3}
+{musicpath:Rock/Lynyrd Skynyrd/Pronounced Leh-Nerd Skin-Nerd/Gimme Three Steps}
 {duration:3:50}
 {key:D}
 

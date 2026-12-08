@@ -1,6 +1,6 @@
 {title:Under the Boardwalk}
 {subtitle:The Drifters}
-{musicpath:Music/Under the Boardwalk.mp3}
+{musicpath:Rock/ARM/With Vocals/Under The Boardwalk}
 {duration:2:41}
 {key:G}
 

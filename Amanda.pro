@@ -1,6 +1,6 @@
 {title:Amanda}
 {subtitle:Boston}
-{musicpath:Music/Amanda.mp3}
+{musicpath:Rock/Boston/Singles/Amanda}
 {duration:4:16}
 {key:G}
 

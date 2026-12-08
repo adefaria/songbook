@@ -1,6 +1,6 @@
 {title:Swingtown}
 {subtitle:Steve Miller}
-{musicpath:Music/Swingtown.mp3}
+{musicpath:Rock/Steve Miller/Steve Miller Band Greatest Hits/Swingtown}
 {duration:3:29}
 {key:A}
 

@@ -36,6 +36,8 @@ my $list_dir = $base_dir;
 
 my $music_base_dir = "/opt/songbook/Music";
 my $music_web_path = "/Music";
+my $upstream_sync_url = $ENV{SONGBOOK_UPSTREAM_SYNC_URL}
+  || ((-d "/Music") ? "http://127.0.0.1/songbook/sync.php" : "https://earth.defariahome.com/songbook/sync.php");
 
 my $q = CGI->new;
 
@@ -370,6 +372,9 @@ sub chopro2html {
   }
   if ($chopro_content =~ /^\{capo:\s*(.+?)\s*\}/mi) {
     $meta{capo} = trim ($1);
+  }
+  if ($chopro_content =~ /^\s*\{musicpath:\s*(.+?)\s*\}/mi) {
+    $meta{musicpath} = trim ($1);
   }
 
   my $mode     = 0;    # 0=lyrics, 1=chorus, 2=tab, 3=chorus_tab
@@ -1039,16 +1044,105 @@ my $music_file_web_path = '';
 my $download_menu_item  = '';
 my $speed_menu_item     = '';
 
-# Check for music file using the potentially updated title
-if ($title) {
-  if (-r File::Spec->catfile ($music_base_dir, "$title.mp3")) {
-    $music_file_web_path = "$music_web_path/" . $q->escapeHTML ("$title.mp3");
-    $audio_source = qq{<source src="$music_file_web_path" type="audio/mpeg">};
-  } elsif (-r File::Spec->catfile ($music_base_dir, "$title.flac")) {
-    $music_file_web_path = "$music_web_path/" . $q->escapeHTML ("$title.flac");
-    $audio_source = qq{<source src="$music_file_web_path" type="audio/flac">};
+sub _file_md5 {
+  my ($path) = @_;
+  return '' unless -r $path;
+  require Digest::MD5;
+  open my $fh, '<:raw', $path or return '';
+  my $ctx = Digest::MD5->new;
+  $ctx->addfile($fh);
+  close $fh;
+  return $ctx->hexdigest;
+}
+
+sub _fetch_upstream_audio {
+  my ($query_path) = @_;
+  return (undef, undef) unless defined $query_path && $query_path ne '';
+  eval {
+    require HTTP::Tiny;
+    require JSON::PP;
+    require File::Path;
+  };
+  return (undef, undef) if $@;
+
+  my $http = HTTP::Tiny->new(timeout => 4);
+  my $meta_url = $upstream_sync_url . '?action=audio_meta&path=' . $q->escape($query_path);
+  my $res = $http->get($meta_url);
+  return (undef, undef) unless $res->{success};
+
+  my $meta = eval { JSON::PP::decode_json($res->{content}) };
+  return (undef, undef) unless ref($meta) eq 'HASH' && $meta->{ok} && $meta->{rel_path};
+
+  my $rel = $meta->{rel_path};
+  return (undef, undef) if $rel =~ m{(?:^|/)\.\.(?:/|$)};
+  my $mime = ($rel =~ /\.flac$/i) ? 'audio/flac' : 'audio/mpeg';
+  my $dest = File::Spec->catfile($music_base_dir, split m{/}, $rel);
+  my $remote_md5 = $meta->{md5} // '';
+
+  if (-r $dest && ($remote_md5 eq '' || _file_md5($dest) eq $remote_md5)) {
+    return ($rel, $mime);
   }
-} ## end if ($title)
+
+  my $dest_dir = File::Basename::dirname($dest);
+  File::Path::make_path($dest_dir) unless -d $dest_dir;
+  my $tmp = "$dest.tmp.$$";
+  my $dl_http = HTTP::Tiny->new(timeout => 60);
+  my $dl_url = $upstream_sync_url . '?action=audio_get&path=' . $q->escape($rel);
+  my $dl_res = $dl_http->mirror($dl_url, $tmp);
+  if ($dl_res->{success} && -s $tmp && ($remote_md5 eq '' || _file_md5($tmp) eq $remote_md5)) {
+    rename($tmp, $dest);
+    return ($rel, $mime) if -r $dest;
+  }
+  unlink $tmp if -e $tmp;
+  return -r $dest ? ($rel, $mime) : (undef, undef);
+}
+
+sub resolveMusicFile {
+  my ($music_path, $title) = @_;
+  my @candidates;
+  my $query_key;
+
+  if (defined $music_path && $music_path ne '') {
+    my $rel = $music_path;
+    $rel =~ s{\\}{/}g;
+    $rel =~ s{^/?Music/}{}i;
+    $rel =~ s{^\s+|\s+$}{}g;
+    if ($rel ne '' && $rel !~ /(?:^|\/)\.\.(?:\/|$)/) {
+      $query_key = $rel;
+      if ($rel =~ /\.(mp3|flac)$/i) {
+        push @candidates, [$rel, lc($1) eq 'flac' ? 'audio/flac' : 'audio/mpeg'];
+      } else {
+        push @candidates, ["$rel.mp3", 'audio/mpeg'], ["$rel.flac", 'audio/flac'];
+      }
+    }
+  }
+
+  if (defined $title && $title ne '') {
+    $query_key //= $title;
+    push @candidates, ["$title.mp3", 'audio/mpeg'], ["$title.flac", 'audio/flac'];
+  }
+
+  # If /opt/songbook/Music is a cache directory (not a symlink to /Music), validate/fetch from upstream
+  if (!-l $music_base_dir && defined $query_key) {
+    my ($u_rel, $u_mime) = _fetch_upstream_audio($query_key);
+    return ($u_rel, $u_mime) if defined $u_rel;
+  }
+
+  for my $cand (@candidates) {
+    my ($rel, $mime) = @$cand;
+    my $full = File::Spec->catfile($music_base_dir, split m{/}, $rel);
+    return ($rel, $mime) if -r $full;
+  }
+  return (undef, undef);
+}
+
+# Check for music file using {musicpath:...} first, falling back to title
+my ($resolved_rel, $resolved_mime) = resolveMusicFile($meta->{musicpath}, $title);
+if (defined $resolved_rel) {
+  my $encoded_rel = join('/', map { $q->escape($_) } split m{/}, $resolved_rel);
+  $music_file_web_path = "$music_web_path/$encoded_rel";
+  $audio_source = qq{<source src="$music_file_web_path" type="$resolved_mime">};
+}
 my $audio_player = '';
 if ($audio_source) {
   my $style_attr = 'padding:0; margin:0; width: 95%; vertical-align: middle;';
@@ -1151,7 +1245,7 @@ if (defined $setlist_name_param && $setlist_name_param ne '') {
 
   # Create link back to displayset.php
   my $setlist_display_url =
-    "/songbook/displayset.php?set=" . $q->escape ($setlist_name_param);
+    "/songbook/displayplaylist.php?playlist=" . $q->escape ($setlist_name_param);
 
   # Prepare link text by removing .lst extension
   (my $setlist_display_name = $setlist_name_param) =~
@@ -1163,7 +1257,7 @@ if (defined $setlist_name_param && $setlist_name_param ne '') {
 
   # --- Wrap the link in a div with id="title" ---
   $setlist_link_html_wrapped =
-    $q->div ({-id => 'title'}, 'Set: ' . $setlist_link);
+    $q->div ({-id => 'title'}, 'Playlist: ' . $setlist_link);
 } ## end if (defined $setlist_name_param...)
 
 # --- Insert Mobile Search Bar Here (Top of Content) ---

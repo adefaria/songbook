@@ -1,7 +1,7 @@
 {title:Ticket to Ride}
 {subtitle:Beatles}
 {duration:3:52}
-{musicpath:Music/Ticket to Ride.mp3}
+{musicpath:Rock/Beatles/One/Ticket To Ride}
 
 {c:Intro}
 

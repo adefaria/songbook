@@ -1,7 +1,7 @@
 {title:Waterfall Country}
 {subtitle:Andrew DeFaria}
 {duration:4:13}
-{musicpath:Music/Waterfall Country.mp3}
+{musicpath:Rock/Andrew DeFaria/Songs From the Heart/Waterfall Country}
 {key:D}
 
 {c:Verse 1}

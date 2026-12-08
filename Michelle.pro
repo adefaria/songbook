@@ -1,7 +1,7 @@
 {title:Michelle}
 {subtitle:Beatles}
 {capo:5}
-{musicpath:Music/Michelle.mp3}
+{musicpath:Jazz/Tommy Emmanuel/Live One/Michelle}
 {duration:2:49}
 {key:F}
 

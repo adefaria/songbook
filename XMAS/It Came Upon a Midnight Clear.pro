@@ -1,6 +1,6 @@
 {title:It Came Upon a Midnight Clear}
 {subtitle:Traditional}
-{musicpath:Music/It Came Upon a Midnight Clear.mp3}
+{musicpath:Progressive/Keith Emerson/The Christmas Album/It Came Upon a Midnight Clear}
 {duration:3:29}
 {key:Bb}
 

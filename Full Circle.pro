@@ -1,6 +1,6 @@
 {title:Full Circle}
 {subtitle:Mike Fraser}
-{musicpath:Music/Full Circle.mp3}
+{musicpath:Rock/Mike Fraser/Full Circle}
 {key:D}
 
 {c:Intro}

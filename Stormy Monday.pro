@@ -1,7 +1,7 @@
 {title:Stormy Monday}
 {subtitle:Allman Brothers}
 {duration:8:49}
-{musicpath:Music/Stormy Monday.mp3}
+{musicpath:Rock/Allman Brothers/Singles/Stormy Monday}
 {key:Gm}
 
 They call it Stormy Monday

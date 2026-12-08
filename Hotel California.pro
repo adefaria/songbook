@@ -1,6 +1,6 @@
 {title:Hotel California}
 {subtitle:Eagles}
-{musicpath:Music/Hotel California.mp3}
+{musicpath:Rock/The Eagles/Hell Freezes Over/Hotel California}
 {duration:6:31}
 {key:Bm}
 

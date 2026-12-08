@@ -1,6 +1,6 @@
 {title:Revolution}
 {subtitle:Beatles}
-{musicpath:Music/Revolution.mp3}
+{musicpath:Rock/Beatles/Singles/Revolution}
 {duration:3:28}
 {key:A}
 

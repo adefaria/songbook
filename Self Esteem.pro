@@ -1,7 +1,7 @@
 {title:Self Esteem}
 {subtitle:The Offspring}
 {duration:3:22}
-{musicpath:Music/Self Esteem.mp3}
+{musicpath:Rock/Offspring/Smash/Self Esteem}
 {key:G}
 
 I wrote her off for the tenth time today

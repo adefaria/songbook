@@ -1,6 +1,6 @@
 {title:Give a Little Bit}
 {subtitle:Roger Hodgson}
-{musicpath:Music/Give a Little Bit.mp3}
+{musicpath:Staging/Supertramp/Singles/Give a Little Bit}
 {duration:4:09}
 {key:D}
 

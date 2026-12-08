@@ -1,6 +1,6 @@
 {title:Your Momma Don't Dance}
 {subtitle:Loggins and Messina}
-{musicpath:Music/Your Momma Don't Dance.mp3}
+{musicpath:Rock/ARM/With Vocals/Your Momma Don't Dance}
 {duration:2:49}
 {key:C}
 

@@ -1,7 +1,7 @@
 {title:Mustang Sally}
 {subtitle:Wilson Picket}
 {duration:3:08}
-{musicpath:Music/Mustang Sally}
+{musicpath:Staging/Wilson Picket/Singles/Mustang Sally}
 {key:C}
 
 [C9]

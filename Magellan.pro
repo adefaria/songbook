@@ -1,7 +1,7 @@
 {title:Magellan}
 {subtitle:Mike Fraser}
 {duration:4:42}
-{musicpath:Music/Magellan.mp3}
+{musicpath:Rock/Mike Fraser/For an Audience of One/Magellan}
 {key:D}
 
 [D6] [Dmaj7] [D] [Dmaj7] 2x

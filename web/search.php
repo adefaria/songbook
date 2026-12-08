@@ -318,14 +318,14 @@ $totalMatches = count($artistMatches) + count($setMatches) + count($songMatches)
               global $songbook;
               $relPath = str_replace($songbook . '/', '', $set['file']);
               ?>
-              Set:
+              Playlist:
               <a
-                href="displayset.php?set=<?php echo urlencode($relPath); ?>"><?php echo htmlspecialchars($set['name']); ?></a>
+                href="displayplaylist.php?playlist=<?php echo urlencode($relPath); ?>"><?php echo htmlspecialchars($set['name']); ?></a>
             </div>
             <div class="song-card-meta">
               <?php
               if (empty($set['songs'])) {
-                echo "No songs found in set";
+                echo "No songs found in playlist";
               } else {
                 echo "<ul style='margin: 0; padding-left: 20px;'>";
                 foreach ($set['songs'] as $sTitle) {

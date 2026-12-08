@@ -1,6 +1,6 @@
 {title:Jingle Bell Rock and Rockin' Around the Christmas Tree}
 {subtitle:Tommy Emmanuel}
-{musicpath:Music/Jingle Bell Rock and Rockin' Around the Christmas Tree.mp3}
+{musicpath:Christmas/Tommy Emmanuel/Singles/Jingle Bell Rock and Rockin' Around the Christmas Tree}
 {duration:3:25}
 {key:G}
 

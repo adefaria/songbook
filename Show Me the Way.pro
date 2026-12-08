@@ -1,6 +1,6 @@
 {title:Show Me the Way}
 {subtitle:Peter Frampton}
-{musicpath:Music/Show Me the Way.mp3}
+{musicpath:Progressive/Nektar/Down to Earth/Show Me the Way}
 {duration:4:37}
 {metronome:113}
 {key:D}

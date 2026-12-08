@@ -1,7 +1,7 @@
 {title:Act Naturally}
 {subtitle:Beatles}
 {duration:2:30}
-{musicpath:Music/Act Naturally.mp3}
+{musicpath:Rock/Beatles/Singles/Act Naturally}
 {key:G}
 
 [g] [f#] [e] [D7] [G]

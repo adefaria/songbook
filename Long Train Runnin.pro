@@ -1,6 +1,6 @@
 {title:Long Train Runnin}
 {subtitle:Doobie Brothers}
-{musicpath:Music/Long Train Runnin.mp3}
+{musicpath:Rock/The Doobie Brothers/Greatest Hits [UK]/Long Train Runnin}
 {duration:3:43}
 {key:Gm}
 

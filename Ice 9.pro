@@ -1,6 +1,6 @@
 {title:Ice 9}
 {subtitle:Joe Satriani}
-{musicpath:Music/Ice 9.mp3}
+{musicpath:Rock/Joe Satriani/Surfing with the Alien/Ice 9}
 {duration:4:01}
 {key:C#}
 

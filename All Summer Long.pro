@@ -60,4 +60,4 @@ Singing "Sweet Home Alabama" all summer long
 Singing "Sweet Home Alabama" all summer long
 Singing "Sweet Home Alabama" all summer long
 
-{musicpath:Music/All Summer Long.mp3}{musicpath:/storage/emulated/0/Music/All Summer Long.mp3}
+{musicpath:Heavy Metal/Kid Rock/Singles/All Summer Long}

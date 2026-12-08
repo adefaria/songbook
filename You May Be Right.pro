@@ -1,6 +1,6 @@
 {title:You May Be Right}
 {subtitle:Billy Joel}
-{musicpath:Music/You May Be Right.mp3}
+{musicpath:Staging/Billy Joel/Singles/You May Be Right}
 {duration:4:18}
 {key:A}
 

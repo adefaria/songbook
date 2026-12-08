@@ -1,6 +1,6 @@
 {title:Drugstore Novels}
 {subtitle:Cast of Shadows}
-{musicpath:Music/Drugstore Novels.mp3}
+{musicpath:Rock/Cast of Shadows/Face the Time/Drugstore Novels}
 {duration:4:32}
 {key:A}
 

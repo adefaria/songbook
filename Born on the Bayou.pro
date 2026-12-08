@@ -1,7 +1,7 @@
 {title:Born on the Bayou}
 {subtitle:John Forgerty}
 {duration:3:51}
-{musicpath:Music/Born on the Bayou.mp3}
+{musicpath:Staging/John Forgerty/Singles/Born on the Bayou}
 {key:E}
 
 [E7]Now, when I was just a little boy

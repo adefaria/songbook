@@ -1,6 +1,6 @@
 {title:Cryin' in the Rain}
 {subtitle:Cast of Shadows}
-{musicpath:Music/Cryin' in the Rain.mp3}
+{musicpath:Rock/Cast of Shadows/Face the Time/Cryin' in the Rain}
 {duration:4:30}
 {key:G}
 

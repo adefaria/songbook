@@ -219,10 +219,10 @@ function setsDropdown()
 {
     global $sets;
 
-    print "<form method=\"get\" action=\"displayset.php\" name=\"set\">";
-    print "Sets:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;";
-    print "<select name=\"set\" id=\"set-select\">";
-    print "<option value=''>Select a set...</option>";
+    print "<form method=\"get\" action=\"displayplaylist.php\" name=\"playlist\">";
+    print "Playlists:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;";
+    print "<select name=\"playlist\" id=\"set-select\">";
+    print "<option value=''>Select a playlist...</option>";
 
     sort($sets);
 

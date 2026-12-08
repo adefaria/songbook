@@ -1,7 +1,7 @@
 {title:La Bamba}
 {subtitle:Los Lobos}
 {duration:2:51}
-{musicpath:Music/La Bamba.mp3}
+{musicpath:Staging/Los Lobos/Singles/La Bamba}
 {key:C}
 
 {c:Intro}

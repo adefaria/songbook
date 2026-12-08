@@ -1,6 +1,6 @@
 {title:Boys}
 {subtitle:Beatles}
-{musicpath:Music/Boys.mp3}
+{musicpath:Rock/Beatles/Singles/Boys}
 {duration:2:27}
 {key:E}
 

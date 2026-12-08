@@ -1,6 +1,6 @@
 {title:Mary Jane's Last Dance}
 {subtitle:Tom Petty}
-{musicpath:Music/Mary Jane's Last Dance.mp3}
+{musicpath:Staging/Tom Petty/Singles/Mary Jane's Last Dance}
 {duration:4:41}
 {key:Am}
 

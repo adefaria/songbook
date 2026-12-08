@@ -1,6 +1,6 @@
 {title:What I've Already Heard}
 {subtitle:Mike Fraser}
-{musicpath:Music/What I've Already Heard.mp3}
+{musicpath:Rock/Mike Fraser/What I've Already Heard}
 {duration:4:49}
 {key:E}
 

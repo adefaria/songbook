@@ -1,6 +1,6 @@
 {title:White Christmas}
 {subtitle:Traditional}
-{musicpath:Music/White Christmas.mp3}
+{musicpath:Christmas/Tommy Emmanuel/All I Want for Christmas/White Christmas}
 {duration:2:34}
 {key:G}
 

@@ -1,6 +1,6 @@
 {title:Imagine}
 {subtitle:John Lennon}
-{musicpath:Music/Imagine.mp3}
+{musicpath:Jazz/Chet Akins/C.G.P./Imagine}
 {duration:3:54}
 {key:C}
 

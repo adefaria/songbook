@@ -1,6 +1,6 @@
 {title:I Still Can't Say Goodbye}
 {subtitle:Chet Atkins}
-{musicpath:Music/I Still Can't Say Goodbye.mp3}
+{musicpath:Jazz/Chet Akins/C.G.P./I Still Can't Say Goodbye}
 {duration:3:55}
 {key:A}
 {capo:2}

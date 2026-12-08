@@ -1,6 +1,6 @@
 {title:Get Back}
 {subtitle:Beatles}
-{musicpath:Music/Get Back.mp3}
+{musicpath:Rock/Beatles/Let It Be... Naked/Get Back}
 {key:A}
 {duration:3:10}
 

@@ -1,6 +1,6 @@
 {title:Stray Cat Strut}
 {subtitle:Stray Cats}
-{musicpath:Music/Stray Cat Strut.mp3}
+{musicpath:Rock/Stray Cats/Stray Cat Strut}
 {duration:3:21}
 {key:Cm}
 

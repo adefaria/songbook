@@ -1,7 +1,7 @@
 {title:Roll With the Changes}
 {subtitle:REO Speedwagon}
 {duration:5:36}
-{musicpath:Music/Roll With the Changes.mp3}
+{musicpath:Rock/REO Speedwagon/Singles/Roll With the Changes}
 {key:C}
 
 As soon as you are able

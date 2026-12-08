@@ -1,6 +1,6 @@
 {title:Tuesday Afternoon}
 {subtitle:Moody Blues}
-{musicpath:Music/Tuesday Afternoon.mp3}
+{musicpath:Staging/Moody Blues/Singles/Tuesday Afternoon}
 {duration:4:57}
 {key:Am}
 

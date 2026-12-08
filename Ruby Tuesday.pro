@@ -31,4 +31,4 @@ Ain't life unkind?
 
 {c:Chorus 2x}
 
-{musicpath:Music/Ruby Tuesday.mp3}
+{musicpath:Rock/Rolling Stones/Forty Licks/Ruby Tuesday}

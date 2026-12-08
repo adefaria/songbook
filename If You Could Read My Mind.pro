@@ -1,6 +1,6 @@
 {title:If You Could Read My Mind}
 {subtitle:Gordon Lightfoot}
-{musicpath:Music/If You Could Read My Mind.mp3}
+{musicpath:Staging/Gordon Lightfoot/Singles/If You Could Read My Mind}
 {duration:3:49}
 {key:G}
 

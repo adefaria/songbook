@@ -1,6 +1,6 @@
 {title:Joy to the World}
 {subtitle:Traditional}
-{musicpath:Music/Joy to the World.mp3}
+{musicpath:Rock/Steve Morse/Joy To The World}
 {duration:2:09}
 {key:D}
 

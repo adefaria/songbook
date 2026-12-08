@@ -1,7 +1,7 @@
 {title:Paranoid}
 {subtitle:Black Sabbath}
 {duration:2:49}
-{musicpath:Music/Paranoid.mp3}
+{musicpath:Heavy Metal/Black Sabbath/Singles/Paranoid}
 {key:Em}
 
 Finished with my woman 'cause

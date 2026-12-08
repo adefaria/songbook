@@ -1,6 +1,6 @@
 {title:Shine on You Crazy Diamond (Short)}
 {subtitle:Pink Floyd}
-{musicpath:Music/Shine on You Crazy Diamond (Short).mp3}
+{musicpath:Progressive/Pink Floyd/Wish You Where Here/Shine on You Crazy Diamond (Short)}
 {duration:9:52}
 {key:Gm}
 

@@ -1,6 +1,6 @@
 {title:Brandy}
 {subtitle:Looking Glass}
-{musicpath:Music/Brandy.mp3}
+{musicpath:Staging/Looking Glass/Singles/Brandy}
 {duration:3:09}
 {key:E}
 

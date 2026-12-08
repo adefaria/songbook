@@ -1,6 +1,6 @@
 {title:Twist and Shout}
 {subtitle:Beatles}
-{musicpath:Music/Twist and Shout.mp3}
+{musicpath:Rock/Beatles/Singles/Twist and Shout}
 {duration:2:36}
 {key:D}
 

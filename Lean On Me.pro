@@ -1,6 +1,6 @@
 {title:Lean on Me}
 {subtitle:Temptations}
-{musicpath:Music/Lean On Me.mp3}
+{musicpath:Rock/The Temptations/Singles/Lean On Me}
 {duration:4:55}
 {key:C}
 

@@ -1,6 +1,6 @@
 {title:Dust in the Wind}
 {subtitle:Kansas}
-{musicpath:Music/Dust in the Wind.mp3}
+{musicpath:Progressive/Kansas/Point of Know Return/Dust In The Wind}
 {duration:3:31}
 {key:C}
 

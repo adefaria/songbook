@@ -1,6 +1,6 @@
 {title:Wild Nights}
 {subtitle:Van Morrison}
-{musicpath:Music/Wild Nights.mp3}
+{musicpath:Acoustic/Van Morrison/The Best of Van Morrison [Mercury]/Wild Nights}
 {duration:3:31}
 {key:G}
 

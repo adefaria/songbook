@@ -1,6 +1,6 @@
 {title:Spooky}
 {subtitle:Atlanta Rhythm Section}
-{musicpath:Music/Spooky.mp3}
+{musicpath:Aztec/Spooky}
 {duration:4:59}
 {key:Em}
 

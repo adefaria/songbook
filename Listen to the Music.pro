@@ -1,6 +1,6 @@
 {title:Listen to the Music}
 {subtitle:Doobie Brothers}
-{musicpath:Music/Listen to the Music.mp3}
+{musicpath:Staging/Doobie Brothers/Singles/Listen to the Music}
 {duration:3:48}
 {key:E}
 

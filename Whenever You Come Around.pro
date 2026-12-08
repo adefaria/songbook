@@ -1,7 +1,7 @@
 {title:Whenever You Come Around}
 {subtitle:Vince Gill}
 {duration:3:41}
-{musicpath:Music/Whenever You Come Around.mp3}
+{musicpath:Country/Lefty/Whenever You Come Around}
 {key:A}
 
 The face of an angel, pretty eyes that shine

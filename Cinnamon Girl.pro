@@ -1,6 +1,6 @@
 {title:Cinnamon Girl}
 {subtitle:Neil Young}
-{musicpath:Music/Cinnamon Girl.mp3}
+{musicpath:Staging/Neil Young/Singles/Cinnamon Girl}
 {duration:3:01}
 {key:D}
 

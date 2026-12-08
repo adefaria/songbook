@@ -1,6 +1,6 @@
 {title:Cowgirl In The Sand}
 {subtitle:Neil Young}
-{musicpath:Music/Cowgirl In The Sand.mp3}
+{musicpath:Staging/Neil Young/Singles/Cowgirl in the Sand}
 {duration:10:07}
 {key:Am}
 

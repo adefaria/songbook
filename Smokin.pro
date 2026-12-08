@@ -1,7 +1,7 @@
 {title:Smokin}
 {subtitle:Boston}
 {duration:4:23}
-{musicpath:Music/Smokin.mp3}
+{musicpath:Rock/Boston/Singles/Smokin}
 {key:A}
 
 We're gonna play you a song, a little bit of rock-n-roll

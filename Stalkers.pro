@@ -1,6 +1,6 @@
 {title:Stalkers}
 {subtitle:Red Shoes for Romeo}
-{musicpath:Music/Stalkers.mp3}
+{musicpath:Rock/Red Shoes For Romeo/Gypsy Fortune Teller/Stalkers}
 {duration:4:12}
 {key:Em}
 

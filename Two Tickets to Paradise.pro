@@ -1,7 +1,7 @@
 {title:Two Tickets to Paradise}
 {subtitle:Eddie Money}
 {duration:3:55}
-{musicpath:Music/Two Tickets to Paradise.mp3}
+{musicpath:Staging/Eddie Money/Singles/Two Tickets to Paradise}
 {key:Em}
 
 I've got a surprise especially for you

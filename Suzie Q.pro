@@ -1,7 +1,7 @@
 {title:Suzie Q}
 {subtitle:Creedence Clearwater Revival}
 {duration:4:36}
-{musicpath:Music/Suzie Q.mp3}
+{musicpath:Staging/Creedence Clearwater Revival/Singles/Suzie Q}
 {key:E}
 
 {c:Chorus}

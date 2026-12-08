@@ -1,6 +1,6 @@
 {title:The Christmas Song}
 {subtitle:Traditional}
-{musicpath:Music/The Christmas Song.mp3}
+{musicpath:Jazz/Tommy Emmanuel/Christmas Memories/The Christmas Song}
 {duration:3:30}
 {key:C}
 

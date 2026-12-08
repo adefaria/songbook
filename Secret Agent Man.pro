@@ -1,6 +1,6 @@
 {title:Secret Agent Man}
 {subtitle:Johnny Rivers}
-{musicpath:Music/Secret Agent Man.mp3}
+{musicpath:Staging/Johnny Rivers/Singles/Secret Agent Man}
 {duration:3:10}
 {key:Em}
 

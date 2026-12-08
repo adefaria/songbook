@@ -1,6 +1,6 @@
 {title:Jingle Bells}
 {subtitle:Traditional}
-{musicpath:Music/Jingle Bells.mp3}
+{musicpath:Christmas/Tommy Emmanuel/All I Want for Christmas/Jingle Bells}
 {duration:2:30}
 {key:A}
 

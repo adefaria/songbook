@@ -1,7 +1,7 @@
 {title:Merry Go Round}
 {subtitle:Andrew DeFaria}
 {duration:3:13}
-{musicpath:Music/Merry Go Round.mp3}
+{musicpath:Rock/Andrew DeFaria/Songs From the Heart/Merry Go Round}
 {key:D}
 
 {c:Verse 1}

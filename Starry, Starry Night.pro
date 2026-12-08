@@ -1,6 +1,6 @@
 {title:Starry, Starry Night}
 {subtitle:Donovan}
-{musicpath:Music/Starry, Starry Night.mp3}
+{musicpath:Staging/Donovan/Singles/Starry, Starry Night}
 {duration:3:58}
 {key:G}
 

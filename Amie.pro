@@ -37,4 +37,4 @@ If its[C] one of us I'm sure we'll both will[E] see
 
 {c:Chorus 2x}
 
-{musicpath:Music/Amie.mp3}
+{musicpath:Rock/Pure Prairie League/Best Of Pure Prairie League/Amie}

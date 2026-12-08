@@ -1,6 +1,6 @@
 {title:Feliz Navidad}
 {subtitle:Traditional}
-{musicpath:Music/Feliz Navidad.mp3}
+{musicpath:Christmas/Traditional/Singles/Feliz Navidad}
 {duration:3:12}
 {key:C}
 

@@ -1,6 +1,6 @@
 {title:It Won't Be Long}
 {subtitle:Beatles}
-{musicpath:Music/It Won't Be Long.mp3}
+{musicpath:Rock/Beatles/Singles/It Won't Be Long}
 {duration:2:14}
 {key:E}
 

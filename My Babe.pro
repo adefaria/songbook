@@ -1,6 +1,6 @@
 {title:My Babe}
 {subtitle:Little Walter}
-{musicpath:Music/My Babe.mp3}
+{musicpath:Staging/Little Walter/Singles/My Babe}
 {duration:2:57}
 {key:F}
 

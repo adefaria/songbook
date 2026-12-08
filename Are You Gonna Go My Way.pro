@@ -1,7 +1,7 @@
 {title:Are You Gonna Go My Way}
 {subtitle:Lenny Kravitz}
 {duration:3:36}
-{musicpath:Music/Are You Gonna Go My Way.mp3}
+{musicpath:Rock/Lenny Kravitz/Are You Gonna Go My Way}
 {key:Em}
 
 I was born long ago

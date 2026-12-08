@@ -1,7 +1,7 @@
 {title:The Heart's Passion (Sex in the Groove)}
 {subtitle:Andrew DeFaria}
 {duration:4:56}
-{musicpath:Music/The Heart's Passion (Sex in the Groove)}
+{musicpath:Rock/Andrew DeFaria/Songs From the Heart/The Heart's Passion (Sex in the Groove)}
 {key:D}
 
 {c:Verse 1}

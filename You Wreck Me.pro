@@ -1,7 +1,7 @@
 {title:You Wreck Me}
 {subtitle:Tom Petty}
 {duration:3:30}
-{musicpath:Music/You Wreck Me.mp3}
+{musicpath:Staging/Tom Petty/Singles/You Wreck Me}
 {key:E}
 
 Tonight we ride Right or wrong

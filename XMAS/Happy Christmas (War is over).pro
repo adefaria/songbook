@@ -1,6 +1,6 @@
 {title:Happy Christmas (War is over)}
 {subtitle:John Lennon}
-{musicpath:Music/Happy Christmas (War is over).mp3}
+{musicpath:Jazz/Joe Robinson/Christmas au chalet/Happy Christmas (War Is Over)}
 {duration:3:35}
 {key:A}
 

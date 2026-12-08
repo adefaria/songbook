@@ -1,6 +1,6 @@
 {title:Blue Christmas}
 {subtitle:Elvis Presley}
-{musicpath:Music/Blue Christmas.mp3}
+{musicpath:Christmas/Elvis Presley/Singles/Blue Christmas}
 {duration:2:07}
 {key:E}
 

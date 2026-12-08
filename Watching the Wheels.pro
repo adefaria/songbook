@@ -1,6 +1,6 @@
 {title:Watching the Wheels}
 {subtitle:John Lennon}
-{musicpath:Music/Watching the Wheels.mp3}
+{musicpath:Rock/John Lennon/Double Fantasy (with Yoko Ono 1980)/Watching The Wheels}
 {duration:3:33}
 {key:C}
 

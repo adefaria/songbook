@@ -1,6 +1,6 @@
 {title:Dig a Pony}
 {subtitle:Beatles}
-{musicpath:Music/Dig a Pony.mp3}
+{musicpath:Rock/Beatles/Let It Be... Naked/Dig A Pony}
 {duration:3:55}
 {key:A}
 

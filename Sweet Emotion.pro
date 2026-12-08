@@ -1,7 +1,7 @@
 {title:Sweet Emotion}
 {subtitle:Aerosmith}
 {duration:4:34}
-{musicpath:Music/Sweet Emotion.mp3}
+{musicpath:Heavy Metal/Aerosmith/Singles/Sweet Emotion}
 {key:A}
 
 Sweet emotion

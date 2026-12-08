@@ -1,6 +1,6 @@
 {title:Comfortably Numb}
 {subtitle:Pink Floyd}
-{musicpath:Music/Comfortably Numb.mp3}
+{musicpath:Progressive/Pink Floyd/The Wall/Comfortably Numb}
 {duration:6:22}
 {key:Bm}
 

@@ -1,6 +1,6 @@
 {title:Lady Madonna}
 {subtitle:Beatles}
-{musicpath:Music/Lady Madonna.mp3}
+{musicpath:Rock/Beatles/One/Lady Madonna}
 {duration:2:17}
 {key:A}
 

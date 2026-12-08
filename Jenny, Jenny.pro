@@ -1,6 +1,6 @@
 {title:Jenny, Jenny}
 {subtitle:Tommy Tutone}
-{musicpath:Music/Jenny, Jenny.mp3}
+{musicpath:Rock/Andrew DeFaria/Portrait/Jenny, Jenny}
 {duration:3:47}
 {key:F#m}
 

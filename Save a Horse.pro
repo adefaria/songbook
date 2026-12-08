@@ -1,7 +1,7 @@
 {title:Save a Horse}
 {subtitle:Big and Rich}
 {duration:3:21}
-{musicpath:Music/Save a Horse.mp3}
+{musicpath:Country/Lefty/Save a Horse}
 {key:E}
 
 DUM-DE-DE-DUM, DE-DE-DUM-DE-DE-DUM, DE-DAA-DAAAAA

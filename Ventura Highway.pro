@@ -1,6 +1,6 @@
 {title:Ventura Highway}
 {subtitle:America}
-{musicpath:Music/Ventura Highway.mp3}
+{musicpath:Rock/ARM/With Vocals/Ventura Highway}
 {duration:3:38}
 {key:D}
 

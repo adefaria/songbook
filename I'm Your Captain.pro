@@ -1,6 +1,6 @@
 {title:I'm Your Captain}
 {subtitle:Grand Funk Railroad}
-{musicpath:Music/I'm Your Captain.mp3}
+{musicpath:Rock/Grand Funk Railroad/Closer to Home/I'm Your Captain}
 {duration:10:13}
 {key:D}
 

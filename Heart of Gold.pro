@@ -1,6 +1,6 @@
 {title:Heart of Gold}
 {subtitle:Neil Young}
-{musicpath:Music/Heart of Gold.mp3}
+{musicpath:Rock/Neil Young/Harvest/Heart of Gold}
 {duration:3:11}
 {key:Em}
 

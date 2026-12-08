@@ -1,6 +1,6 @@
 {title:Every Breath You Take}
 {subtitle:Sting}
-{musicpath:Music/Every Breath You Take.mp3}
+{musicpath:Rock/The Police/Every Breath You Take - The Classics/Every Breath You Take}
 {duration:3:48}
 {key:G}
 

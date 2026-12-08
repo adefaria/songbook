@@ -1,6 +1,6 @@
 {title:Summer Breeze}
 {subtitle:Seals and Crofts}
-{musicpath:Music/Summer Breeze.mp3}
+{musicpath:Aztec/Summer Breeze}
 {duration:3:28}
 {key:Em}
 

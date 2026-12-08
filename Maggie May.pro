@@ -1,6 +1,6 @@
 {title:Maggie May}
 {subtitle:Rod Stewart}
-{musicpath:Music/Maggie May.mp3}
+{musicpath:Staging/Rod Stewart/Singles/Maggie May}
 {duration:5:46}
 {key:A}
 

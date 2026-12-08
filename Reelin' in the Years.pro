@@ -1,6 +1,6 @@
 {title:Reelin' in the Years}
 {subtitle:Steely Dan}
-{musicpath:Music/Reelin' in the Years.mp3}
+{musicpath:Rock/Andrew DeFaria/Reelin in the Years}
 {duration:4:42}
 {key:A}
 

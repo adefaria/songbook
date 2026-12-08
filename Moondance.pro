@@ -1,6 +1,6 @@
 {title:Moondance}
 {subtitle:Van Morrison}
-{musicpath:Music/Moondance.mp3}
+{musicpath:Aztec/Moondance}
 {duration:4:35}
 {key:Am}
 

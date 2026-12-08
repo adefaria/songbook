@@ -1,7 +1,7 @@
 {title:A Day in the Life}
 {subtitle:Beatles}
 {duration:5:13}
-{musicpath:Music/A Day in the Life.mp3}
+{musicpath:Rock/Jeff Beck/Jeff Beck - Performing This Week… Live At Ronnie Scott's/ (2008) Jeff Beck - Performing This Week… Live At Ronnie Scott's [FLAC 16 bit-44100Hz]/15. A Day In The Life}
 {key:G}
 
 [G] [Bm] [Em] [Em7] [C]

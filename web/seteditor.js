@@ -422,7 +422,7 @@ document.addEventListener("DOMContentLoaded", function () {
   window.addEventListener("beforeunload", function (e) {
     if (isDirty) {
       e.preventDefault();
-      e.returnValue = "You have unsaved changes in your set list.";
+      e.returnValue = "You have unsaved changes in your playlist.";
       return e.returnValue;
     }
   });
@@ -443,7 +443,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     if (isDirty) {
       const confirmLeave = confirm(
-        "You have unsaved changes in your set list. Are you sure you want to leave without saving?"
+        "You have unsaved changes in your playlist. Are you sure you want to leave without saving?"
       );
       if (!confirmLeave) {
         e.preventDefault();

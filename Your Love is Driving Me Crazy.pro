@@ -1,6 +1,6 @@
 {title:Your Love is Driving Me Crazy}
 {subtitle:Sammy Hagar}
-{musicpath:Music/Your Love is Driving Me Crazy.mp3}
+{musicpath:Rock/Andrew DeFaria/Portrait/Your Love is Driving Me Crazy}
 {duration:3:32}
 {key:E}
 

@@ -1,6 +1,6 @@
 {title:Real Love}
 {subtitle:John Lennon}
-{musicpath:Music/Real Love.mp3}
+{musicpath:Rock/Beatles/Real Love}
 {duration:2:36}
 
 [C]All the little boys and [Cmaj7]girls

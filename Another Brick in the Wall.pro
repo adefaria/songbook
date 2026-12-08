@@ -1,6 +1,6 @@
 {title:Another Brick in the Wall}
 {subtitle:Pink Floyd}
-{musicpath:Music/Another Brick in the Wall.mp3}
+{musicpath:Progressive/Pink Floyd/Singles/Another Brick in the Wall}
 {duration:4:02}
 {key:Dm}
 

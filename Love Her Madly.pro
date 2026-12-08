@@ -1,6 +1,6 @@
 {title:Love Her Madly}
 {subtitle:Doors}
-{musicpath:Music/Love Her Madly.mp3}
+{musicpath:Rock/The Doors/Love Her Madly}
 {duration:3:41}
 {key:Am}
 

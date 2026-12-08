@@ -1,6 +1,6 @@
 {title:Norwegian Wood}
 {subtitle:Beatles}
-{musicpath:Music/Norwegian Wood.mp3}
+{musicpath:Rock/Beatles/The Beatles 1962 To 1966 (Dis/Norwegian Wood}
 {duration:2:05}
 {key:D}
 {tuning:D A D G B E}

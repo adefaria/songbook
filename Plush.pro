@@ -1,7 +1,7 @@
 {title:Plush}
 {subtitle:Stone Temple Pilots}
 {duration:5:14}
-{musicpath:Music/Plush.mp4}
+{musicpath:Staging/Stone Temple Pilots/Singles/Plush}
 {key:G}
 
 [G] [Bbdim] [C] [G] 2x

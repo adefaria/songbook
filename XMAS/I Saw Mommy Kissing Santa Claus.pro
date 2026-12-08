@@ -1,6 +1,6 @@
 {title:I Saw Mommy Kissing Santa Claus}
 {subtitle:Traditional}
-{musicpath:Music/I Saw Mommy Kissing Santa Claus.mp3}
+{musicpath:Christmas/Traditional/Singles/I Saw Mommy Kissing Santa Claus}
 {duration:2:27}
 {key:C}
 

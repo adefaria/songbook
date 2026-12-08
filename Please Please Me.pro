@@ -1,6 +1,6 @@
 {title:Please Please Me}
 {subtitle:Beatles}
-{musicpath:Music/Please Please Me.mp3}
+{musicpath:Rock/Beatles/Singles/Please Please Me}
 {duration:2:01}
 {key:E}
 

@@ -1,6 +1,6 @@
 {title:Silent Night}
 {subtitle:Traditional}
-{musicpath:Music/Silent Night.mp3}
+{musicpath:Christmas/Tommy Emmanuel/All I Want for Christmas/Silent Night}
 {duration:3:06}
 
 [C]Silent night! holy night

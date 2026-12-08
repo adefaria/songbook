@@ -1,6 +1,6 @@
 {title:We Three Kings}
 {subtitle:Traditional}
-{musicpath:Music/We Three Kings.mp3}
+{musicpath:Progressive/Keith Emerson/The Christmas Album/We Three Kings}
 {duration:3:16}
 {key:G}
 

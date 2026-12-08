@@ -1,6 +1,6 @@
 {title:Your Move}
 {subtitle:Yes}
-{musicpath:Music/Your Move.mp3}
+{musicpath:Progressive/Yes/Singles/Your Move}
 {duration:2:56}
 {key:E}
 

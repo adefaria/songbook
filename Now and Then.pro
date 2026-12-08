@@ -1,6 +1,6 @@
 {title:Now and Then}
 {subtitle:Beatles}
-{musicpath:Music/Now and Then.mp3}
+{musicpath:Rock/Beatles/Now and Then}
 {duration:4:20}
 
 [Am] [G6] 2x

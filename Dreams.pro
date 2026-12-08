@@ -1,7 +1,7 @@
 {title:Dreams}
 {subtitle:Fleetwood Mac}
 {duration:4:24}
-{musicpath:Music/Dreams.mp3}
+{musicpath:Heavy Metal/Van Halen/5150/Dreams}
 {key:Am}
 
 Now here you go again

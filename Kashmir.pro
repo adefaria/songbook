@@ -1,6 +1,6 @@
 {title:Kashmir}
 {subtitle:Led Zeppelin}
-{musicpath:Music/Kashmir.mp3}
+{musicpath:Heavy Metal/Led Zeppelin/Celebration Day/Kashmir}
 {duration:8:38}
 {key:D}
 {tuning:D A D G A D}

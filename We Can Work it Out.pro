@@ -1,6 +1,6 @@
 {title:We Can Work it Out}
 {subtitle:Beatles}
-{musicpath:Music/We Can Work it Out.mp3}
+{musicpath:Rock/Beatles/One/We can work it out}
 {duration:2:18}
 {key:D}
 

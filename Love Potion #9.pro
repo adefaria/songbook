@@ -1,6 +1,6 @@
 {title:Love Potion #9}
 {subtitle:The Searchers}
-{musicpath:Music/Love Potion #9.mp3}
+{musicpath:Staging/The Searchers/Singles/Love Potion #9}
 {duration:2:07}
 {key:Am}
 

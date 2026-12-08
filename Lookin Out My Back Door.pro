@@ -1,6 +1,6 @@
 {title:Lookin Out My Back Door}
 {subtitle:Creedence Clearwater Revival}
-{musicpath:Music/Lookin Out My Back Door.mp3}
+{musicpath:Staging/Creedence Clearwater Revival/Singles/Lookin Out My Back Door}
 {duration:2:25}
 {key:A}
 

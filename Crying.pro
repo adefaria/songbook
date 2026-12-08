@@ -1,6 +1,6 @@
 {title:Crying}
 {subtitle:Joe Satriani}
-{musicpath:Music/Crying.mp3}
+{musicpath:Rock/Joe Satriani/Singles/Crying}
 {duration:5:43}
 {key:E}
 

@@ -1,6 +1,6 @@
 {title:Nowhere Man}
 {subtitle:Beatles}
-{musicpath:Music/Nowhere Man.mp3}
+{musicpath:Aztec/Nowhere Man}
 {duration:2:44}
 {key:E}
 

@@ -2,7 +2,7 @@
 {subtitle:Beatles}
 {capo:2}
 {duration:1:45}
-{musicpath:Music/I Will.mp3}
+{musicpath:Rock/White Lion/Return of the Pride/I Will}
 {key:D}
 
 [D] [Bm] [Em] [A7] 2x

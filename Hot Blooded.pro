@@ -1,7 +1,7 @@
 {title:Hot Blooded}
 {subtitle:Foreigner}
 {duration:4:29}
-{musicpath:Music/Hot Blooded.mp3}
+{musicpath:Rock/Foreigner/Double Vision/Hot Blooded}
 {key:G}
 
 {c:Chorus}

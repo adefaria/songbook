@@ -1,6 +1,6 @@
 {title:Jingle Bell Rock}
 {subtitle:Tommy Emmanuel}
-{musicpath:Music/Jingle Bell Rock.mp3}
+{musicpath:Rock/Brian Setzer/Dig That Crazy Christmas/Jingle Bell Rock}
 {duration:2:31}
 {key:G}
 

@@ -1,6 +1,6 @@
 {title:Double Vision}
 {subtitle:Foreigner}
-{musicpath:Music/Double Vision.mp3}
+{musicpath:Rock/Foreigner/Double Vision/Double Vision}
 {duration:3:45}
 {key:A}
 

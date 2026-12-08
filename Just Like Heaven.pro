@@ -1,6 +1,6 @@
 {title:Just Like Heaven}
 {subtitle:The Cure}
-{musicpath:Music/Just Like Heaven.mp3}
+{musicpath:Pop/The Cure/Kiss me, Kiss me, Kiss me/Just Like Heaven}
 {duration:3:26}
 {key:A}
 

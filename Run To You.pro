@@ -1,6 +1,6 @@
 {title:Run To You}
 {subtitle:Bryan Adams}
-{musicpath:Music/Run To You.mp3}
+{musicpath:Staging/Bryan Adams/Singles/Run To You}
 {duration:3:46}
 {capo:2}
 {key:F#m}

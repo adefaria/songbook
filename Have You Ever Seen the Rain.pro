@@ -1,6 +1,6 @@
 {title:Have You Ever Seen the Rain}
 {subtitle:Creedence Clearwater Revival}
-{musicpath:Music/Have You Ever Seen the Rain.mp3}
+{musicpath:Rock/Creedence Clearwater Revival/Chronicles_ New Best of Creedence Clearwater Revival/Have You Ever Seen the Rain}
 {duration:2:41}
 {key:C}
 {tempo:120}

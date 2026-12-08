@@ -1,7 +1,7 @@
 {title:You Really Got Me}
 {subtitle:Van Halen}
 {duration:2:34}
-{musicpath:Music/You Really Got Me.mp3}
+{musicpath:Heavy Metal/Van Halen/Van Halen I/You Really Got Me}
 {key:A}
 
 Girl, you really got me goin'

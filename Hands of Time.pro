@@ -1,7 +1,7 @@
 {title:Hands of Time}
 {subtitle:Red Shoes for Romeo}
 {duration:4:19}
-{musicpath:Music/Hands of Time.mp3}
+{musicpath:Rock/Red Shoes For Romeo/Gypsy Fortune Teller/Hands of Time}
 {key:A}
 
 [A] [F#m] [A] [F#m]

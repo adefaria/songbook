@@ -1,7 +1,7 @@
 {title:Make Up Your Mind}
 {subtitle:Andrew DeFaria}
 {duration:3:39}
-{musicpath:Music/Make Up Your Mind.mp3}
+{musicpath:Rock/Andrew DeFaria/Jersey 80s/Make Up Your Mind}
 {key:D}
 
 {c:Verse 1}

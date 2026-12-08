@@ -1,7 +1,7 @@
 {title:Seems Like a Dream}
 {subtitle:Andrew DeFaria}
 {duration:3:33}
-{musicpath:Music/Seems Like a Dream.flac}
+{musicpath:Rock/Andrew DeFaria/Jersey 80s/Seems Like a Dream}
 {key:G}
 
 {c:Verse 1}

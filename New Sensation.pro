@@ -1,7 +1,7 @@
 {title:New Sensation}
 {subtitle:INXS}
 {duration:3:39}
-{musicpath:Music/New Sensation.mp3}
+{musicpath:Rock/Bottoms Up/Bottoming Out in Monterey/New Sensation}
 {key:E}
 
 Live, baby, live

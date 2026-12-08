@@ -1,6 +1,6 @@
 {title:Different Devil}
 {subtitle:Chickenfoot}
-{musicpath:Music/Different Devil.mp3}
+{musicpath:Heavy Metal/Chickenfoot/Chickenfoot III/Different Devil}
 {duration:4:21}
 {metronome:120}
 {key:C}

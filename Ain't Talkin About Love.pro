@@ -1,7 +1,7 @@
 {title:Ain't Talkin About Love}
 {subtitle:Van Halen}
 {duration:3:48}
-{musicpath:Music/Ain't Talkin About Love.mp3}
+{musicpath:Heavy Metal/Van Halen/Singles/Ain't Talkin About Love}
 {key:Am}
 
 I heard the news, baby

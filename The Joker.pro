@@ -1,6 +1,6 @@
 {title:The Joker}
 {subtitle:Steve Miller}
-{musicpath:Music/The Joker.mp3}
+{musicpath:Rock/Steve Miller/Steve Miller Band Greatest Hits/The Joker}
 {duration:3:38}
 {key:G}
 

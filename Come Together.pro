@@ -1,6 +1,6 @@
 {title:Come Together}
 {subtitle:Beatles}
-{musicpath:Music/Come Together.Mp3}
+{musicpath:Rock/Beatles/One/Come Together}
 {duration:4:20}
 {key:D}
 

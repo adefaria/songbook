@@ -1,6 +1,6 @@
 {title:I'll Be Your Baby Tonight}
 {subtitle:Bob Dylan}
-{musicpath:Music/I'll Be Your Baby Tonight.mp3}
+{musicpath:Acoustic/Bob Dylan/Essential Bob Dylan (Disk 1)/I'll Be Your Baby Tonight}
 {duration:2:41}
 {key:C}
 

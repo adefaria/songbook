@@ -1,6 +1,6 @@
 {title:Serenade}
 {subtitle:Steve Miller}
-{musicpath:Music/Serenade.mp3}
+{musicpath:Rock/Steve Miller/Steve Miller Band Greatest Hits/Serenade}
 {duration:3:14}
 {key:Am}
 

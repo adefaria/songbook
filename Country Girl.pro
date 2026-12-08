@@ -1,7 +1,7 @@
 {title:Country Girl}
 {subtitle:Luke Bryan}
 {duration:4:21}
-{musicpath:Music/Country Girl.mp3}
+{musicpath:Country/Lefty/Country Girl}
 {key:Em}
 
 Hey girl, go on now

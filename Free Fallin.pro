@@ -1,6 +1,6 @@
 {title:Free Fallin}
 {subtitle:Tom Petty}
-{musicpath:Music/Free Fallin.mp3}
+{musicpath:Staging/Tom Petty/Anthology_ Through The Years/Free Fallin}
 {duration:4:15}
 {key:F}
 {capo:3}

@@ -1,6 +1,6 @@
 {title:Grief}
 {subtitle:Mike Fraser}
-{musicpath:Music/Grief.mp3}
+{musicpath:Rock/Mike Fraser/Grief}
 {duration:4:12}
 {key:C}
 

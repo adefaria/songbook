@@ -1,7 +1,7 @@
 {title:Brickhouse}
 {subtitle:Commadores}
 {duration:3:38}
-{musicpath:Music/Brickhouse.mp3}
+{musicpath:Rock/Bottoms Up/Bottoming Out in Monterey/Brickhouse}
 {key:Am}
 
 [C] [Bm] [Am] [Bm] [Am]

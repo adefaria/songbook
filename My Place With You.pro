@@ -1,6 +1,6 @@
 {title:My Place With You}
 {subtitle:Dan Graper}
-{musicpath:Music/My Place With You.mp3}
+{musicpath:Staging/Daniel Graper/Singles/My Place With You}
 {key:A}
 {capo:2}
 {duration:4:22}

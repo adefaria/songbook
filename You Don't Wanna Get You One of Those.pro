@@ -1,6 +1,6 @@
 {title:You Don't Wanna Get You One of Those}
 {subtitle:Mark Knofler}
-{musicpath:Music/You Don't Wanna Get You One of Those.mp3}
+{musicpath:Staging/Tommy Emmanuel & Mark Knofler/Singles/You Don't Wanna Get You One of Those}
 {duration:2:48}
 
 That old car would like to break your heart

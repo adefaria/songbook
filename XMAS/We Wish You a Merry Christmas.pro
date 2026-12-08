@@ -1,6 +1,6 @@
 {title:We Wish You a Merry Christmas}
 {subtitle:Traditional}
-{musicpath:Music/We Wish You a Merry Christmas.mp3}
+{musicpath:Jazz/Joe Robinson/Christmas au chalet/We Wish You a Merry Christmas}
 {duration:2:00}
 {key:G}
 

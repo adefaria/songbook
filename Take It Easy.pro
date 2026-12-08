@@ -1,6 +1,6 @@
 {title:Take It Easy}
 {subtitle:Eagles}
-{musicpath:Music/Take It Easy.mp3}
+{musicpath:Rock/The Eagles/Hell Freezes Over/Take It Easy}
 {duration:3:32}
 {key:G}
 

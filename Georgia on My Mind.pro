@@ -1,6 +1,6 @@
 {title:Georgia on My Mind}
 {subtitle:Ray Charles}
-{musicpath:Music/Georgia on My Mind.mp3}
+{musicpath:Jazz/Tommy Emmanuel/Center Stage/Georgia On My Mind}
 {duration:3:53}
 {key:G}
 

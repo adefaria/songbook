@@ -1,6 +1,6 @@
 {title:Wanted Dead or Alive}
 {subtitle:Bon Jovi}
-{musicpath:Music/Wanted Dead or Alive.mp3}
+{musicpath:Rock/Bon Jovi/Cross Road/Wanted Dead or Alive}
 {duration:4:10}
 {tuning:D A D G B E}
 

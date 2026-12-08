@@ -1,7 +1,7 @@
 {title:Kryptonite}
 {subtitle:3 Doors Down}
 {duration:3:55}
-{musicpath:Music/Kryptonite.mp3}
+{musicpath:Rock/3 Doors Down/Singles/Kryptonite}
 {key:Bm}
 
 Well, I took a walk around the world to ease my troubled mind

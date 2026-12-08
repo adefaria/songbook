@@ -1,7 +1,7 @@
 {title:Don't Fear the Reaper}
 {subtitle:Blue Öyster Cult}
 {duration:5:08}
-{musicpath:Music/Don't Fear the Reaper.mp3}
+{musicpath:Staging/Blue Öyster Cult/Singles/Don't Fear the Reaper}
 {key:Am}
 
 All our times have come

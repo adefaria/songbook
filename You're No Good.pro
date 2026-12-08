@@ -1,6 +1,6 @@
 {title:You're No Good}
 {subtitle:Linda Ronstadt}
-{musicpath:Music/You're No Good.mp3}
+{musicpath:Heavy Metal/Van Halen/Van Halen II/You're No Good}
 {duration:3:35}
 {key:Am}
 

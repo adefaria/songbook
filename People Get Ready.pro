@@ -1,6 +1,6 @@
 {title:People Get Ready}
 {subtitle:Rod Stewart}
-{musicpath:Music/People Get Ready.mp3}
+{musicpath:Rock/Jeff Beck/Best of Beck/People Get Ready}
 {duration:4:41}
 {key:D}
 

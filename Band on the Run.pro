@@ -1,6 +1,6 @@
 {title:Band on the Run}
 {subtitle:Beatles}
-{musicpath:Music/Band on the Run.mp3}
+{musicpath:Rock/Paul McCartney/Wings/Albums/1978 - Wings Greatest @320/06 - Band On The Run}
 {duration:5:09}
 {key:D}
 

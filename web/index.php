@@ -86,7 +86,7 @@
           <a href="/songs" target="_top" style="text-decoration: none;">
             <span class="home-icon" style="font-size: 40px; line-height: 1; color: #4285F4;">&#9835;</span>
           </a>
-          <div class="version-text">4.5</div>
+          <div class="version-text">5.0</div>
         </td>
         <td align="center">
           <h1><a href="/songs" target="_top" style="text-decoration: none; color: inherit;">Songbook</a></h1>
@@ -97,7 +97,7 @@
 
   <div id="content">
     <p>This is my songbook. It is designed to be a functional web app that can display lead sheets and play audio for
-      the songs in the Songbook. It also uses the store of ChordPro formated files and set lists shared from my
+      the songs in the Songbook. It also uses the store of ChordPro formated files and playlists shared from my
       NextCloud server to the Songbook App on my Android Tablet.</p>
 
     <!-- Navigation Bar (Compact, No Search, No Border) -->
@@ -120,10 +120,10 @@
         </select>
       </form>
 
-      <!-- Sets -->
-      <form method="get" action="displayset.php" style="margin:0; display: flex; gap: 8px; align-items: center;">
-        <select name="set" class="uniform-input-width" onchange="this.form.submit()" style="margin:0;">
-          <option value=''>Sets...</option>
+      <!-- Playlists -->
+      <form method="get" action="displayplaylist.php" style="margin:0; display: flex; gap: 8px; align-items: center;">
+        <select name="playlist" class="uniform-input-width" onchange="this.form.submit()" style="margin:0;">
+          <option value=''>Playlists...</option>
           <?php
           if (isset($sets) && is_array($sets)) {
             $sorted_sets = $sets;
@@ -135,7 +135,7 @@
           }
           ?>
         </select>
-        <a href="editset.php" class="btn btn-blue" style="font-size: 0.85rem; padding: 5px 10px; text-decoration: none;" title="Create a new set list"><span style="font-weight: bold; font-size: 1.1em; color: #ffffff; margin-right: 2px;">+</span> New Set</a>
+        <a href="editplaylist.php" class="btn btn-blue" style="font-size: 0.85rem; padding: 5px 10px; text-decoration: none;" title="Create a new playlist"><span style="font-weight: bold; font-size: 1.1em; color: #ffffff; margin-right: 2px;">+</span> New Playlist</a>
       </form>
 
 

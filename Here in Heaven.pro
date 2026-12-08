@@ -1,6 +1,6 @@
 {title:Here in Heaven}
 {subtitle:Mike Fraser}
-{musicpath:Music/Here in Heaven.wma}
+{musicpath:Rock/Mike Fraser/Here in Heaven}
 {key:D}
 
 Sometimes I can't escape the sensation kills the overload

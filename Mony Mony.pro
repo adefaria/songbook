@@ -1,7 +1,7 @@
 {title:Mony Mony}
 {subtitle:Billy Idol}
 {duration:5:02}
-{musicpath:Music/Mony Mony.mp3}
+{musicpath:Rock/Cast of Shadows/Covers/Mony Mony}
 {key:F#}
 
 [F#]

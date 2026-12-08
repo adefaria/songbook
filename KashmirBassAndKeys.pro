@@ -1,6 +1,6 @@
 {title:Kashmir2}
 {subtitle:Led Zeppelin}
-{musicpath:Music/Kashmir2.mp3}
+{musicpath:Heavy Metal/Led Zeppelin/Singles/Kashmir2}
 {duration:8:38}
 {key:D}
 {tuning:D A D G A D}

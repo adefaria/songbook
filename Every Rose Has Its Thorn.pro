@@ -1,6 +1,6 @@
 {title:Every Rose Has Its Thorn}
 {subtitle:Poison}
-{musicpath:Music/Every Rose Has Its Thorn.mp3}
+{musicpath:Rock/Poison/Singles/Every Rose Has Its Thorn}
 {duration:4:44}
 {key:G}
 

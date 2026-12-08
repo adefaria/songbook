@@ -1,6 +1,6 @@
 {title:Here Today}
 {subtitle:Paul McCartney}
-{musicpath:Music/Here Today.mp3}
+{musicpath:Rock/Paul McCartney/Discography/2003 - Back In The World (Live)/16 - Here Today}
 {duration:2:30}
 {key:C}
 

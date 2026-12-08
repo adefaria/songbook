@@ -1,6 +1,6 @@
 {title:One More Night}
 {subtitle:Bob Dylan}
-{musicpath:Music/One More Night.mp3}
+{musicpath:Staging/Bob Dylan/Singles/One More Night}
 {key:G}
 {duration:2:23}
 

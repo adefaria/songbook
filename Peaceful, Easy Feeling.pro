@@ -1,6 +1,6 @@
 {title:Peaceful, Easy Feeling}
 {subtitle:Eagles}
-{musicpath:Music/Peaceful, Easy Feeling.mp3}
+{musicpath:Rock/Aztec/Peaceful, Easy Feeling}
 {duration:4:18}
 {key:E}
 

@@ -1,7 +1,7 @@
 {title:Waterfall Reprise}
 {subtitle:Andrew DeFaria}
 {duration:4:13}
-{musicpath:Music/Waterfall Reprise.mp3}
+{musicpath:Rock/Andrew DeFaria/Songs From the Heart/Waterfall Reprise}
 {key:D}
 
 {c:Verse 1}

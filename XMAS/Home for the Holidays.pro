@@ -1,6 +1,6 @@
 {title:Home for the Holidays}
 {subtitle:Traditional}
-{musicpath:Music/Home for the Holidays.mp3}
+{musicpath:Christmas/Traditional/Singles/Home for the Holidays}
 {duration:2:35}
 {key:G}
 

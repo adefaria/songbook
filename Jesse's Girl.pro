@@ -1,7 +1,7 @@
 {title:Jesse's Girl}
 {subtitle:Rick Springfield}
 {duration:3:15}
-{musicpath:Music/Jesse's Girl.mp3}
+{musicpath:Staging/Rick Springfield/Singles/Jesse's Girl}
 {key:D}
 
 [D]Jesse [A]is a [Bm]friend [G] [A] [D]

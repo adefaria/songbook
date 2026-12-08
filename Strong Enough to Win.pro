@@ -1,7 +1,7 @@
 {title:Strong Enough to Win}
 {subtitle:Mike Fraser}
 {duration:4:31}
-{musicpath:Music/Strong Enough to Win.mp3}
+{musicpath:Rock/Mike Fraser/Strong Enough to Win}
 {key:A}
 
 [A] [Amaj7] [A6] [Amaj7]

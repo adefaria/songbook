@@ -1,6 +1,6 @@
 {title:Treasure}
 {subtitle:The Cure}
-{musicpath:Music/Treasure.mp3}
+{musicpath:Rock/The Cure/Wild Mood Swings/Treasure}
 {duration:3:46}
 {capo:2}
 {key:D}

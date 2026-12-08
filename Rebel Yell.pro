@@ -1,6 +1,6 @@
 {title:Rebel Yell}
 {subtitle:Billy Idol}
-{musicpath:Music/Rebel Yell.mp3}
+{musicpath:Rock/Cast of Shadows/Covers/Rebel Yell}
 {duration:4:46}
 {key:Bm}
 

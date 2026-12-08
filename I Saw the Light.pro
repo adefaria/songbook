@@ -1,6 +1,6 @@
 {title:I Saw the Light}
 {subtitle:Todd Rundgren}
-{musicpath:Music/I Saw the Light.mp3}
+{musicpath:Aztec/I Saw The Light}
 {duration:3:03}
 {key:Dm}
 Intro:

@@ -1,6 +1,6 @@
 {title:Desperado}
 {subtitle:Eagles}
-{musicpath:Music/Desperado.mp3}
+{musicpath:Rock/The Eagles/Hell Freezes Over/Desperado}
 {duration:3:34}
 {key:G}
 

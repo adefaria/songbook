@@ -1,6 +1,6 @@
 {title:California Dreamin}
 {subtitle:Moma's and Papa's}
-{musicpath:Music/California Dreamin.mp3}
+{musicpath:Staging/Moma's and Papa's/Singles/California Dreamin}
 {duration:2:44}
 {key:Eb}
 {capo:3}

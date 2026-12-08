@@ -1,7 +1,7 @@
 {title:Bang a Gong}
 {subtitle:T Rex}
 {duration:4:27}
-{musicpath:Music/Bang a Gong.mp3}
+{musicpath:Staging/T Rex/Singles/Bang a Gong}
 {key:E}
 
 [E]Well, you're dirty and sweet

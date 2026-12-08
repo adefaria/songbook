@@ -1,6 +1,6 @@
 {title:Mercy Mercy Me}
 {subtitle:Marvin Gaye}
-{musicpath:Music/Mercy Mercy Me.mp3}
+{musicpath:Misc/Marvin Gaye/Marvin Gaye_Greatest Hits/Mercy Mercy Me}
 {duration:3:17}
 {key:E}
 

@@ -1,6 +1,6 @@
 {title:Confessions}
 {subtitle:Tim Minchin}
-{musicpath:Music/Confessions.mp3}
+{musicpath:Staging/Tim Minchin/Singles/Confessions}
 {duration:6:08}
 {key:A}
 

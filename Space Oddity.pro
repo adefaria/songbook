@@ -1,6 +1,6 @@
 {title:Space Oddity}
 {subtitle:David Bowie}
-{musicpath:Music/Space Oddity.mp3}
+{musicpath:Rock/David Bowie/Space Oddity}
 {duration:5:05}
 {key:Em}
 

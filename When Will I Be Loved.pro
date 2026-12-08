@@ -1,6 +1,6 @@
 {title:When Will I Be Loved}
 {subtitle:Linda Ronstadt}
-{musicpath:Music/All You Need Is Love.mp3}
+{musicpath:Rock/Beatles/One/All You need is love}
 {duration:2:05}
 
 [E]I've been cheated

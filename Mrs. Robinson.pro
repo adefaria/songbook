@@ -1,6 +1,6 @@
 {title:Mrs. Robinson}
 {subtitle:Paul Simon}
-{musicpath:Music/Mrs. Robinson.mp3}
+{musicpath:Acoustic/Paul Simon/Singles/Mrs. Robinson}
 {duration:4:04}
 {key:E}
 {c:chorus}

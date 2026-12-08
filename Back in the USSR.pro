@@ -53,4 +53,4 @@ Yes, I'm free!
 Yeah, back in the U.S.S.R. 
 
 
-{musicpath:Music/Back in the USSR.mp3}
+{musicpath:Rock/Paul McCartney/Discography/1990 - Tripping The Live Fantastic @320/CD 2/05 - Back In The U.S.S.R.}

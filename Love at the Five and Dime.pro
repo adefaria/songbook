@@ -2,7 +2,7 @@
 {subtitle:Nanci Griffith}
 {duration:6:32}
 {key:C}
-{musicpath:Music/Love at the Five and Dime.mp3}
+{musicpath:Staging/Nanci Griffith/Singles/Love at the Five and Dime}
 
 
 [C]Rita was sixteen years, hazel eyes and chestnut hair

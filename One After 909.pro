@@ -1,6 +1,6 @@
 {title:One After 909}
 {subtitle:Beatles}
-{musicpath:Music/One After 909.mp3}
+{musicpath:Rock/Beatles/Let It Be... Naked/One After 909}
 {duration:2:54}
 {key:B}
 

@@ -1,6 +1,6 @@
 {title:Can't Get Enough of Your Love}
 {subtitle:Free}
-{musicpath:Music/Can't Get Enough of Your Love.mp3}
+{musicpath:Rock/Bad Company/Original Bad Company Anthology (1 of 2)/Can't Get Enough of Your Love}
 {duration:4:14}
 {key:C}
 

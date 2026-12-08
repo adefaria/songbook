@@ -1,6 +1,6 @@
 {title:You Really Got a Hold on Me}
 {subtitle:Beatles}
-{musicpath:Music/You Really Got a Hold on Me.mp3}
+{musicpath:Rock/Beatles/Singles/You Really Got a Hold on Me}
 {duration:2:59}
 
 [e] [e] [f#] [a] [b] [a] [f#]

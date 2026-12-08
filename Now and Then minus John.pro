@@ -1,6 +1,6 @@
 {title:Now and Then minus John}
 {subtitle:Beatles}
-{musicpath:Music/Now and Then minus John.mp3}
+{musicpath:Rock/Beatles/Singles/Now and Then minus John}
 {key:Am}
 {duration:4:20}
 

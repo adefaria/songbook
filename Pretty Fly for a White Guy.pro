@@ -1,7 +1,7 @@
 {title:Pretty Fly for a White Guy}
 {subtitle:The Offspring}
 {duration:3:22}
-{musicpath:Music/Pretty Fly for a White Guy.mp3}
+{musicpath:Rock/Offspring/Americana/Pretty Fly (For A White Guy)}
 {key:G}
 
 Gunter glieben glauten globen

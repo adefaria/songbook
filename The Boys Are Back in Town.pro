@@ -1,7 +1,7 @@
 {title:The Boys Are Back in Town}
 {subtitle:Thin Lizzy}
 {duration:4:30}
-{musicpath:Music/The Boys Are Back in Town.mp3}
+{musicpath:Staging/Thin Lizzy/Singles/The Boys Are Back in Town}
 {key:Ab}
 
 [Ab] [Bb] [Db] 3x

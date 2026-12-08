@@ -1,7 +1,7 @@
 {title:My Life}
 {subtitle:Andrew DeFaria}
 {duration:4:09}
-{musicpath:Music/My Life.flac}
+{musicpath:Rock/Andrew DeFaria/Jersey 80s/My Life}
 {key:D}
 
 {c:Verse 1}

@@ -1,6 +1,6 @@
 {title:From the Beginning}
 {subtitle:Emerson, Lake and Palmer}
-{musicpath:Music/From the Beginning.mp3}
+{musicpath:Aztec/From The Beginning}
 {duration:4:17}
 {key:Am}
 

@@ -1,7 +1,7 @@
 {title:Tears in Heaven}
 {subtitle:Eric Clapton}
 {duration:4:33}
-{musicpath:Music/Tears in Heaven.mp3}
+{musicpath:Rock/Eric Clapton/Singles/Tears in Heaven}
 {key:A}
 
 Would you know my name

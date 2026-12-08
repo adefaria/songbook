@@ -1,7 +1,7 @@
 {title:Crazy Love}
 {subtitle:Poco}
 {metronome:82}
-{musicpath:Music/Crazy Love.mp3}
+{musicpath:Rock/Allman Brothers/A Decade of Hits 1969-1979/Crazy Love}
 {capo:2}
 {duration:2:57}
 {key:D}

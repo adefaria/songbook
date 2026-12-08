@@ -1,6 +1,6 @@
 {title:People Are Strange}
 {subtitle:Doors}
-{musicpath:Music/People Are Strange.mp3}
+{musicpath:Rock/The Doors/Strange Days/People Are Strange}
 {duration:2:13}
 {key:Em}
 

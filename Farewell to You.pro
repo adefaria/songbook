@@ -1,6 +1,6 @@
 {title:Farewell to You}
 {subtitle:White Lion}
-{musicpath:Music/Farewell to You.mp3}
+{musicpath:Rock/White Lion/Mane Attraction/Farewell to You}
 {duration:4:22}
 {key:D}
 

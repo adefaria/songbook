@@ -1,6 +1,6 @@
 {title:Down by the River}
 {subtitle:Neil Young}
-{musicpath:Music/Down by the River.mp3}
+{musicpath:Staging/Neil Young/Singles/Down by the River}
 {duration:9;19}
 {key:Em}
 

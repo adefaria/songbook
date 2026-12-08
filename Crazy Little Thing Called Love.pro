@@ -1,6 +1,6 @@
 {title:Crazy Little Thing Called Love}
 {subtitle:Queen}
-{musicpath:Music/Crazy Little Thing Called Love.mp3}
+{musicpath:Rock/Queen/Greatest Hits/Crazy Little Thing Called Love}
 {duration:2:54}
 {key:D}
 

@@ -1,7 +1,7 @@
 {title:Trouble}
 {subtitle:Travis Tritt}
 {duration:3:38}
-{musicpath:Music/Trouble.mp3}
+{musicpath:Country/Lefty/Trouble}
 {key:G}
 
 Yeah

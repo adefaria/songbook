@@ -1,6 +1,6 @@
 {title:La Grange}
 {subtitle:ZZTop}
-{musicpath:Music/La Grange.mp3}
+{musicpath:Rock/ZZ Top/Tres Hombres/La Grange}
 {duration:3:47}
 {key:A}
 

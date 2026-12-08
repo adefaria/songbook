@@ -1,7 +1,7 @@
 {title:Highway Star}
 {subtitle:Deep Purple}
 {duration:6:07}
-{musicpath:Music/Highway Star.mp3}
+{musicpath:Heavy Metal/Deep Purple/Shades 1968-1998/Highway Star}
 {key:Gm}
 
 Nobody gonna take my car

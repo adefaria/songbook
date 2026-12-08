@@ -1,6 +1,6 @@
 {title:Oh Christmas Tree}
 {subtitle:Traditional}
-{musicpath:Music/Oh Christmas Tree.mp3}
+{musicpath:Christmas/Traditional/Singles/Oh Christmas Tree}
 {duration:3:09}
 {key:C}
 

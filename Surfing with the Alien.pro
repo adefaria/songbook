@@ -1,6 +1,6 @@
 {title:Surfing with the Alien}
 {subtitle:Joe Satriani}
-{musicpath:Music/Surfing with the Alien.mp3}
+{musicpath:Rock/Joe Satriani/Surfing with the Alien/Surfing With the Alien}
 {duration:4:34}
 {key:G}
 

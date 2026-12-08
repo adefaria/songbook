@@ -1,7 +1,7 @@
 {title:Play That Funky Music}
 {subtitle:Wild Cherry}
 {duration:4:58}
-{musicpath:Music/Play That Funky Music.mp3}
+{musicpath:Rock/Bottoms Up/Bottoming Out in Monterey/Play That Funky Music}
 {key:E}
 
 Hey, do it now

@@ -2,7 +2,7 @@
 {subtitle:Beatles}
 {duration:2:33}
 {key:G}
-{musicpath:Music/A Hard Day's Night.mp3}
+{musicpath:Rock/Beatles/Hard Day's Night/A Hard Day's Night}
 
 [Fadd2]
 

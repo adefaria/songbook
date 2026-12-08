@@ -1,6 +1,6 @@
 {title:Landslide}
 {subtitle:Fleetwood Mac}
-{musicpath:Music/Landslide.mp3}
+{musicpath:Rock/Fleetwood Mac/25 Years - The Chain Disc 3/Landslide}
 {duration:3:20}
 
 [C] [G/B] [Am] [G/B]

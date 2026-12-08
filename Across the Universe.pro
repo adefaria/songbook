@@ -1,7 +1,7 @@
 {title:Across the Universe}
 {subtitle:Beatles}
 {duration:3:50}
-{musicpath:Music/Across the Universe.mp3}
+{musicpath:Rock/Beatles/Let It Be... Naked/Across The Universe}
 {key:D}
 
 {c:Intro}

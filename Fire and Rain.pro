@@ -1,6 +1,6 @@
 {title:Fire and Rain}
 {subtitle:James Taylor}
-{musicpath:Music/Fire and Rain.mp3}
+{musicpath:Pop/James Taylor/Fire and Rain}
 {duration:3:25}
 
 

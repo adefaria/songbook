@@ -53,4 +53,4 @@ It's easy
 {eoc}
 
 {c:Chorus 2x}
-{musicpath:Music/All You Need Is Love.mp3}
+{musicpath:Rock/Beatles/One/All You need is love}

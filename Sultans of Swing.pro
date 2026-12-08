@@ -1,6 +1,6 @@
 {title:Sultans of Swing}
 {subtitle:Dire Straights}
-{musicpath:Music/Sultans of Swing.mp3}
+{musicpath:Rock/ARM/Studio/Sultans Of Swing}
 {duration:5:47}
 {key:Dm}
 

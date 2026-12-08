@@ -1,6 +1,6 @@
 {title:Mother}
 {subtitle:Pink Floyd}
-{musicpath:Music/Mother.mp3}
+{musicpath:Rock/John Lennon/John Lennon ∕ Plastic Ono Band (1970)/Mother}
 {duration:5:35}
 {key:G}
 	

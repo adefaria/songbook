@@ -2,7 +2,7 @@
 {subtitle:John Melloncamp}
 {duration:3:24}
 {key:E}
-{musicpath:Music/Rock in the USA.mp3}
+{musicpath:Staging/John Melloncamp/Singles/Rock in the USA}
 
 They [E]come from the [A]cities and they [D]come from the [A]smaller towns
 

@@ -1,7 +1,7 @@
 {title:Georgia Howled}
 {subtitle:Christian Kalafut}
 {duration:2:43}
-{musicpath:Music/Georgia Howled.mp3}
+{musicpath:Staging/Christian Kalafut/Singles/Georgia Howled}
 {key:E}
 
 [E]I've known [B]Georgia since she was 23,

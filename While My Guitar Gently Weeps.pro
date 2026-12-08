@@ -1,6 +1,6 @@
 {title:While My Guitar Gently Weeps}
 {subtitle:Beatles}
-{musicpath:Music/While My Guitar Gently Weeps.mp3}
+{musicpath:Rock/Beatles/Singles/While My Guitar Gently Weeps}
 {duration:4:45}
 {key:Am}
 

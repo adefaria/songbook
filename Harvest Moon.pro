@@ -1,6 +1,6 @@
 {title:Harvest Moon}
 {subtitle:Neil Young}
-{musicpath:Music/Harvest Moon.mp3}
+{musicpath:Staging/Neil Young/Singles/Harvest Moon}
 {duration:5:11}
 {key:D}
 

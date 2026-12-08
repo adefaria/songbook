@@ -1,6 +1,6 @@
 {title:Good Lovin}
 {subtitle:The Rascals}
-{musicpath:Music/Good Lovin.mp3}
+{musicpath:Staging/The Rascals/Singles/Good Lovin}
 {duration:2:43}
 {key:D}
 

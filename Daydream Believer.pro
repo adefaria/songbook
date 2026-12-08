@@ -1,6 +1,6 @@
 {title:Daydream Believer}
 {subtitle:The Monkees}
-{musicpath:Music/Daydream Believer.mp3}
+{musicpath:Pop/Monkees/Daydream Believer}
 {duration:3:00}
 {key:G}
 

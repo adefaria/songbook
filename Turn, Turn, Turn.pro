@@ -1,6 +1,6 @@
 {title:Turn, Turn, Turn}
 {subtitle:Pete Seeger}
-{c:Chorus}{musicpath:Music/Turn, Turn, Turn.mp3}
+{c:Chorus}{musicpath:Staging/Pete Seeger/Singles/Turn, Turn, Turn}
 {duration:3:57}
 
 {c:Chorus}

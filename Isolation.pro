@@ -1,6 +1,6 @@
 {title:Isolation}
 {subtitle:John Lennon}
-{musicpath:Music/Isolation.mp3}
+{musicpath:Rock/John Lennon/John Lennon ∕ Plastic Ono Band (1970)/Isolation}
 {duration:2:51}
 {key:D}
 

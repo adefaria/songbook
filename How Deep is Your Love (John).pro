@@ -1,6 +1,6 @@
 {title:How Deep is Your Love (John)}
 {subtitle:Bee Gees}
-{musicpath:Music/How Deep is Your Love (John).mp3}
+{musicpath:Rock/Bee Gees/Singles/How Deep is Your Love (John)}
 {duration:3:59}
 {key:E}
 

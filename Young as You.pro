@@ -1,6 +1,6 @@
 {title:Young as You}
 {subtitle:Mike Fraser}
-{musicpath:Music/Young as You.mp3}
+{musicpath:Rock/Mike Fraser/Young as You}
 {key:A}
 
 Walking wounded, like before

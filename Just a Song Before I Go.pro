@@ -1,6 +1,6 @@
 {title:Just a Song Before I Go}
 {subtitle:Graham Nash}
-{musicpath:Music/Just a Song Before I Go.mp3}
+{musicpath:Rock/Aztec/Just a Song Before I Go}
 {duration:2:16}
 {key:Fem}
 {capo:2}

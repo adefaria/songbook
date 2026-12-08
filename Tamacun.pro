@@ -1,6 +1,6 @@
 {title:Tamacun}
 {subtitle:Rodrigo y Gabriela}
-{musicpath:Music/Tamacun.mp3}
+{musicpath:Jazz/Rodrigo y Gabriela/Area 52/Tamacun}
 {key:Am}
 
 {c:Instrumental}

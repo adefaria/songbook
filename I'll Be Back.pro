@@ -1,6 +1,6 @@
 {title:I'll Be Back}
 {subtitle:Beatles}
-{musicpath:Music/I'll Be Back.mp3}
+{musicpath:Rock/Beatles/Hard Day's Night/I'll Be Back}
 {duration:2:25}
 {key:Am}
 

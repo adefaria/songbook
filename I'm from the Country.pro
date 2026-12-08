@@ -1,7 +1,7 @@
 {title:I'm From the Country}
 {subtitle:Tracy Byrd}
 {duration:3:33}
-{musicpath:Music/I'm From the Country.pro}
+{musicpath:Country/Lefty/I'm From the Country}
 {key:D}
 
 Way back up in the country, back in the hills

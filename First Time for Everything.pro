@@ -1,7 +1,7 @@
 {title:First Time for Everything}
 {subtitle:Little Texas}
 {duration:4:02}
-{musicpath:Music/First Time for Everything.mp3}
+{musicpath:Country/Lefty/First Time for Everything}
 {key:C}
 
 I don't stay out all night

@@ -1,7 +1,7 @@
 {title:Space Captain}
 {subtitle:Andrew DeFaria}
 {duration:4:18}
-{musicpath:Music/Space Captain.mp3}
+{musicpath:Rock/Andrew DeFaria/Songs From the Heart/Space Captain}
 {key:D}
 
 {c:Verse 1}

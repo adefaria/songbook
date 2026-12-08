@@ -1,7 +1,7 @@
 {title:Sounds Like the Radio}
 {subtitle:Zach Top}
 {duration:3:39}
-{musicpath:Music/Sounds Like the Radio.mp3}
+{musicpath:Country/Lefty/Sounds Like the Radio}
 {key:D}
 
 Well, the day I was born the doc couldn't believe

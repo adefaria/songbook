@@ -1,6 +1,6 @@
 {title:I Can See Clearly Now}
 {subtitle:Johnny Nash}
-{musicpath:Music/I Can See Clearly Now.mp3}
+{musicpath:Staging/Johnny Nash/Singles/I Can See Clearly Now}
 {duration:2:45}
 {key:D}
 

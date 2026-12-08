@@ -1,6 +1,6 @@
 {title:Auld Lang Syne}
 {subtitle:Traditional}
-{musicpath:Music/Auld Lang Syne.mp3}
+{musicpath:Christmas/Traditional/Singles/Auld Lang Syne}
 {duration:5:03}
 {key:D}
 

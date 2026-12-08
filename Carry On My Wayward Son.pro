@@ -1,7 +1,7 @@
 {title:Carry On My Wayward Son}
 {subtitle:Kansas}
 {duration:5:24}
-{musicpath:Music/Carry On My Wayward Son.mp3}
+{musicpath:Progressive/Kansas/Singles/Carry On My Wayward Son}
 {key:Am}
 
 {c:Chorus}

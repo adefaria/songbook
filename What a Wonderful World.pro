@@ -1,6 +1,6 @@
 {title:What a Wonderful World}
 {subtitle:Louis Armstrong}
-{musicpath:Music/What a Wonderful World.mp3}
+{musicpath:Jazz/Tommy Emmanuel/Live from the Balboa Theatre/What a Wonderful World}
 {duration:2:30}
 {key:E}
 

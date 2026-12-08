@@ -1,6 +1,6 @@
 {title:The First Noel}
 {subtitle:Traditional}
-{musicpath:Music/The First Noel.mp3}
+{musicpath:Christmas/Traditional/Singles/The First Noel}
 {duration:5:03}
 {key:D}
 

@@ -1,6 +1,6 @@
 {title:Tell Me Why}
 {subtitle:Beatles}
-{musicpath:Music/Tell Me Why.mp3}
+{musicpath:Rock/Beatles/Hard Day's Night/Tell Me Why}
 {duration:2:09}
 {key:D}
 

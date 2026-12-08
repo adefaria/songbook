@@ -1,7 +1,7 @@
 {title:This is For Us}
 {subtitle:Andrew DeFaria}
 {duration:3:34}
-{musicpath:Music/This is For Us.mp3}
+{musicpath:Rock/Andrew DeFaria/Songs From the Heart/This is For Us}
 {key:A}
 
 {c:Verse 1}

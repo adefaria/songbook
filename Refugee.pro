@@ -1,6 +1,6 @@
 {title:Refugee}
 {subtitle:Tom Petty}
-{musicpath:Music/Refugee.mp3}
+{musicpath:Progressive/Kansas/The Prelude Implicit/Refugee}
 {duration:3:20}
 {key:F#m}
 

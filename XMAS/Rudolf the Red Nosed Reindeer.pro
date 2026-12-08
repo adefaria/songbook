@@ -1,6 +1,6 @@
 {title:Rudolf the Red Nosed Reindeer}
 {subtitle:Traditional}
-{musicpath:Music/Rudolf the Red Nosed Reindeer.mp3}
+{musicpath:Christmas/Traditional/Singles/Rudolf the Red Nosed Reindeer}
 {duration:3:23}
 {key:C}
 

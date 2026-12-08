@@ -1,6 +1,6 @@
 {title:Let It Be}
 {subtitle:Beatles}
-{musicpath:Music/Let It Be.mp3}
+{musicpath:Rock/Beatles/Let It Be... Naked/Let It Be}
 {duration:4:04}
 {key:C}
 

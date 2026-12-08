@@ -1,6 +1,6 @@
 {title:Love Will Keep Us Alive}
 {subtitle:Eagles}
-{musicpath:Music/Love Will Keep Us Alive.mp3}
+{musicpath:Rock/The Eagles/Hell Freezes Over/Love Will Keep Us Alive}
 {duration:5:05}
 {key:A}
 

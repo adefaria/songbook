@@ -1,6 +1,6 @@
 {title:Do It Again}
 {subtitle:Steely Dan}
-{musicpath:Music/Do It Again.mp3}
+{musicpath:Staging/Steely Dan/Singles/Do It Again}
 {duration:5:54}
 {key:Gm}
 

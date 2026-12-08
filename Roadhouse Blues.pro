@@ -1,7 +1,7 @@
 {title:Roadhouse Blues}
 {subtitle:Doors}
 {duration:4:04}
-{musicpath:Music/Roadhouse Blues.mp3}
+{musicpath:Rock/The Doors/Roadhouse Blues}
 {key:E}
 
 [E]Keep your eyes on the road

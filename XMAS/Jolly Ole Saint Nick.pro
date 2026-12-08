@@ -1,6 +1,6 @@
 {title:Jolly Ole Saint Nick}
 {subtitle:Traditional}
-{musicpath:Music/Jolly Ole Saint Nick.mp3}
+{musicpath:Christmas/Traditional/Singles/Jolly Ole Saint Nick}
 {duration:1:48}
 {key:Ab}
 

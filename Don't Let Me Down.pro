@@ -1,6 +1,6 @@
 {title:Don't Let Me Down}
 {subtitle:Beatles}
-{musicpath:Music/Don't Let Me Down.mp3}
+{musicpath:Rock/Beatles/Let It Be... Naked/Don't Let Me Down}
 {duration:4:09}
 {key:F#m}
 

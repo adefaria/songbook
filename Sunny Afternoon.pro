@@ -1,6 +1,6 @@
 {title:Sunny Afternoon}
 {subtitle:Kinks}
-{musicpath:Music/Sunny Afternoon.mp3}
+{musicpath:Staging/Kinks/Singles/Sunny Afternoon}
 {duration:3:32}
 {key:Dm}
 

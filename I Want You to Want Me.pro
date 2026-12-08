@@ -1,7 +1,7 @@
 {title:I Want You to Want Me}
 {subtitle:Cheap Trick}
 {duration:3:42}
-{musicpath:Music/I Want You to Want Me.mp3}
+{musicpath:Rock/Cheap Trick/I Want You To Want Me}
 {key:A}
 
 {c:Drum intro}

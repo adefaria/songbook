@@ -1,6 +1,6 @@
 {title:Two of Us}
 {subtitle:Beatles}
-{musicpath:Music/Two of Us.mp3}
+{musicpath:Rock/Beatles/Let It Be... Naked/Two Of Us}
 {duration:3:37}
 {key:G}
 

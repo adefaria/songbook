@@ -2,7 +2,7 @@
 {subtitle:Free}
 {duration:4:15}
 {key:A}
-{musicpath:Music/All Right Now.mp3}
+{musicpath:Staging/Free/Singles/All Right Now}
 
 [A] [D] [A] [G] [D] [A]
 

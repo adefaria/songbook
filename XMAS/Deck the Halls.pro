@@ -1,6 +1,6 @@
 {title:Deck the Halls}
 {subtitle:Traditional}
-{musicpath:Music/Deck the Halls.mp3}
+{musicpath:Christmas/Traditional/Singles/Deck the Halls}
 {duration:1:38}
 {key:D}
 

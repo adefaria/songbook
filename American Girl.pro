@@ -1,7 +1,7 @@
 {title:American Girl}
 {subtitle:Tom Petty}
 {duration:3:34}
-{musicpath:Music/American Girl.mp3}
+{musicpath:Staging/Tom Petty/Singles/American Girl}
 {key:D}
 
 Well, she was an American girl

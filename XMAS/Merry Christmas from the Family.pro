@@ -1,6 +1,6 @@
 {title:Merry Christmas from the Family}
 {subtitle:Montgomery Gentry}
-{musicpath:Music/Merry Christmas from the Family.mp3}
+{musicpath:Christmas/Montgomery Gentry/Singles/Merry Christmas from the Family}
 {duration:4:05}
 {key:G}
 

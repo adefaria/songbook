@@ -1,6 +1,6 @@
 {title:Blue Sky}
 {subtitle:Allman Brothers}
-{musicpath:Music/Blue Sky.mp3}
+{musicpath:Aztec/Blue Sky}
 {duration:5:15}
 {key:E}
 

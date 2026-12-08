@@ -2,7 +2,7 @@
 {subtitle:Crowded House}
 {duration:3:49}
 {key:Eb}
-{musicpath:Music/Don't Dream It's Over.mp3}
+{musicpath:Staging/Crowded House/Singles/Don't Dream It's Over}
 
 [Ebadd2]  [Eb7add2]  [Eb7sus4] 2x
 

@@ -2,7 +2,7 @@
 {subtitle:Everclear}
 {duration:3:13}
 {key:G}
-{musicpath:Music/Santa Monica.mp3}
+{musicpath:Rock/Everclear/Sparkle and Fade/Santa Monica}
 
 [G] [Em] [G] 3x
 I am still living with your [G]ghost

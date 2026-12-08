@@ -1,6 +1,6 @@
 {title:Everybody's Talking}
 {subtitle:Harry Nielson}
-{musicpath:Music/Everybody's Talking.mp3}
+{musicpath:Staging/Harry Nielson/Singles/Everybody's Talking}
 {duration:2:46}
 {key:E}
 {tuning:D A D G B E}
