@@ -1,7 +1,7 @@
 {title:The Wolf}
 {subtitle:Spencer Lee Band}
 {duration:2:55}
-{musicpath:County/Spencer Lee Band}
+{musicpath:Country/Spencer Lee Band/The Wolf}
 {key:E}
 
 {c:Verse 1}
