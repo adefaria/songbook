@@ -40,4 +40,4 @@ You still drive me crazy, baby, but not like you used to
 I wish you would remember how it used to be
 Now that our crazy love is my insanity
 
-{Chorus}
+{c:Chorus}

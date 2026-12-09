@@ -1,7 +1,7 @@
 {title:Who's Gonna Teach Him} 
 {subtitle:Cory Wilkens}
 {duration:3:57}
-{musicpath:Country/Lefty/Who's Gonna Teach Him}
+{musicpath:Country/Lefty Martin Band/Who's Gonna Teach Him}
 {key:C}
 
 His mamma, she's an angel

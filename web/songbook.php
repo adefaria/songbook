@@ -2,6 +2,9 @@
 $songbook = "/opt/songbook";
 $songDir = "$songbook";
 
+$versionFile = __DIR__ . '/VERSION';
+$songbook_version = file_exists($versionFile) ? trim(file_get_contents($versionFile)) : '';
+
 if (isset($_REQUEST['debug'])) {
     $debug = $_REQUEST['debug'];
 } // if
@@ -55,6 +58,16 @@ function parseSong($songfile)
         $song['capo'] = trim($matches[1]);
     } else {
         $song['capo'] = '';
+    } // if
+
+    $song['notes'] = array();
+    if (preg_match_all("/\{note:(.*?)\}/i", $songContents, $matches)) {
+        foreach ($matches[1] as $note) {
+            $trimmedNote = trim($note);
+            if ($trimmedNote !== '') {
+                $song['notes'][] = $trimmedNote;
+            }
+        }
     } // if
 
     if (preg_match("/\{duration:(.*)\}/i", $songContents, $matches)) {
@@ -111,6 +124,7 @@ function findSong($title, $library)
         'library' => '',
         'key' => '',
         'capo' => '',
+        'notes' => array(),
         'duration' => '',
         'audio' => '',
         'error' => 'Not found in search paths' // Default error

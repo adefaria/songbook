@@ -1,8 +1,9 @@
 {title:Beer in Mexico}
 {subtitle:Kenny Chesney}
 {duration:4:30}
-{musicpath:Country/Lefty/Beer in Mexico}
+{musicpath:Country/Kenny Chesney/Beer in Mexico}
 {key:D}
+{note:Drop D}
 
 Starin' out into the wild blue yonder
 So many thoughts to sit and ponder

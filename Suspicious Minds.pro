@@ -1,7 +1,7 @@
 {title:Suspicious Minds}
 {subtitle:Dwight Yoakam}
 {duration:3:34}
-{musicpath:Country/Lefty/Suspicious Minds}
+{musicpath:Country/Dwight Yoakam/Suspicious Minds}
 {key:G}
 
 We're caught in a trap

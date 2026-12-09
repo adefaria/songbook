@@ -1,8 +1,9 @@
 {title:Sounds Like the Radio}
 {subtitle:Zach Top}
 {duration:3:39}
-{musicpath:Country/Lefty/Sounds Like the Radio}
+{musicpath:Country/Zach Top/Sounds Like the Radio}
 {key:D}
+{note:Drop D}
 
 Well, the day I was born the doc couldn't believe
 I came out cryin' Chattahoochee

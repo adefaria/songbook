@@ -600,9 +600,14 @@ h1 {
 
 /* Specific Header Title Override */
 #heading h2,
-#heading h2 a {
+#heading h2 a,
+#heading #title a {
   color: #4285F4;
   /* Google Blue */
+}
+
+#heading #title a {
+  font-weight: bold;
 }
 
 .mark-label {
@@ -1508,7 +1513,7 @@ html.scroll-enabled {
   th,
   td:nth-child(3), /* Artist */
   td:nth-child(4), /* Key */
-  td:nth-child(5), /* Capo */
+  td:nth-child(5), /* Notes */
   td:nth-child(6), /* Duration */
   .editor-section,
   #editor-song-search,

@@ -1,8 +1,9 @@
 {title:I'm From the Country}
 {subtitle:Tracy Byrd}
 {duration:3:33}
-{musicpath:Country/Lefty/I'm From the Country}
+{musicpath:Country/Zach Top/I'm From the Country}
 {key:D}
+{note:Drop D}
 
 Way back up in the country, back in the hills
 Down in the hollers where the folks are real

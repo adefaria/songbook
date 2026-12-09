@@ -2,7 +2,7 @@
 {subtitle:Kenny Loggins}
 {duration:3:47}
 {key:A}
-{musicpath:Country/Lefty/Footloose}
+{musicpath:Rock/Kenny Loggins/Footloose}
 
 [A]
 

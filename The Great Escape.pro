@@ -46,8 +46,8 @@ The great escape down in Mexico
 She had long beautiful hair and big brown eyes
 I floored my car at the borderline
 We were runnin', we were out of time
-She left, they haven't seen their señorita since then
+She left, they haven't seen their senorita since then
 
 {c:Outro}
 
-Well, I've loved my señorita ever since then
+Well, I've loved my senorita ever since then

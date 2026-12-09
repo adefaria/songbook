@@ -1,8 +1,9 @@
 {title:Devil Always Made Me Think Twice}
 {subtitle:Rodney Atkins}
 {duration:3:25}
-{musicpath:Country/Lefty/Devil Always Made Me Think Twice}
+{musicpath:Country/Rodney Atkins/Devil Always Made Me Think Twice}
 {key:D}
+{note:Drop D}
 
 I take a little smoke in the evenin'
 I take a little whiskey on ice

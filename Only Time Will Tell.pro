@@ -1,7 +1,7 @@
 {title:Only Time Will Tell}
-{subtitle:Cory Wilkins}
+{subtitle:Lefty Martin Band}
 {duration:3:57}
-{musicpath:Country/Lefty/Only Time Will Tell}
+{musicpath:Country/Lefty Martin Band/Only Time Will Tell}
 {key:A}
 
 One day I might give up on this gift God's given me

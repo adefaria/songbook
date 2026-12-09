@@ -1,7 +1,7 @@
 {title:A Bar Song}
 {subtitle:Shaboozey}
 {duration:2:51}
-{musicpath:Country/Lefty/A Bar Song}
+{musicpath:Country/Shaboozey/A Bar Song}
 {key:F#}
 
 My baby want a Birkin, she's been tellin' me all night long

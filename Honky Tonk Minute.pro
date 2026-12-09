@@ -2,7 +2,7 @@
 {subtitle:Chris Janson}
 {duration:2:52}
 {musicpath:Country/Chris Janson/Honky Tonk Minute}
-{key:Eb}
+{key:E}
 
 Yeah, the grass is too high
 Stocks are too low

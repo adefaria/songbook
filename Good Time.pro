@@ -1,7 +1,7 @@
 {title:Good Time}
 {subtitle:Alan Jackson}
 {duration:5:06}
-{musicpath:Staging/Alan Jackson/Singles/Good Time}
+{musicpath:Country/Alan Jackson/Good Time}
 {key:E}
 
 Work, work all week long

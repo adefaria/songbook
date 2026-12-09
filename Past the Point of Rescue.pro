@@ -1,7 +1,7 @@
 {title:Past the Point of Rescue}
 {subtitle:Hal Ketchum}
 {duration:3:47}
-{musicpath:Music/Passed the Point of Rescue.mp3}
+{musicpath:Country/Hal Ketchum/Past the Point of Rescue}
 {key:Eb}
 
 Last night I dreamed you were back again

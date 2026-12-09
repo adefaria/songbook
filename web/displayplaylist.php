@@ -76,7 +76,7 @@
           <a href="/songs" target="_top" style="text-decoration: none;">
             <span class="home-icon" style="font-size: 40px; line-height: 1; color: #4285F4;">&#9835;</span>
           </a>
-          <div class="version-text">4.5</div>
+          <div class="version-text"><?php echo htmlspecialchars($songbook_version); ?></div>
         </td>
         <td align="center">
           <h1><a href="/songs" target="_top" style="text-decoration: none; color: inherit;">Songbook</a></h1>
@@ -178,7 +178,7 @@
   <th>Title</th>
   <th>Artist</th>
   <th class="centered">Key</th>
-  <th class="centered">Capo</th>
+  <th>Notes</th>
   <th class="right-aligned">Duration</th>
 </tr>
 END;
@@ -231,9 +231,18 @@ END;
                 $artist_html = "<a href=\"displayartist.php?artist=$url_artist\">$safe_artist</a>";
               }
 
-              // --- Key, Capo Display ---
+              // --- Key, Notes Display ---
               $display_key = htmlspecialchars($song['key'] ?? '');
-              $display_capo = htmlspecialchars($song['capo'] ?? '');
+              $notes = [];
+              if (isset($song['capo']) && $song['capo'] !== '' && $song['capo'] !== '0') {
+                $notes[] = 'Capo:' . $song['capo'];
+              }
+              if (!empty($song['notes']) && is_array($song['notes'])) {
+                foreach ($song['notes'] as $note) {
+                  $notes[] = $note;
+                }
+              }
+              $display_notes = implode('<br>', array_map('htmlspecialchars', $notes));
 
               // --- Duration Calculation and Display ---
               $display_duration = ''; // Default to empty
@@ -255,7 +264,7 @@ END;
   <td>$songtitle_html</td>
   <td>$artist_html</td>
   <td class="centered">$display_key</td>
-  <td class="centered">$display_capo</td>
+  <td>$display_notes</td>
   <td class="right-aligned">$display_duration</td>
 </tr>
 END;

@@ -373,6 +373,12 @@ sub chopro2html {
   if ($chopro_content =~ /^\{capo:\s*(.+?)\s*\}/mi) {
     $meta{capo} = trim ($1);
   }
+  my @notes;
+  while ($chopro_content =~ /^\s*\{note:\s*(.+?)\s*\}/mig) {
+    my $n = trim ($1);
+    push @notes, $n if $n ne '';
+  }
+  $meta{notes} = \@notes;
   if ($chopro_content =~ /^\s*\{musicpath:\s*(.+?)\s*\}/mi) {
     $meta{musicpath} = trim ($1);
   }
@@ -392,7 +398,7 @@ sub chopro2html {
 
     # Check the *original* line content for metadata directives we want to hide.
     if ($original_line =~
-/^\s*\{(?:t|title|st|subtitle|duration|key|k|audiokey|audio_key|capo|musicpath|tuning|metronome):.*\}\s*$/i
+/^\s*\{(?:t|title|st|subtitle|duration|key|k|audiokey|audio_key|capo|note|musicpath|tuning|metronome):.*\}\s*$/i
       )
     {
       debug ("Skipping metadata directive: $original_line");
@@ -1403,7 +1409,16 @@ print $q->table (
       $q->div ({
           -class => 'version-text',
         },
-        "4.5"
+        do {
+          my $vfile = File::Basename::dirname ($0) . '/VERSION';
+          my $ver   = '';
+          if (open my $vfh, '<', $vfile) {
+            $ver = <$vfh>;
+            close $vfh;
+            $ver = trim ($ver) if defined $ver;
+          }
+          $q->escapeHTML ($ver // '');
+        }
       )
     ),
 
@@ -1451,13 +1466,22 @@ print $q->table (
         $q->span ({-style => 'color: var(--header-text);'}, " | Key: "),
         $key_select_html,
 
-        # Capo Section - Only show if present and not 0
-        ($meta->{capo} && $meta->{capo} ne '0')
-        ? (
-          $q->span ({-style => 'color: var(--header-text);'}, " | Capo: "),
-          $q->span ({-class => 'accent-text'}, $q->escapeHTML ($meta->{capo}))
-          )
-        : ()
+        # Notes Section - Only show if there are notes (including Capo)
+        do {
+          my @display_notes;
+          if (defined $meta->{capo} && $meta->{capo} ne '' && $meta->{capo} ne '0') {
+            push @display_notes, 'Capo:' . $meta->{capo};
+          }
+          if ($meta->{notes} && @{$meta->{notes}}) {
+            push @display_notes, @{$meta->{notes}};
+          }
+          @display_notes
+          ? (
+            $q->span ({-style => 'color: var(--header-text);'}, " | Notes: "),
+            $q->span ({-class => 'accent-text'}, $q->escapeHTML (join (', ', @display_notes)))
+            )
+          : ()
+        }
       )
     ),
 

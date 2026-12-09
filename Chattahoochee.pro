@@ -1,7 +1,7 @@
 {title:Chattahoochee}
 {subtitle:Alan Jackson}
 {duration:4:04}
-{musicpath:Country/Lefty/Chattahoochee}
+{musicpath:Country/Alan Jackson/Chattahoochee}
 {key:C}
 
 Well, way down yonder on the Chattahoochee

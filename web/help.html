@@ -166,7 +166,7 @@
 <body>
 
   <header>
-    <h1><a href="/songs" target="_top" style="text-decoration: none; color: inherit;">Songbook 4.5</a></h1>
+    <h1><a href="/songs" target="_top" style="text-decoration: none; color: inherit;">Songbook <span id="songbook-version"></span></a></h1>
     <p class="subtitle">User Guide &amp; Feature Reference</p>
   </header>
 
@@ -206,7 +206,7 @@
 
     <section>
       <h2>Playlists &amp; Autoplay</h2>
-      <p>Selecting a playlist from the <span class="accent">Playlists</span> dropdown opens the playlist view, displaying every song<sup>1</sup> in the playlist along with its key signature, capo setting, track duration, and the calculated <span class="accent">Total Duration</span><sup>2</sup> at the bottom.</p>
+      <p>Selecting a playlist from the <span class="accent">Playlists</span> dropdown opens the playlist view, displaying every song<sup>1</sup> in the playlist along with its key signature, notes (including capo setting), track duration, and the calculated <span class="accent">Total Duration</span><sup>2</sup> at the bottom.</p>
       <p>Opening a song from a playlist enables <span class="accent">Previous</span> and <span class="accent">Next</span> navigation links around the song title. Use the <span class="accent">Autoplay</span> checkbox in the top-left header (under the music note) to control whether playback automatically advances to the next song in the playlist when the current track finishes.</p>
 
       <div class="image-container">
@@ -306,5 +306,14 @@
     </section>
   </main>
 
+  <script>
+    fetch('VERSION')
+      .then(function (res) { return res.ok ? res.text() : ''; })
+      .then(function (ver) {
+        var el = document.getElementById('songbook-version');
+        if (el && ver.trim()) el.textContent = ver.trim();
+      })
+      .catch(function () {});
+  </script>
 </body>
 </html>
