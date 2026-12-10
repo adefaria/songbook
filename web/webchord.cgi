@@ -27,7 +27,10 @@ use File::Basename;
 use File::Spec;
 use Cwd 'abs_path';
 use HTML::Entities;
+use Encode qw();
 use POSIX qw(strftime);
+
+binmode STDOUT, ':encoding(UTF-8)';
 
 my $base_dir = "/opt/songbook";
 my $song_dir = $base_dir;
@@ -48,6 +51,15 @@ my $song_index_param    = $q->param ('songidx');
 
 my $title;
 my $infile;
+
+sub decode_utf8_safe ($) {
+  my ($bytes) = @_;
+  return $bytes unless defined $bytes;
+  return $bytes if Encode::is_utf8 ($bytes);
+  my $decoded = eval {Encode::decode ('UTF-8', $bytes, Encode::FB_CROAK)};
+  return $decoded if defined $decoded;
+  return Encode::decode ('cp1252', $bytes);
+}    # decode_utf8_safe
 
 sub debug ($) {
   my ($msg) = @_;
@@ -163,7 +175,7 @@ sub updateMusicpath ($$) {
     : "flac";
   my $music_path_line = "{musicpath:$music_web_path/$base_title.$music_ext}\n";
   my $songfile_fh;
-  unless (open $songfile_fh, '>>', $song_filepath) {
+  unless (open $songfile_fh, '>>:encoding(UTF-8)', $song_filepath) {
     my $err_msg = "Unable to open $song_filepath for append - $!";
     $err_msg .=
 "<br><br>This usually means the web server user (e.g., www-data) needs write permission on the file.";
@@ -198,8 +210,8 @@ sub find_next_valid_index {
 sub get_artist_from_file {
   my ($file) = @_;
   return "" unless -r $file;
-  open my $fh, '<', $file or return "";
-  my $content = do {local $/; <$fh>};
+  open my $fh, '<:raw', $file or return "";
+  my $content = decode_utf8_safe (do {local $/; <$fh>});
   close $fh;
   if ($content =~ /\{(?:st|subtitle):\s*(.*)\}/i) {
     return trim ($1);
@@ -344,10 +356,10 @@ sub infer_key_from_chopro {
 sub chopro2html {
   my ($chopro_content, $song_filepath) = @_;
 
-  my $escaped_content = HTML::Entities::encode_entities ($chopro_content);
+  my $escaped_content = HTML::Entities::encode_entities ($chopro_content, '<>&"\'');
 
   my %meta = (
-    title  => fileparse ($song_filepath, qr/\.[^.]*$/),    # Default title
+    title  => decode_utf8_safe (scalar fileparse ($song_filepath, qr/\.[^.]*$/)),    # Default title
     artist => "Unknown",
   );
   my $html_output = "";
@@ -410,7 +422,7 @@ sub chopro2html {
       my $comment_text = trim ($1);
 
       # Escape the extracted comment text *itself* to prevent HTML injection
-      my $escaped_comment = HTML::Entities::encode_entities ($comment_text);
+      my $escaped_comment = HTML::Entities::encode_entities ($comment_text, '<>&"\'');
 
       # Wrap in a div with a specific class for styling (e.g., make it
       # italic/blue in CSS)
@@ -502,7 +514,7 @@ sub chopro2html {
             $decoded_chord = HTML::Entities::decode_entities ($decoded_chord);
             $orig_chord_attr =
               ' data-orig-chord="'
-              . HTML::Entities::encode_entities ($decoded_chord) . '"';
+              . HTML::Entities::encode_entities ($decoded_chord, '<>&"\'') . '"';
           }
           if ($mode & 1) {    # Check if chorus bit is set
             $chord_content = "<b>$chord_content</b>";
@@ -612,9 +624,9 @@ if ($song_filename_param =~ m{/}) {
 
 # --- Read ChordPro File Content ---
 my $chopro_content;
-open my $file_fh, '<', $infile
+open my $file_fh, '<:raw', $infile
   or error ("Unable to open file \"$infile\" - $!");
-{local $/ = undef; $chopro_content = <$file_fh>;}
+{local $/ = undef; $chopro_content = decode_utf8_safe (<$file_fh>);}
 close $file_fh;
 
 # --- Declare Nav Variables (outside the conditional block) ---
@@ -623,6 +635,7 @@ my $prev_link_html       = '';
 my $next_link_html       = '';
 my $setlist_js_block     = '';
 my $next_song_url_for_js = '';    # Will hold the URL for the JS to use
+my $current_playlist_num = '';    # 1-based playlist number for current song
 
 # --- Generate Setlist Navigation HTML (Conditionally) ---
 if ( defined $setlist_name_param
@@ -649,9 +662,10 @@ if ( defined $setlist_name_param
     if (-f $setlist_path && -r _) {
       my @all_song_paths_in_set;      # For JS array
       my @songs_in_list_filenames;    # Holds just the filenames found
-      if (open my $setlist_fh, '<', $setlist_path) {
+      if (open my $setlist_fh, '<:raw', $setlist_path) {
         my $is_first_line = 1;
         while (my $line = <$setlist_fh>) {
+          $line = decode_utf8_safe ($line);
           chomp $line;
           $line =~ s/\r$//;   # Remove potential Windows line ending
                               # Skip header line (assuming first line is header)
@@ -693,6 +707,7 @@ if ( defined $setlist_name_param
         # --- Calculate Indices and Generate Links ---
         my $num_songs          = @songs_in_list_filenames;
         my $current_song_index = int ($song_index_param);
+        $current_playlist_num  = ($current_song_index + 1) . '.';
 
         debug ("Setlist Check: num_songs = $num_songs");
         debug ("Setlist Check: current_song_index = $current_song_index");
@@ -723,16 +738,24 @@ if ( defined $setlist_name_param
             my $script_basename       = fileparse ($q->script_name ());
 
             # Extract title for display
-            my ($prev_title)       = fileparse ($prev_song_file, qr/\.[^.]*$/);
+            my ($prev_title) =
+              fileparse ($prev_song_file, qr/\.[^.]*$/);
+            $prev_title = decode_utf8_safe ($prev_title);
             my $escaped_prev_title = $q->escapeHTML ($prev_title || '');
+            my $prev_num_html = $q->span (
+              {-class => 'playlist-song-num'},
+              ($prev_idx + 1) . '.'
+            );
 
-            # Create compact prev link: arrow + song title
+            # Create compact prev link: arrow + number + song title
             $prev_link_html = $q->a ({
                 -href  => $script_basename . $prev_url_query_manual,
                 -class => 'nav-button prev-link',
                 -title => 'Previous: ' . $escaped_prev_title
               },
               $q->span ({-class => 'nav-arrow'}, "&#10094;"),
+              ' ',
+              $prev_num_html,
               ' ',
               $q->span ({-class => 'nav-song-title'}, $escaped_prev_title)
             );
@@ -776,15 +799,23 @@ if ( defined $setlist_name_param
             # --- END NEW ---
 
             # Extract title for display
-            my ($next_title)       = fileparse ($next_song_file, qr/\.[^.]*$/);
+            my ($next_title) =
+              fileparse ($next_song_file, qr/\.[^.]*$/);
+            $next_title = decode_utf8_safe ($next_title);
             my $escaped_next_title = $q->escapeHTML ($next_title || '');
+            my $next_num_html = $q->span (
+              {-class => 'playlist-song-num'},
+              ($next_idx + 1) . '.'
+            );
 
-            # Create compact next link: song title + arrow
+            # Create compact next link: number + song title + arrow
             $next_link_html = $q->a ({
                 -href  => $script_basename . $next_url_query_manual,
                 -class => 'nav-button next-link',
                 -title => 'Next: ' . $escaped_next_title
               },
+              $next_num_html,
+              ' ',
               $q->span ({-class => 'nav-song-title'}, $escaped_next_title),
               ' ',
               $q->span ({-class => 'nav-arrow'}, "&#10095;")
@@ -851,14 +882,14 @@ my $all_songs_js_block = '';
   my @js_song_objects;
   foreach my $song_file (@$songs_ref) {
     next unless defined $song_file;
-    my $title = fileparse ($song_file, qr/\.[^.]*$/);
+    my $title = decode_utf8_safe (scalar fileparse ($song_file, qr/\.[^.]*$/));
 
     # Escape for JS string
     my $safe_title = $title;
     $safe_title =~ s/\\/\\\\/g;
     $safe_title =~ s/'/\\'/g;
 
-    my $basename  = basename ($song_file);
+    my $basename  = decode_utf8_safe (basename ($song_file));
     my $safe_file = $basename;
     $safe_file =~ s/\\/\\\\/g;
     $safe_file =~ s/'/\\'/g;
@@ -1412,7 +1443,7 @@ print $q->table (
         do {
           my $vfile = File::Basename::dirname ($0) . '/VERSION';
           my $ver   = '';
-          if (open my $vfh, '<', $vfile) {
+          if (open my $vfh, '<:encoding(UTF-8)', $vfile) {
             $ver = <$vfh>;
             close $vfh;
             $ver = trim ($ver) if defined $ver;
@@ -1445,7 +1476,17 @@ print $q->table (
 'display: flex; align-items: center; justify-content: center; gap: 15px; margin: 10px 0;'
         },
         ($prev_link_html ? $prev_link_html : ''),
-        $q->h2 ({-style => 'margin: 0;'}, $title_link),
+        $q->h2 (
+          {-style => 'margin: 0;'},
+          ($current_playlist_num ne ''
+            ? $q->span (
+                {-class => 'playlist-song-num current-song-num'},
+                $current_playlist_num
+              )
+              . ' '
+            : '')
+            . $title_link
+        ),
         ($next_link_html ? $next_link_html : '')
       ),
 

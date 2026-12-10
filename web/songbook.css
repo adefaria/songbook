@@ -360,6 +360,18 @@ h1 {
   text-overflow: ellipsis;
 }
 
+.playlist-song-num {
+  font-size: 0.8em;
+  opacity: 0.75;
+  font-weight: normal;
+  flex-shrink: 0;
+}
+
+.current-song-num {
+  font-size: 0.65em;
+  vertical-align: baseline;
+}
+
 #heading .prev-link {
   justify-content: flex-start;
 }

@@ -134,7 +134,7 @@ function searchSongs($searchterm)
 
     $text = getSongText($song);
 
-    if (preg_match("/$searchfor/i", $text)) {
+    if (preg_match("/$searchfor/iu", $text)) {
       array_push($songmatches, $songEntry);
     } // if
   } // foreach
@@ -163,7 +163,7 @@ $totalMatches = count($artistMatches) + count($setMatches) + count($songMatches)
 <html class="scroll-enabled">
 
 <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="GENERATOR" content="Mozilla/4.61 [en] (Win98; U) [Netscape]">
   <title>Songbook: Search Results</title>
@@ -207,7 +207,7 @@ $totalMatches = count($artistMatches) + count($setMatches) + count($songMatches)
       }
     }
     if (!empty($js_songs)) {
-      echo "allSongs = " . json_encode($js_songs) . ";\n";
+      echo "allSongs = " . json_encode($js_songs, JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE) . ";\n";
     }
     ?>
     console.log("allSongs loaded in search.php:", allSongs.length);
@@ -360,12 +360,12 @@ $totalMatches = count($artistMatches) + count($setMatches) + count($songMatches)
             $lyricsText = $line;
             break;
           }
-          if (strlen($lyricsText) > 45) {
-            $lyricsText = substr($lyricsText, 0, 42) . "...";
+          if (mb_strlen($lyricsText, 'UTF-8') > 45) {
+            $lyricsText = mb_substr($lyricsText, 0, 42, 'UTF-8') . "...";
           }
           ?>
           <div class="song-card">
-            <div class="song-card-title">Song: <a href="<?php echo $proLink; ?>"><?php echo $title; ?></a></div>
+            <div class="song-card-title">Song: <a href="<?php echo $proLink; ?>"><?php echo htmlspecialchars($title, ENT_QUOTES, 'UTF-8'); ?></a></div>
             <div class="song-card-meta">By <a
                 href="<?php echo $artistLink; ?>"><?php echo htmlspecialchars($artistName); ?></a><?php echo $keyHTML; ?>
             </div>

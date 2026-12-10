@@ -197,7 +197,8 @@ function songsDropdown()
         $title = basename($song, ".pro");
         $artist = getArtist($song);
 
-        print "<option value=\"$title.pro\">$title</option>";
+        $safeTitle = htmlspecialchars($title, ENT_QUOTES, 'UTF-8');
+        print "<option value=\"$safeTitle.pro\">$safeTitle</option>";
 
         if ($artist != "") {
             $title .= "&nbsp;($artist)";
@@ -221,7 +222,8 @@ function artistsDropdown()
     sort($artists);
 
     foreach ($artists as $artist) {
-        print "<option>$artist</option>";
+        $safeArtist = htmlspecialchars($artist, ENT_QUOTES, 'UTF-8');
+        print "<option>$safeArtist</option>";
     } // foreach
 
     print "</select>";
@@ -246,7 +248,8 @@ function setsDropdown()
         preg_match("/\/opt\/songbook\/(.*)/", dirname($set), $matches);
         $title = basename($set, ".lst");
 
-        print "<option value=\"$title.lst\">$title</option>";
+        $safeTitle = htmlspecialchars($title, ENT_QUOTES, 'UTF-8');
+        print "<option value=\"$safeTitle.lst\">$safeTitle</option>";
     } // foreach
 
     print "</select>";
@@ -325,8 +328,8 @@ function getLyricsPreview($songfile)
 
     $content = trim($content);
 
-    if (strlen($content) > 45) {
-        return substr($content, 0, 45) . "...";
+    if (mb_strlen($content, 'UTF-8') > 45) {
+        return mb_substr($content, 0, 45, 'UTF-8') . "...";
     }
     return $content;
 } // getLyricsPreview
