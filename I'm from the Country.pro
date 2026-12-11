@@ -1,7 +1,7 @@
 {title:I'm From the Country}
 {subtitle:Tracy Byrd}
 {duration:3:33}
-{musicpath:Country/Zach Top/I'm From the Country}
+{musicpath:Country/Tracy Byrd/I'm From the Country}
 {key:D}
 {note:Drop D}
 

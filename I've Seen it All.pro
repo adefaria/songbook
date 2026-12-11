@@ -1,7 +1,7 @@
 {title:I've Seen it All}
 {subtitle:Lefty Martin Band}
 {duration:3:49}
-{musicpath:Country/Lefty Martin Band/Ive Seen It All}
+{musicpath:Country/Lefty Martin Band/I've Seen it All}
 {key:E}
 
 {c:Spoken}
