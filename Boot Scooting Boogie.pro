@@ -4,7 +4,6 @@
 {musicpath:Country/Brooks & Dunn/Boot Scooting Boogie}
 {key:E}
 
-Yeah!
 Out in the country past the city limits sign
 Well, there's a honky-tonk near the county line
 The joint starts jumpin' every night when the sun goes down
@@ -17,7 +16,6 @@ Fire up my pick-up truck and let the horses run
 I go flyin' down that highway to that hideaway
 Stuck out in the woods to do the boot scootin' boogie
 
-Yeah!
 Heel, toe, do-si-do, come on, baby, let's go boot scootin', oh, oh
 Cadillac, blackjack, baby, meet me out back, we're gonna boogie
 Oh, get down, turn around, go to town, boot scootin' boogie
@@ -35,7 +33,10 @@ Yeah!
 Heel, toe, do-si-do, come on, baby, let's go boot scootin'
 Oh, Cadillac, blackjack, baby, meet me out back, we're gonna boogie
 Oh, get down, turn around, go to town, boot scootin' boogie
+
+Heel, toe, do-si-do, come on, baby, let's go boot scootin'
+Oh, Cadillac, blackjack, baby, meet me out back, we're gonna boogie
 Yeah, get down, turn around, go to town, boot scootin' boogie
 
 Oh, get down, turn around, go to town, boot scootin' boogie
-Yeah!
+Oh, get down, turn around, go to town, boot scootin' boogie

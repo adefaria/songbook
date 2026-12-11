@@ -1,7 +1,7 @@
 {title:Fast as You}
 {subtitle:Dwight Yoakam}
 {duration:4:46}
-{musicpath:Country/Dwight Yoakam}
+{musicpath:Country/Dwight Yoakam/Fast as You}
 {key:A}
 
 Maybe someday I'll be strong

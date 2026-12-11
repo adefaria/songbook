@@ -1403,19 +1403,31 @@ html.scroll-enabled {
 .set-heading-select {
   font-size: 1.2rem;
   font-weight: bold;
-  color: #000000 !important;
-  background-color: #ffffff !important;
-  border: 1px solid var(--border-color) !important;
+  color: var(--input-text);
+  background-color: var(--input-bg);
+  border: 1px solid var(--border-color);
   border-radius: 8px;
   padding: 4px 10px;
   cursor: pointer;
   outline: none;
-  transition: border-color 0.2s;
+  transition: border-color 0.2s, background-color 0.2s, color 0.2s;
+}
+
+.set-heading-select option {
+  background-color: var(--input-bg);
+  color: var(--input-text);
+  font-weight: normal;
+}
+
+[data-theme="light"] .set-heading-select,
+[data-theme="light"] .set-heading-select option {
+  background-color: #ffffff;
+  color: #121212;
 }
 
 .set-heading-select:hover,
 .set-heading-select:focus {
-  border-color: #4285F4 !important;
+  border-color: #4285F4;
 }
 
 .editor-actions {

@@ -1,7 +1,7 @@
 {title:Wagon Wheel}
 {subtitle:Darius Rucker}
 {duration:4:42}
-{musicpath:Country/Darius Rucker/Wagon Wheel}
+{musicpath:Country/Darious Rucker/Wagon Wheel}
 {key:G}
 
 Heading down south to the land of the pines

@@ -1280,21 +1280,54 @@ my $setlist_link_html_wrapped = '';
 
 if (defined $setlist_name_param && $setlist_name_param ne '') {
 
-  # Create link back to displayset.php
+  # Create link back to displayplaylist.php
   my $setlist_display_url =
     "/songbook/displayplaylist.php?playlist=" . $q->escape ($setlist_name_param);
 
-  # Prepare link text by removing .lst extension
-  (my $setlist_display_name = $setlist_name_param) =~
-    s/\.lst$//i;    # Remove .lst (case-insensitive)
+  (my $setlist_display_name = $setlist_name_param) =~ s/\.lst$//i;
+  my $escaped_setlist_name = $q->escapeHTML ($setlist_display_name);
 
-  # Create the link with the correct URL and display name
-  my $setlist_link = $q->a ({-href => $setlist_display_url},
-    $q->escapeHTML ($setlist_display_name));
+  my $setlist_label_link = $q->a (
+    {-href => $setlist_display_url, -title => "View $escaped_setlist_name"},
+    'Playlist:'
+  );
 
-  # --- Wrap the link in a div with id="title" ---
-  $setlist_link_html_wrapped =
-    $q->div ({-id => 'title'}, 'Playlist: ' . $setlist_link);
+  my $sets_ref = get_all_sets ($list_dir);
+  my @set_options;
+  foreach my $set_item (@$sets_ref) {
+    my $set_fname = fileparse ($set_item);
+    (my $set_t = $set_fname) =~ s/\.lst$//i;
+    my $selected = (lc ($set_fname) eq lc ($setlist_name_param)) ? ' selected' : '';
+    push @set_options,
+        '<option value="'
+      . $q->escapeHTML ($set_fname) . '"'
+      . $selected . '>'
+      . $q->escapeHTML ($set_t)
+      . '</option>';
+  } ## end foreach my $set_item (@$sets_ref)
+
+  my $setlist_select_html =
+      '<select class="set-heading-select" onchange="if(this.value) window.location.href=\'/songbook/displayplaylist.php?playlist=\' + encodeURIComponent(this.value);">'
+    . join ('', @set_options)
+    . '</select>';
+
+  my $setlist_back_btn = $q->a (
+    {
+      -href  => $setlist_display_url,
+      -class => 'audio-options-btn',
+      -style => 'text-decoration: none;',
+      -title => "Back to $escaped_setlist_name"
+    },
+    '&#8617;'
+  );
+
+  # --- Wrap the label, dropdown, and back link in a div with id="title" ---
+  $setlist_link_html_wrapped = $q->div (
+    {-id => 'title', -style => 'display: flex; align-items: center; gap: 8px;'},
+    $setlist_label_link,
+    $setlist_select_html,
+    $setlist_back_btn
+  );
 } ## end if (defined $setlist_name_param...)
 
 # --- Insert Mobile Search Bar Here (Top of Content) ---
