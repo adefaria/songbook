@@ -8,7 +8,7 @@
 
 Well I've first rolled into this room
 Back in 1948
-When Acup, Smolly and Hank
+When Acuff, Molly and Hank
 Is what everybody wanted to play
 They'd come here from the factory
 And they'd come in from the farm
