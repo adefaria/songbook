@@ -2,7 +2,7 @@
 {subtitle:Dwight Yoakam}
 {duration:4:46}
 {musicpath:Country/Dwight Yoakam/Fast as You}
-{key:A}
+{key:E}
 
 Maybe someday I'll be strong
 Maybe it won't be long
