@@ -17,14 +17,19 @@ Down on the tailgate
 Girl, I can't wait
 To watch you do your thing
 
+{c:Pre Chorus}
+
 Shake it for the young bucks sittin' in the honky-tonks
 For the rednecks rockin' 'til the break of dawn
 The DJ spinnin' that country song
 C'mon, c'mon, c'mon
+
 Shake it for the birds, shake it for the bees
 Shake it for the catfish swimmin' down deep in the creek
 For the crickets and the critters and the squirrels
 Shake it to the moon, shake it for me girl
+
+{c:Chorus}
 
 Ah, country girl, shake it for me
 Girl, shake it for me
@@ -42,21 +47,15 @@ Spin me around this big ole barn
 Tangle me up like grandma's yarn
 Yeah, yeah, yeah
 
-Shake it for the young bucks sittin' in the honky-tonks
-For the rednecks rockin' 'til the break of dawn
-For the DJ spinnin' that country song
-C'mon, c'mon, c'mon
-Shake it for the birds, shake it for the bees
-Shake it for the catfish swimmin' down deep in the creek
-For the crickets and the critters and the squirrels
-Shake it to the moon, shake it for me girl
+{c:Pre Chorus}
 
-Country girl, shake it for me
-Girl, shake it for me
-Girl, shake it for me
-Country girl, shake it for me
-Girl, shake it for me
-Girl, shake it for me
+{c:Chorus}
+
+{c:Lead}
+
+{c:Spoken}
+
+{c:Lead}
 
 Now dance, like a dandelion
 In the wind on the hill underneath the pines
@@ -69,24 +68,6 @@ And get to lovin' you
 'Fore the night is through
 Baby, you know what to do
 
-Shake it for the young bucks sittin' in the honky-tonks
-For the rednecks rockin' 'til the break of dawn
-For the DJ spinnin' that country song
-C'mon, c'mon, c'mon
-Shake it for the birds, shake it for the bees
-Shake it for the catfish swimmin' down deep in the creek
-For the crickets and the critters and the squirrels
-Shake it to the moon, shake it for me girl
+{c:Pre Chorus}
 
-Ah, country girl, shake it for me
-Girl, shake it for me
-Girl, shake it for me, ah country girl
-Country girl, shake it for me
-Girl, shake it for me
-Girl, shake it for me
-Country girl, shake it for me
-Girl, shake it for me
-Girl, shake it for me
-Country girl, shake it for me
-Girl, shake it for me
-Girl, shake it for me
+{c:Chorus 3x}

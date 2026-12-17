@@ -40,20 +40,7 @@ It must be your lucky day
 
 {c:Pre-Chorus}
 
-I wanna jack it, smack it
-You know the shit that turns you on?
-I wanna lick it, kiss it
-I'll give you everything you want
-
 {c:Chorus}
-
-Howling out your name
-Red like champagne
-You're gonna feel the vibes
-When the wolf comes out tonight
-When the wolf comes out tonight
-When the wolf comes out tonight
-When the wolf comes out tonight
 
 {c:Bridge}
 
@@ -63,12 +50,6 @@ I wanna see you breathing
 
 {c:Chorus}
 
-Howling out your name
-Red like champagne
-You're gonna feel the vibes
-When the wolf comes out tonight (Out tonight, baby, woo)
-When the wolf comes out tonight (Get it feeling right)
-When the wolf comes out tonight (Oh, yeah, yeah, yeah, yeah, yeah)
 When the wolf comes out tonight (Can you feel the vibes?)
 When the wolf comes out tonight (Oh, yeah)
 When the wolf comes out tonight

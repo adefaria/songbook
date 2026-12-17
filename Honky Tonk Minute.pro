@@ -14,8 +14,11 @@ But its Friday night and I've paid my dues
 I'm 'bout to work off all these workin' man blues
 I'll be staring down the bourbon barrel of some alcohol
 
+{c:Chorus}
+
 In a honkytonk minute
-I'll be two step spinnin' through the door and around the floor
+I'll be two step spinnin'
+Through the door and around the floor
 With a pretty girl that I been kissin'
 Could've stayed home but I didn't
 I'll be redneck livin'
@@ -26,22 +29,11 @@ Bring a smile to your face and a break to your heart
 Boot stompin' with my baby
 'Bout to get a little neon crazy
 
-In a honkytonk minute
-I'll be two step spinnin' through the door and around the floor
-With a pretty girl that I been kissin'
-Could've stayed home but I didn't
-I'll be redneck livin'
-In a honkytonk minute
+{c:Chorus}
 
 Gimmie a fresh pearl snap and a pocket full of cash
 Buddy, I'm ready to roll, let's go
 
-Yeah
-In a honkytonk minute
-I'll be two step spinnin' through the door around the floor
-With a pretty girl that I been kissin'
-Could've stayed home but I didn't
-I'll be redneck livin'
-In a honkytonk minute
-Yeah, in a honkytonk minute, woo
+{c:Lead 2x}
 
+{c:Chorus}

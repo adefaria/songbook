@@ -15,6 +15,8 @@ Too young to be over the hill
 Should I try to grow up?
 But who knows where to start
 
+{c:Chorus}
+
 So I'll just sit right here and have another beer in Mexico
 Do my best to waste another day
 Sit right here and have another beer in Mexico
@@ -30,18 +32,16 @@ I'm at these crossroads in my life
 And I really don't know
 Which way to go
 
-So I'll just sit right here and have another beer in Mexico
-Do my best to waste another day
-Sit right here and have another beer in Mexico
-Let the warm air melt these blues away
+{c:Chorus}
+
+{c:Lead}
 
 Maybe I'll settle down, get married
 Or stay single and stay free
 Which road I'll travel is still a mystery to me
 
-So I'll just sit right here, have another beer in Mexico
-Do my best to waste another day
-Sit right here and have another beer in Mexico
-Let the warm air melt these blues away
+{c:Chorus}
 
 Down in Mexico
+
+{c:Solo it out}

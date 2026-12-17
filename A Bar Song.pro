@@ -4,15 +4,23 @@
 {musicpath:Country/Shaboozey/A Bar Song}
 {key:F#}
 
-My baby want a Birkin, she's been tellin' me all night long
-Gasoline and groceries, the list goes on and on
-This nine-to-five ain't workin', why the hell do I work so hard?
-I can't worry 'bout my problems, I can't take 'em when I'm gone, uh
+My baby want a Birkin
+She's been tellin' me all night long
+Gasoline and groceries
+The list goes on and on
+This nine-to-five ain't workin'
+Why the hell do I work so hard?
+I can't worry 'bout my problems
+I can't take 'em when I'm gone, uh
+
+{c:Pre Chorus}
 
 One, here comes the two to the three to the four
 Tell 'em bring another round, we need plenty more
 Two steppin' on the table, she don't need a dancefloor
 Oh my, good Lord
+
+{c:Chorus}
 
 Someone pour me up a double shot of whiskey
 They know me and Jack Daniels got a history
@@ -21,36 +29,20 @@ Everybody at the bar gettin' tipsy
 Everybody at the bar gettin' tipsy
 Everybody at the bar gettin' tipsy
 
-I've been Boozey since I've left, I ain't changin' for a check
+I've been Boozey since I've left
+I ain't changin' for a check
 Tell my ma I ain't forget (oh, Lord)
-Woke up drunk at 10:00 AM, we gon' do this shit again
+Woke up drunk at 10:00 AM
+We gon' do this shit again
 Tell your girl to bring a friend (oh, Lord)
 
-One, here comes the two to the three to the four
-Tell 'em bring another round, we need plenty more
-Two steppin' on the table, she don't need a dancefloor
-Oh my, good Lord
+{c:Pre Chorus}
 
-Someone pour me up a double shot of whiskey (double shot of whiskey)
-They know me and Jack Daniels got a history (we go way back)
-There's a party downtown near 5th Street
-Everybody at the bar gettin' tipsy
-Everybody at the bar gettin' tipsy (bar gettin' tipsy)
-Everybody at the bar gettin' tipsy
+{c:Chorus}
 
-One, here comes the two to the three to the four
-When it's last call and they kick us out the door
-It's gettin' kind of late but the ladies want some more
-Oh my, good Lord
+{c:Pre Chorus quiet}
 
-Someone pour me up a double shot of whiskey (double shot of whiskey)
-They know me and Jack Daniels got a history (way back)
-There's a party downtown near 5th Street (come on)
-Everybody at the bar gettin' tipsy (ooh)
+{c:Chorus chant}
 
-Someone pour me up a double shot of whiskey (double shot of whiskey)
-They know me and Jack Daniels got a history (J.D.)
-At the bottom of a bottle, don't miss me (baby, don't miss me)
-Everybody at the bar gettin' tipsy (bar gettin' tipsy)
-Everybody at the bar gettin' tipsy
-Everybody at the bar gettin' tipsy
+{c:Chorus 2x}
+

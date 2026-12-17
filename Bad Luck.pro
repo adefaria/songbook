@@ -11,6 +11,8 @@ There's a black cat crossin' the road
 Played the lottery with last month's rent
 I'm still waitin' on my ship to come in
 
+{c:Chorus}
+
 Bad luck was always hangin' around
 A good roll was always lettin' me down
 I had every reason in the world to give up
@@ -24,21 +26,13 @@ Then she left me for my best friend
 My third and fourth went crazy as hell
 I even bought a rabbit's foot but that didn't help
 
-Bad luck was always hangin' around
-A good roll was always lettin' me down
-I had every reason in the world to give up
-But you came along and now it's gone so long
-Bad luck
+{c:Chorus}
 
 You're my lucky four leaf clover
 Horseshoe over my shoulder
 Seven come eleven girl, I'm lucky I found you
 
-Bad luck was always hangin' around
-A good roll was always lettin' me down
-I had every reason in the world to give up
-But you came along and now it's gone so long
-Bad luck
+{c:Chorus}
 
 So long, bad luck
 Ah, so long

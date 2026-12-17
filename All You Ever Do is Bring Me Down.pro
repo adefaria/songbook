@@ -9,6 +9,8 @@ Ever since you first walked out the door
 Then I just started drinking to forget
 But I don't think the worst has happened yet
 
+{c:Chorus}
+
 All you ever do is bring me down (woo-hoo)
 Making me a fool all over town
 They all wonder why I wear a frown
@@ -20,19 +22,17 @@ I think I saw it coming from the start
 I tried to tell myself that you'd be true
 But I expected way too much of you (yeah)
 
-All you ever do is bring me down
-Making me a fool all over town
-And they all wonder why I wear a frown
-That's 'cause, honey, all you do is bring me down (I'll tell you man, whoa)
+{c:Chorus}
 
-All you ever do is bring me down
-Making me a fool all over town
-And they all wonder why I wear a frown
-That's 'cause, honey, all you do is bring me down
+{c:Guitar Lead}
+
+{c:Steel Lead}
+
+{c:Chorus}
+
 That's 'cause, honey, all you do is bring me down
 Honey, all you ever do is bring me down
 A two, three, four
 
-Mavericks
 Come on, Steve
 Bring me down, Flaco

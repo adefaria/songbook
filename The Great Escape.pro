@@ -40,7 +40,11 @@ She smiled and said she felt the same
 She grabbed my hand when she saw her father
 He looked like Gringo's hangin' round his daughter
 
-{c:Chorus x 2}
+{c:Chorus}
+
+{c:Lead}
+
+{c:Chorus}
 
 The great escape down in Mexico
 She had long beautiful hair and big brown eyes
