@@ -429,7 +429,172 @@ h1 {
   box-sizing: border-box;
 }
 
+/* Song page specific layout: no fixed-header gap, no footer reservation */
+body.song-page {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+body.song-page #heading {
+  position: relative;
+  top: auto;
+  left: auto;
+  height: auto;
+  flex-shrink: 0;
+}
+
+body.song-page #song {
+  margin-top: 0;
+  height: auto;
+  flex: 1 1 0;
+  min-height: 0;
+  padding: 2px 20px 6px 20px;
+}
+
+/* Song page header rows & collapse button */
+.header-song-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  margin: 6px 0;
+}
+
+.header-song-title {
+  margin: 0;
+}
+
+.header-meta-row {
+  text-align: center;
+  margin-bottom: 4px;
+  font-weight: bold;
+}
+
+.header-cell-audio {
+  position: relative;
+}
+
+.header-audio-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: nowrap;
+  gap: 8px;
+  margin: 0 0 6px 0;
+  font-size: 1rem;
+}
+
+.header-audio-top-left {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: nowrap;
+  gap: 8px;
+  min-width: 0;
+}
+
+#heading #title {
+  min-width: 0;
+  flex-shrink: 1;
+}
+
+#heading .set-heading-select {
+  font-size: 0.95rem;
+  padding: 3px 8px;
+  max-width: 190px;
+  min-width: 0;
+  text-overflow: ellipsis;
+}
+
+#heading .audio-options-btn {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.header-collapse-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 26px;
+  height: 24px;
+  padding: 0;
+  border-radius: 6px;
+  border: 1px solid var(--border-color);
+  background: var(--nav-btn-bg);
+  color: var(--nav-btn-text);
+  font-size: 11px;
+  line-height: 1;
+  cursor: pointer;
+  z-index: 10;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.header-collapse-btn:hover {
+  background: var(--nav-btn-hover-bg);
+  color: var(--nav-btn-hover-text);
+  border-color: var(--accent-color);
+}
+
+/* Collapsed header: squeeze down to Songbook title, prev song, title, next song */
+#heading.header-collapsed {
+  padding: 3px 8px;
+}
+
+#heading.header-collapsed .header-cell-home,
+#heading.header-collapsed .header-meta-row,
+#heading.header-collapsed .header-audio-top-left,
+#heading.header-collapsed .header-audio-controls {
+  display: none !important;
+}
+
+#heading.header-collapsed .header-cell-main {
+  width: 100%;
+  padding: 0 12px 0 8px;
+}
+
+#heading.header-collapsed .header-cell-audio {
+  width: 1%;
+  padding: 0;
+}
+
+#heading.header-collapsed .header-audio-top-row {
+  margin: 0;
+  justify-content: flex-end;
+}
+
+#heading.header-collapsed .header-collapse-btn {
+  margin-left: 6px;
+}
+
+#heading.header-collapsed .header-songbook-title {
+  display: inline-block;
+  font-size: 1.05rem;
+  margin: 0 14px 0 0;
+  vertical-align: middle;
+}
+
+#heading.header-collapsed .header-song-row {
+  display: inline-flex;
+  margin: 0;
+  gap: 10px;
+  vertical-align: middle;
+  flex-wrap: wrap;
+}
+
+#heading.header-collapsed .header-song-title {
+  font-size: 1.05rem;
+  margin: 0;
+}
+
 #lyrics-scroller {
+  /* Base font size controlled dynamically by fitSongContent() */
+  --lyrics-font-size: clamp(8px, 1.8vw, 28px);
+
   /* Use flexbox for side-by-side columns instead of CSS multi-column */
   display: flex;
   align-items: flex-start;
@@ -477,16 +642,16 @@ h1 {
 /* --- Basic Lyric/Chord Styles --- */
 .lyrics,
 .lyrics_chorus {
-  font-size: clamp(8px, 1.8vw, 28px);
-  line-height: 1.4;
+  font-size: var(--lyrics-font-size, clamp(8px, 1.8vw, 28px));
+  line-height: 1.35;
   overflow-wrap: break-word;
 }
 
 .lyrics_tab,
 .lyrics_chorus_tab {
   font-family: "Courier New", Courier, monospace;
-  font-size: clamp(8px, 1.6vw, 22px);
-  line-height: 1.4;
+  font-size: calc(var(--lyrics-font-size, clamp(8px, 1.8vw, 28px)) * 0.88);
+  line-height: 1.35;
   overflow-wrap: break-word
 }
 
@@ -501,7 +666,7 @@ h1 {
 .chords_chorus,
 .chords_tab,
 .chords_chorus_tab {
-  font-size: clamp(8px, 1.6vw, 22px);
+  font-size: calc(var(--lyrics-font-size, clamp(8px, 1.8vw, 28px)) * 0.88);
   /* Google Red */
   color: #EA4335;
   padding-right: 4pt;
@@ -519,7 +684,7 @@ h1 {
 .comment_italic {
   /* Google Blue */
   color: #4285F4;
-  font-size: clamp(10px, 1.8vw, 25px);
+  font-size: calc(var(--lyrics-font-size, clamp(8px, 1.8vw, 28px)) * 0.92);
   /* Slightly larger than chords */
   font-style: italic;
 }

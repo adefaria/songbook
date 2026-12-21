@@ -987,98 +987,183 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // Reset styles
     scroller.style.fontSize = "";
-    
+    scroller.style.removeProperty("--lyrics-font-size");
+
     // We only resize if we are in desktop/fixed-height mode
     if (window.getComputedStyle(container).height === 'auto') return;
-    
+
     // Use requestAnimationFrame to ensure layout is complete
     requestAnimationFrame(() => {
       requestAnimationFrame(() => {
         performFit();
       });
     });
-    
+
     function performFit() {
-      let fontSize = parseFloat(window.getComputedStyle(scroller).fontSize);
-      const minFontSize = 8; // Lowered from 10px to fit very long songs in embedded context
-      const maxIterations = 50;
+      const sampleEl = scroller.querySelector(".lyrics, .lyrics_chorus, .lyrics_tab, .lyrics_chorus_tab") || scroller;
+      let fontSize = parseFloat(window.getComputedStyle(sampleEl).fontSize) || 18;
+      const minFontSize = 8;
+      const maxIterations = 60;
       let iterations = 0;
-      
+
       // Check if content actually overflows
       function hasOverflow() {
         // Force reflow
         const _ = scroller.offsetHeight;
-        
+
         // Vertical overflow: content taller than its container
-        const verticalOverflow = scroller.scrollHeight > scroller.clientHeight + 2;
-        
-        // Horizontal overflow: content wider than its container (indicates >2 columns)
-        const horizontalOverflow = scroller.scrollWidth > scroller.clientWidth + 2;
-        
-        return verticalOverflow || horizontalOverflow;
+        if (scroller.scrollHeight > scroller.clientHeight + 2) return true;
+
+        // Horizontal overflow: content wider than its container or columns
+        if (scroller.scrollWidth > scroller.clientWidth + 2) return true;
+        const cols = scroller.querySelectorAll(".lyrics-column");
+        for (let i = 0; i < cols.length; i++) {
+          if (cols[i].scrollWidth > cols[i].clientWidth + 2) return true;
+        }
+        return false;
       }
-      
+
       // Iteratively shrink only if there's actual overflow
       while (hasOverflow() && fontSize > minFontSize && iterations < maxIterations) {
-        fontSize -= 0.5;
+        fontSize = Math.max(minFontSize, fontSize - 0.5);
+        scroller.style.setProperty("--lyrics-font-size", `${fontSize}px`);
         scroller.style.fontSize = `${fontSize}px`;
         iterations++;
       }
     }
   };
 
-  // Split lyrics into two columns for vertical scrolling
+  // Split lyrics into two height-balanced columns
   window.splitLyricsIntoColumns = function() {
     const scroller = getScroller();
     if (!scroller) return;
-    
+
     // Check if already split (has .lyrics-column children)
     if (scroller.querySelector('.lyrics-column')) return;
-    
-    // Get all direct children of the scroller
+
+    // Remove leading/trailing BR tags from scroller first
+    while (scroller.firstChild && scroller.firstChild.tagName === 'BR') {
+      scroller.removeChild(scroller.firstChild);
+    }
+    while (scroller.lastChild && scroller.lastChild.tagName === 'BR') {
+      scroller.removeChild(scroller.lastChild);
+    }
+
     const children = Array.from(scroller.children);
     if (children.length === 0) return;
-    
-    // Calculate split point (middle)
-    const midpoint = Math.ceil(children.length / 2);
-    
+
     // Create two column containers
     const leftColumn = document.createElement('div');
     leftColumn.className = 'lyrics-column lyrics-column-left';
-    
+
     const rightColumn = document.createElement('div');
     rightColumn.className = 'lyrics-column lyrics-column-right';
-    
-    // Move first half to left column
-    for (let i = 0; i < midpoint; i++) {
-      leftColumn.appendChild(children[i]);
-    }
-    
-    // Move second half to right column
-    for (let i = midpoint; i < children.length; i++) {
-      rightColumn.appendChild(children[i]);
-    }
-    
-    // Remove leading BR tags from both columns to ensure alignment
-    function removeLeadingBRs(column) {
-      while (column.firstChild && column.firstChild.tagName === 'BR') {
-        column.removeChild(column.firstChild);
-      }
-    }
-    
-    removeLeadingBRs(leftColumn);
-    removeLeadingBRs(rightColumn);
-    
-    // Clear scroller and add columns
+
+    // Put all children in leftColumn first so we can balance by rendered height
+    children.forEach(child => leftColumn.appendChild(child));
+
     scroller.innerHTML = '';
     scroller.appendChild(leftColumn);
     scroller.appendChild(rightColumn);
+
+    // Move trailing elements from leftColumn to rightColumn until heights are balanced
+    while (leftColumn.children.length > 1) {
+      const leftH = leftColumn.offsetHeight;
+      const rightH = rightColumn.offsetHeight;
+      const lastChild = leftColumn.lastElementChild;
+      const nextHeight = lastChild ? lastChild.offsetHeight : 0;
+
+      if (rightH + nextHeight > leftH - nextHeight) {
+        // Only move if it strictly reduces the height imbalance
+        if (Math.abs((leftH - nextHeight) - (rightH + nextHeight)) >= Math.abs(leftH - rightH)) {
+          break;
+        }
+      }
+      rightColumn.insertBefore(lastChild, rightColumn.firstChild);
+    }
+
+    // Remove leading/trailing BR tags from both columns to ensure clean top alignment
+    function trimBRs(column) {
+      while (column.firstChild && column.firstChild.tagName === 'BR') {
+        column.removeChild(column.firstChild);
+      }
+      while (column.lastChild && column.lastChild.tagName === 'BR') {
+        column.removeChild(column.lastChild);
+      }
+    }
+
+    trimBRs(leftColumn);
+    trimBRs(rightColumn);
   };
 
-  // Call split function first, then fit content
+  // Header collapse/expand toggle for song page
+  function initHeaderCollapse() {
+    const heading = document.getElementById("heading");
+    const btn = document.getElementById("header-collapse-btn");
+    if (!heading || !btn) return;
+
+    const STORAGE_KEY = "songbook_header_collapsed";
+    function applyState(collapsed) {
+      heading.classList.toggle("header-collapsed", collapsed);
+      btn.setAttribute("aria-expanded", collapsed ? "false" : "true");
+      btn.setAttribute("aria-label", collapsed ? "Expand header" : "Collapse header");
+      btn.setAttribute("title", collapsed ? "Expand header" : "Collapse header");
+      btn.innerHTML = collapsed ? "&#9660;" : "&#9650;";
+    }
+
+    let initialCollapsed = false;
+    try {
+      initialCollapsed = localStorage.getItem(STORAGE_KEY) === "true";
+    } catch (_) {}
+    applyState(initialCollapsed);
+
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const nextCollapsed = !heading.classList.contains("header-collapsed");
+      applyState(nextCollapsed);
+      try {
+        localStorage.setItem(STORAGE_KEY, nextCollapsed ? "true" : "false");
+      } catch (_) {}
+      window.fitSongContent();
+    });
+  }
+
+  let resizeFitTimer = null;
+  window.addEventListener("resize", () => {
+    clearTimeout(resizeFitTimer);
+    resizeFitTimer = setTimeout(() => {
+      window.fitSongContent();
+    }, 100);
+  });
+
+  // Hide parent framework copyright/search footer on the song page only
+  function syncParentFooterVisibility() {
+    try {
+      if (window.parent === window || !window.parent.document) return;
+      const parentFooter = window.parent.document.querySelector("footer.copyright");
+      if (!parentFooter) return;
+      const isSongPage = document.body && document.body.classList.contains("song-page");
+      parentFooter.style.display = isSongPage ? "none" : "";
+    } catch (_) {}
+  }
+
+  // Call split function first, then init header collapse and fit content
   window.addEventListener("DOMContentLoaded", () => {
+    syncParentFooterVisibility();
+    initHeaderCollapse();
     window.splitLyricsIntoColumns();
     window.fitSongContent();
+
+    if (document.body && document.body.classList.contains("song-page")) {
+      window.addEventListener("pagehide", () => {
+        try {
+          if (window.parent !== window && window.parent.document) {
+            const parentFooter = window.parent.document.querySelector("footer.copyright");
+            if (parentFooter) parentFooter.style.display = "";
+          }
+        } catch (_) {}
+      });
+    }
 
     // Check if we should autoplay (when accessed via direct link)
     const urlParams = new URLSearchParams(window.location.search);

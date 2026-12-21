@@ -909,6 +909,7 @@ my $all_songs_js_block = '';
 print $q->header (-type => 'text/html', -charset => 'utf-8');
 print $q->start_html (
   -title => $title || "Song",
+  -class => 'song-page',
   -dtd   => "-//W3C//DTD HTML 4.01 Transitional//EN",
   -head  => [
     $q->Link ({
@@ -941,108 +942,26 @@ print $q->start_html (
       {-name => 'viewport', -content => 'width=device-width, initial-scale=1'}
     ),
 
-    # Add mobile search CSS and fix to hide copyright banner on mobile
+    # Mobile layout adjustments
     qq{
     <style>
-      /* Mobile Search Bar Styling */
-      #mobile-search-bar {
-        display: none;
-      }
       \@media (max-width: 768px) {
-        /* Hide the middle div which contains the copyright text */
-        footer.copyright > div:nth-child(2) {
-          display: none !important;
-        }
-        .footer-line {
-          display: none !important;
-        }
-        
-        /* Ensure nav buttons are big enough */
-        .footer-nav-btn {
-          min-width: 44px !important;
-          min-height: 44px !important;
+        /* Ensure content clears the parent site's fixed bottom tabs */
+        body.song-page {
+          padding-bottom: 120px !important;
         }
 
-        /* Show Mobile Search Bar */
-        #mobile-search-bar-top {
-          display: flex;
-          flex-direction: column;
-          gap: 10px;
-          /* Moved to Top of content due to iframe scrolling issues on mobile */
-          margin-bottom: 15px; 
-          padding: 10px 15px;
-          background-color: var(--surface-color); 
-          border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-        }
-        
-        #mobile-search-bar-top input {
-          width: 100%;
-          border-radius: 20px;
-          padding: 10px 15px;
-          border: 1px solid rgba(255, 255, 255, 0.2);
-          background: rgba(255, 255, 255, 0.1);
-          color: var(--text-color);
-          font-size: 16px; /* Prevent zoom on focus */
-          box-sizing: border-box;
-        }
-        
-        #mobile-search-bar-top input:focus {
-           background: rgba(255, 255, 255, 0.15);
-           outline: none;
-           border-color: var(--accent-color);
-        }
-
-        /* Adjust autocomplete position for this static header */
-        #mobile-search-bar-top .autocomplete-results {
-             top: 100%;
-             bottom: auto;
-             border-radius: 0 0 8px 8px;
-             border-top: none; 
-             border-bottom: 1px solid var(--border-color);
-             max-height: 200px;
-             overflow-y: auto;
-             z-index: 10000;
-        }
-
-        /* Ensure content clears the fixed bottom tabs (approx 120px) */
-        body {
-            /* 
-              We need enough padding so the last line of lyrics isn't hidden 
-              behind the parent site's bottom tabs (bottom: 60px, height: 60px).
-              Plus a little extra for breathing room.
-            */
-            padding-bottom: 120px !important; 
-        }
-
-        /* --- Hide Elements on Mobile (User Request) --- */
-        
-        /* 1. Hide "Blue Notes" Icon / Header Image */
+        /* Hide "Blue Notes" Icon / Header Image */
         #heading img {
-            display: none !important;
+          display: none !important;
         }
 
-        /* 2. Hide Artists and Sets Dropdowns */
-        /* Note: We target the specific selects by name or context if possible, 
-           or use general selector if they are the only ones in that row.
-           Based on code, they are in a table row. Let's try to hide the row or cell?
-           Actually, just hiding the selects is safer. */
-        select[name="set"],
-        select[name="chordpro"] {
-             display: none !important;
-        }
-        
-        /* User also mentioned "remove the blue notes at the top". 
-           If that means the whole header table might be too big? 
-           For now, hiding the image is the direct request. */
-
-        /* 3. Increase Media Player Size */
+        /* Increase Media Player Size */
         audio {
-            width: 100% !important;
-            height: 40px; /* Make it a bit taller for touch */
+          width: 100% !important;
+          height: 40px;
         }
       }
-
-
     </style>
     },
 
@@ -1311,46 +1230,17 @@ if (defined $setlist_name_param && $setlist_name_param ne '') {
     . join ('', @set_options)
     . '</select>';
 
-  my $setlist_back_btn = $q->a (
-    {
-      -href  => $setlist_display_url,
-      -class => 'audio-options-btn',
-      -style => 'text-decoration: none;',
-      -title => "Back to $escaped_setlist_name"
-    },
-    '&#8617;'
-  );
-
-  # --- Wrap the label, dropdown, and back link in a div with id="title" ---
+  # --- Wrap the label and dropdown in a div with id="title" ---
   $setlist_link_html_wrapped = $q->div (
     {-id => 'title', -style => 'display: flex; align-items: center; gap: 8px;'},
     $setlist_label_link,
-    $setlist_select_html,
-    $setlist_back_btn
+    $setlist_select_html
   );
 } ## end if (defined $setlist_name_param...)
 
-# --- Insert Mobile Search Bar Here (Top of Content) ---
-# --- Insert Mobile Search Bar Here (Top of Content) ---
 print qq{
-<div id="mobile-search-bar-top">
-    <div style="position: relative;">
-        <input type="text" id="footer-song-search" placeholder="Search Song..." data-bwignore="true" autocomplete="off">
-        <div class="autocomplete-results"></div>
-    </div>
-    <form action="/songbook/search.php" method="get" style="margin: 0;">
-        <input type="text" name="q" placeholder="Search Title / Lyrics" data-bwignore="true" autocomplete="off">
-        <input type="hidden" name="type" value="lyrics">
-    </form>
-</div>
 <script>
 document.addEventListener('DOMContentLoaded', function() {
-    var input = document.getElementById('footer-song-search');
-    var container = input.parentNode.querySelector('.autocomplete-results');
-    if (input && container && typeof initAutocomplete === 'function') {
-        initAutocomplete(input, container);
-    }
-    
     // --- Tap to Play/Pause Logic ---
     const audio = document.getElementById('song_audio_player');
     if (audio) {
@@ -1368,6 +1258,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 tagName === 'textarea' ||
                 tagName === 'audio' ||
                 target.closest('#key-select') ||
+                target.closest('#header-collapse-btn') ||
                 target.closest('.mark-value') ||
                 target.closest('.mark-label') ||
                 target.closest('.mark-link') ||
@@ -1375,14 +1266,11 @@ document.addEventListener('DOMContentLoaded', function() {
                 target.closest('.audio-options-dropdown') ||
                 (document.getElementById('audio-options-menu') && !document.getElementById('audio-options-menu').hidden) ||
                 target.closest('.autocomplete-results') ||
-                target.closest('#mobile-search-bar-top') ||
-                target.closest('footer') || /* Footer buttons */
                 target.closest('.sidebar-wrapper') /* Parent tabs if reachable */
                ) {
                 return;
             }
             
-            // Prevent default? Maybe not, just toggle.
             // Toggle Play/Pause
             if (audio.paused) {
                 audio.muted = false;
@@ -1457,6 +1345,7 @@ print $q->table (
         -align  => 'center',
         -width  => '10%',      # Adjusted width
         -valign => 'middle',
+        -class  => 'header-cell-home',
       },
       $q->a ({
           -href   => '/songs',
@@ -1490,8 +1379,10 @@ print $q->table (
     $q->td ({
         -align => 'center',
         -width => '55%',
+        -class => 'header-cell-main',
       },
       $q->h1 (
+        {-class => 'header-songbook-title'},
         $q->a ({
             -href   => '/songs',
             -target => '_top',
@@ -1505,12 +1396,11 @@ print $q->table (
 
       # Song title with navigation buttons (if in setlist context)
       $q->div ({
-          -style =>
-'display: flex; align-items: center; justify-content: center; gap: 15px; margin: 10px 0;'
+          -class => 'header-song-row',
         },
         ($prev_link_html ? $prev_link_html : ''),
         $q->h2 (
-          {-style => 'margin: 0;'},
+          {-class => 'header-song-title'},
           ($current_playlist_num ne ''
             ? $q->span (
                 {-class => 'playlist-song-num current-song-num'},
@@ -1525,7 +1415,7 @@ print $q->table (
 
       # Artist / Key / Capo Info - Centered
       $q->div ({
-          -style => 'text-align: center; margin-bottom: 5px; font-weight: bold;'
+          -class => 'header-meta-row',
         },
         $q->span ({-style => 'color: var(--header-text);'}, "Artist: "),
         $q->a ({
@@ -1559,165 +1449,33 @@ print $q->table (
       )
     ),
 
-    # Cell 3: Audio Player / Marks
+    # Cell 3: Audio Player / Marks + Collapse Button
     $q->td (
-      {-align => 'center', -width => '35%', -valign => 'middle'},
+      {-align => 'center', -width => '35%', -valign => 'middle', -class => 'header-cell-audio'},
 
-      # Set line and options dropdown (centered above audio player)
       $q->div ({
-          -style => 'font-size: 1.1em; margin: 0 0 8px 0; text-align: center; display: flex; align-items: center; justify-content: center; gap: 15px;'
+          -class => 'header-audio-top-row',
         },
-        ($setlist_link_html_wrapped ? $setlist_link_html_wrapped : ''),
-        $options_dropdown_html
+        $q->div ({
+            -class => 'header-audio-top-left',
+          },
+          ($setlist_link_html_wrapped ? $setlist_link_html_wrapped : ''),
+          $options_dropdown_html
+        ),
+        qq{<button type="button" id="header-collapse-btn" class="header-collapse-btn" aria-expanded="true" aria-label="Collapse header" title="Collapse header">&#9650;</button>}
       ),
-      $last_cell_content
+      $q->div ({
+          -class => 'header-audio-controls',
+        },
+        $last_cell_content
+      )
     )
   )
 );
 
-# --- Generate Navigation Tabs (Dropdowns) ---
-# Only generate if we want to show them (User request: "come in to the website such that there are tabs")
-my $nav_tabs_html = '';
-{
-  my $artists_ref = get_all_artists ($song_dir);
-  my $sets_ref    = get_all_sets ($song_dir);
-  my $songs_ref   = get_all_songs ($song_dir);
-
-  # Start Table
-  $nav_tabs_html .= $q->table ({
-      -style =>
-'margin: 10px auto; border-collapse: separate; border-spacing: 5px; background: transparent; padding: 10px; border-radius: 8px; border: none;'
-    },    # Removed border/bg per request
-
-    # --- Artists Row ---
-    $q->Tr (
-
-      # Removed Labels per request
-      $q->td (
-        $q->start_form (
-          -method => 'GET',
-          -action => 'displayartist.php',
-          -style  => 'margin:0;'
-        ),
-'<select name="artist" class="uniform-input-width" onchange="this.form.submit()" style="margin:0;">',
-        '<option value="">Artists...</option>',    # Placeholder
-        (
-          map {
-                '<option value="'
-              . $q->escapeHTML ($_) . '">'
-              . $q->escapeHTML ($_)
-              . '</option>'
-          } @$artists_ref
-        ),
-        '</select>',
-        $q->end_form ()
-      ),
-
-      # --- Sets Row ---
-      $q->td (
-        $q->start_form (
-          -method => 'GET',
-          -action => 'displayset.php',
-          -style  => 'margin:0;'
-        ),
-'<select name="set" class="uniform-input-width" onchange="this.form.submit()" style="margin:0;">',
-        '<option value="">Sets...</option>',    # Placeholder
-        (
-          map {
-            my $val  = $_;
-            my $disp = $val;
-            $disp =~ s/\.lst$//;
-            '<option value="'
-              . $q->escapeHTML ($val) . '">'
-              . $q->escapeHTML ($disp)
-              . '</option>'
-          } @$sets_ref
-        ),
-        '</select>',
-        $q->end_form ()
-      ),
-
-      # --- Songs Row ---
-      $q->td (
-        $q->start_form (
-          -method => 'GET',
-          -action => 'webchord.cgi',
-          -style  => 'margin:0;'
-        ),
-'<select name="chordpro" class="uniform-input-width" onchange="this.form.submit()" style="margin:0;">',
-        '<option value="">Songs...</option>',    # Placeholder
-        (
-          map {
-            my $val  = $_;
-            my $disp = $val;
-            $disp =~ s/\.pro$//;
-            '<option value="'
-              . $q->escapeHTML ($val) . '">'
-              . $q->escapeHTML ($disp)
-              . '</option>'
-          } @$songs_ref
-        ),
-        '</select>',
-        $q->end_form ()
-      )
-    )    # End Tr
-  );
-}
-
-# Print the Navigation Tabs
-print $nav_tabs_html;
-
 # --- Print Song Content ---
-# --- Footer Generation ---
-my $email    = 'Andrew@DeFaria.com';
-my $year_str = 1900 + (localtime)[5];
-my $mod_time =
-  POSIX::strftime ("%B %d %Y @ %I:%M %p", localtime ((stat ($infile))[9]));
-
-# Determine Prev/Next buttons
-# If we have setlist navigation links ($prev_link_html, $next_link_html), use them.
-# Otherwise, use history.back() / history.forward() buttons.
-
-my $left_button = $prev_link_html;
-if (!$left_button) {
-  $left_button = qq{
-    <button class="footer-nav-btn left" onclick="history.back()" aria-label="Previous Page" title="Go Back">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <polyline points="15 18 9 12 15 6"></polyline>
-      </svg>
-    </button>
-  };
-} ## end if (!$left_button)
-
-my $right_button = $next_link_html;
-if (!$right_button) {
-  $right_button = qq{
-    <button class="footer-nav-btn right" onclick="history.forward()" aria-label="Next Page" title="Go Forward">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <polyline points="9 18 15 12 9 6"></polyline>
-      </svg>
-    </button>
-  };
-} ## end if (!$right_button)
-
 print $q->div ({-id => 'song'},
   $q->div ({-id => 'lyrics-scroller'}, $song_html));
-
-print qq{
-<footer class="copyright" style="display: flex; align-items: center; justify-content: space-between; padding: 10px 20px;">
-  <div style="display: flex; align-items: center; gap: 15px; flex-shrink: 0;">
-    $left_button
-  </div>
-
-  <div style="flex-grow: 1; text-align: center;">
-    <div class="footer-line"><span id="footer-mod-date">This page was last modified: $mod_time</span></div>
-    <div class="footer-line">Copyright &copy; $year_str - All rights reserved <a href="mailto:$email">$email</a></div>
-    <div class="footer-line">Website by Andrew DeFaria with the help of his AI friend - Gemini</div>
-  </div>
-
-  $right_button
-</footer>
-};
 
 print $q->end_html;
 
