@@ -11,6 +11,8 @@ Well, I don't drink too much
 And I don't get too loud
 And I don't ever raise too much hell
 
+{c:Chorus}
+
 But there's a first time for everything
 Since you said goodbye
 There's not much of anything
@@ -28,10 +30,7 @@ I don't wake up with strangers
 'Cause I don't sleep around
 No I don't believe in love that won't last
 
-But there's a first time for everything
-Since you said goodbye
-There's not much of anything
-That I haven't tried
+{c:Chorus}
 
 To somehow get over you
 There's no tellin' what I might do

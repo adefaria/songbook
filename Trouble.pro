@@ -7,7 +7,8 @@
 Yeah
 
 Well, I play an old guitar from nine 'til a-half past one
-I'm just tryin' to make a livin' watching everybody else havin' fun
+I'm just tryin' to make a livin' watching
+Everybody else havin' fun
 Well, I don't miss much if it happens on a dance hall floor
 Mercy, look what just walked through that door
 Well, hello T-R-O-U-B-L-E
@@ -23,7 +24,6 @@ She did the best she could to try to raise me right
 Bet your mama musta been another good lookin' honey too
 Hey-hey, good L double O-K-I-N-G
 Well, I smell T-R-O-U-B-L-E 
-
 
 {c:Lead}
 

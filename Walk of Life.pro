@@ -13,6 +13,8 @@ Oh, yeah, the boy can play
 Dedication, devotion
 Turning all the night time into the day
 
+{c:Chorus}
+
 He do the song about the sweet lovin' woman
 He do the song about the knife
 He do the walk, do the walk of life
@@ -29,10 +31,7 @@ Yeah, the boy can play
 Dedication, devotion
 Turning all the night time into the day
 
-The song about the sweet lovin' woman
-He do the song about the knife
-Then he do the walk, do the walk of life
-Yeah, he do the walk of life
+{c:Chorus}
 
 Whoo-hoo-hoo
 

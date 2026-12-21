@@ -11,6 +11,8 @@ That's when all the conditions are right
 For a good time
 I need a good time
 
+{c:Chorus}
+
 Yeah, I've been workin' all week
 And I'm tired and I don't wanna sleep
 I wanna have fun
@@ -23,12 +25,11 @@ Pick up my baby and turn it around
 Good time,
 Oh, I need a good time
 
-I've been workin' all week
-And I'm tired and I don't wanna sleep
-I wanna have fun
-It's time for a good time
+{c:Chorus}
 
 Hey!
+
+{c:Lead}
 
 Pig in the ground, beer on ice
 Just like ol' Hank taught us about
@@ -37,12 +38,11 @@ Rowdy friends all night long
 Good time
 Lord, we're having a good time
 
-Yeah, I've been workin' all week
-And I'm tired and I don't wanna sleep
-I wanna have fun
-It's time for a good time
+{c:Chorus}
 
 Woah
+
+{c:Steel Lead}
 
 Heel toe dosey doe
 Scootin' our boots, swingin' doors
@@ -51,10 +51,7 @@ Honkin' tonk heaven, double shotgun
 Good time
 Lord, we're havin' a good time
 
-'Cause I've been workin' all week
-And I'm tired and I don't wanna sleep
-I wanna have fun
-It's time for a good time
+{c:Chorus}
 
 Shot of Tequila, beer on tap
 Sweet southern woman set on my lap
@@ -63,10 +60,7 @@ T with n' I and an M and n' E
 And a good time
 Good time
 
-I've been workin' all week
-And I'm tired and I don't wanna sleep
-I wanna have fun
-It's time for a good time
+{c:Chorus}
 
 A Shot of Tequila
 Beer on tap
@@ -78,10 +72,7 @@ A T with an I an M with an E
 That spells good time
 A good time
 
-Oh, I've been workin' all week
-And I'm tired and I don't wanna sleep
-I wanna have fun
-It's time for a good time
+{c:Chorus}
 
 Twelve o'clock, two o'clock three o'clock four
 Five o'clock we know were that's gonna go
@@ -90,20 +81,7 @@ Head for that Waffle House way across town
 Good time
 Oh, we're havin' a good time
 
-Oh, I've been workin' all week
-And I'm tired and I don't wanna sleep
-I wanna have fun
-It's time for a good time
-
-Oh, I've been workin' all week
-And I'm tired and I don't wanna sleep
-I wanna have fun
-It's time for a good time
-
-Oh, I've been workin' all week
-And I'm tired and I don't wanna sleep
-I wanna have fun
-It's time for a good time
+{c:Chorus 3x}
 
 Oh, yeah, a good time
 

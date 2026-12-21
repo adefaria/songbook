@@ -9,6 +9,8 @@ I lie awake at night wishing you were mine
 I'm standin' here holding the biggest heartache in town
 Whenever you come around
 
+{c:Chorus}
+
 I get weak in the knees and I lose my breath
 Oh I try to speak but the words won't come I'm so scared to death
 And when you smile that smile, the world turns upside down
@@ -19,15 +21,11 @@ What is it about you that makes me keep my feelings hid
 I wish I could tell you, but the words can't be found
 Whenever you come around
 
-I get weak in the knees and I lose my breath
-Oh I try to speak but the words won't come I'm so scared to death
-And when you smile that smile, the world turns upside down
-Whenever you come around
+{c:Chorus}
 
-I get weak in the knees and I lose my breath
-Oh I try to speak but the words won't come I'm so scared to death
-And when you smile that smile, the world turns upside down
-Whenever you come around
+{c:Lead}
+
+{c:Chorus}
 
 And when you smile that smile
 The world turns upside down

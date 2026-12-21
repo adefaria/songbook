@@ -9,6 +9,8 @@ You want me to take you back once more
 You say you need a helping hand dear
 But that's what you told me once before
 
+{c:Chorus}
+
 Walk softly on this heart of mine, love
 Don't treat it mean and so unkind
 Let it rest in peace and quiet, love
@@ -16,16 +18,17 @@ Walk softly on this heart of mine
 
 Walk on
 
+{c:Lead}
+
 I know someday you'll find a new love
 I'll feel your heart has turned to stone
 But please, let me down real easy
 Cause loneliness moves in as you move on
 
-Walk softly on this heart of mine, love
-Don't treat it mean and so unkind
-Let it rest in peace and quiet, love
-Walk softly on this heart of mine
+{c:Chorus}
 
 Walk softly on this heart of mine
 Walk softly on this heart of mine
 Walk softly on this heart of mine
+
+{c:Lead}

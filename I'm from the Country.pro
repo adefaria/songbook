@@ -12,10 +12,15 @@ Sawed off shotguns and coonskin caps
 That's where I'm from and I'm proud to say
 I'm from the country and I like it that way
 
+{c:Chorus}
+
 Everybody knows everybody, everybody calls you friend
-You don't need an invitation, kick off your shoes come on in
+You don't need an invitation
+Kick off your shoes come on in
 Yeah, we know how to work and we know how to play
 We're from the country and we like it that way
+
+{c:Dirty Lick}
 
 All day long we work in the fields
 Then bring it on home to a home cooked meal
@@ -23,14 +28,16 @@ We love ya like Sunday, treat ya like Saturday night
 And when the bed gets full we can sleep in the hay (hey)
 We're from the country and we like it that way
 
-Everybody knows everybody, everybody calls you friend
-You don't need an invitation, kick off your shoes come on in
-Yeah, we know how to work and we know how to play
-We're from the country and we like it that way
+{c:Chorus}
+
+{c:Lead}
 
 Everybody knows everybody, everybody calls you friend
-You don't need an invitation, kick off your shoes come on in (come on in)
+You don't need an invitation
+Kick off your shoes come on in (come on in)
 Yeah, we know how to work and we know how to play
 We're from the country (woo)
 We're from the country (Lordy)
 We're from the country and we like it that way
+
+{c:Dirty Lick and out}

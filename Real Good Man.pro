@@ -11,16 +11,18 @@ They might tell you I'm no good
 Girl, they need to understand
 Just who I am
 
+{c:Chorus}
+
 I may be a real bad boy
 But baby, I'm a real good man
 
 I may drink too much and play too loud
 Hang out with a rough and rowdy crowd
-That don't mean I don't respect my mama or my Uncle Sam
+That don't mean I don't respect
+My mama or my Uncle Sam
 Yes sir, yes ma'am
 
-I may be a real bad boy
-But baby, I'm a real good man
+{c:Chorus}
 
 I might have a reckless streak
 At least a country-mile wide
@@ -39,9 +41,6 @@ Ain't much I can promise you
 'Cept to do the best I can
 I'll be damned
 
-I may be a real bad boy
-But baby, I'm a real good man
+{c:Chorus 2x}
 
-I may be a real bad boy
-Oh, but baby, I'm a real good man
 Yes, I am

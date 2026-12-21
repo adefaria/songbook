@@ -35,13 +35,9 @@ And mama always set a good example
 Daddy always gave me good advice
 Jesus tried to steer me in the right direction
 But the devil always made me think twice
-Devil always made me think twice
-Devil always made me think twice
-Devil always made me think twice
+Devil always made me think twice (3x)
 
-Devil always made me
-Devil always made me
+Devil always made me (2x)
 Devil always made me think twice
-Devil always made me
-Devil always made me
+Devil always made me (2x)
 Devil always made me think twice

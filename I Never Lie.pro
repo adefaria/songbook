@@ -13,6 +13,8 @@ Your dad says he's okay
 Well, I've never been better
 Things are going my way
 
+{c:Chorus}
+
 I sleep like a baby
 I never show up late for work
 I don't drink whiskey
@@ -28,16 +30,14 @@ She's says Malibu is really great
 Ain't decided if I'm going or not
 But at the end of the day
 
-I sleep like a baby
-I never show up late for work
-I don't drink whiskey
-I don't know how it feels to hurt
-Oh, and I ain't been lonely since you said goodbye
-Wish I could say I miss you
-But you know I never lie
+{c:Chorus}
+
+{c:Pedal Steel}
 
 Yeah, I've never been better
 Things are going my way
+
+{c:Chorus}
 
 I sleep like a baby
 I never show up late for work

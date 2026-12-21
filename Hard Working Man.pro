@@ -20,6 +20,8 @@ I owe it all to my blue collar roots
 Feel like I'm workin' overtime on a runaway train
 Got to bust loose from this ball and chain
 
+{c:Chorus}
+
 I'm a hard, hard workin' man
 I got it all on the line
 For a peace of the promised land
@@ -34,12 +36,7 @@ Spend my whole week's pay on some weekend beauty
 Monday mornin' I'm the first to arrive
 I ain't nothin' but business from nine to five
 
-I'm a hard, hard workin man (hard workin man)
-I got it all on the line
-For a peace of the promised land
-Well, I'm burnin' my candle (my candle at both ends) at both ends
-'Bout the only way to keep the fire goin'
-Is to outrun the wind
+{c:Chorus}
 
 I can't wait to get up in the mornin'
 Do it all over again
