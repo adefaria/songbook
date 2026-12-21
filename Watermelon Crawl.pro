@@ -14,6 +14,8 @@ Took a two lane road to a one horse town
 There was a party goin' on when I got there
 I heard a welcome speech from a small town mayor
 
+{c:Chorus}
+
 He said we got a hundred gallons of sweet red wine
 Made from the biggest watermelons on the vine
 Help yourself to some, but obey the law
@@ -29,20 +31,16 @@ Crawled across the floor and she jumped back on her feet
 She wiggled and she giggled and be all you ever saw
 Said this is how you do the watermelon crawl
 
-She said we got a hundred gallons of sweet red wine
-Made from the biggest watermelons on the vine
-Help yourself to some, but obey the law
-If you drink, don't drive, do the watermelon crawl
+{c:Chorus}
+
+{c:Lead}
 
 If you're ever down in Georgia around about July
 If you ain't in a hurry then you oughta stop by
 I can guarantee that you're goin' have a ball
 Learnin' how to do the watermelon crawl
 
-Well, we got a hundred gallons of sweet red wine
-Made from the biggest watermelons on the vine
-Help yourself to some, but obey the law
-If you drink, don't drive, do the watermelon crawl
+{c:Chorus}
 
 Yeah do the watermelon crawl
 Have fun you all
