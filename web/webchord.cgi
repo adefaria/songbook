@@ -1477,6 +1477,8 @@ print $q->table (
 print $q->div ({-id => 'song'},
   $q->div ({-id => 'lyrics-scroller'}, $song_html));
 
+print qq{<button type="button" id="footer-toggle-btn" class="footer-toggle-btn" aria-expanded="false" aria-label="Show search and copyright footer" title="Show search &amp; copyright footer" hidden>&#9650; Search</button>};
+
 print $q->end_html;
 
 exit 0;
