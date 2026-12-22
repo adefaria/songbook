@@ -1122,7 +1122,7 @@ if ($audio_source) {
     . qq{</div>};
 
   $audio_player =
-qq{<audio id="song_audio_player" controls controlslist="nodownload noplaybackrate" style="$style_attr" data-next-song-url="$next_song_url_for_js">\n}
+qq{<audio id="song_audio_player" controls controlslist="nodownload noplaybackrate" preload="auto" disableRemotePlayback style="$style_attr" data-next-song-url="$next_song_url_for_js">\n}
     . $audio_source
     . qq{\nYour browser does not support HTML5 Audio.\n</audio>};
 } ## end if ($audio_source)

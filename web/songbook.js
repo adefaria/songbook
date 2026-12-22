@@ -204,6 +204,7 @@ document.addEventListener("DOMContentLoaded", function () {
   // Cast keepalive indicator: draws a tiny 30fps equalizer in the corner while
   // audio plays so tab-casting receives continuous video frames for A/V sync.
   let castKeepaliveRaf = null;
+  let castKeepaliveInterval = null;
   let castKeepaliveCanvas = null;
   let castKeepaliveLastFrame = 0;
 
@@ -216,10 +217,27 @@ document.addEventListener("DOMContentLoaded", function () {
     canvas.title = "Audio playing";
     canvas.style.cssText =
       "position:fixed;bottom:8px;right:8px;width:16px;height:14px;" +
-      "pointer-events:none;z-index:9999;opacity:0.45;display:none;";
+      "pointer-events:none;z-index:9999;opacity:0.6;display:none;" +
+      "transform:translateZ(0);";
     document.body.appendChild(canvas);
     castKeepaliveCanvas = canvas;
     return canvas;
+  }
+
+  function drawCastKeepaliveBars(timestamp) {
+    const canvas = ensureCastKeepaliveCanvas();
+    const ctx = canvas.getContext("2d");
+    if (ctx) {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = "#4a9eff";
+      const t = timestamp * 0.008;
+      const barWidth = 3;
+      const gap = 3;
+      for (let i = 0; i < 3; i++) {
+        const h = Math.max(3, Math.round(7 + 6 * Math.sin(t + i * 1.7)));
+        ctx.fillRect(1 + i * (barWidth + gap), canvas.height - h, barWidth, h);
+      }
+    }
   }
 
   function renderCastKeepaliveFrame(timestamp) {
@@ -227,21 +245,11 @@ document.addEventListener("DOMContentLoaded", function () {
       stopCastKeepalive();
       return;
     }
-    if (timestamp - castKeepaliveLastFrame >= 33) {
+    // Use 30ms threshold so 60Hz rAF (16.67ms) hits every 2nd vSync cleanly (~30fps)
+    // instead of missing 33ms on minor jitter and dropping to 20fps.
+    if (timestamp - castKeepaliveLastFrame >= 30) {
       castKeepaliveLastFrame = timestamp;
-      const canvas = ensureCastKeepaliveCanvas();
-      const ctx = canvas.getContext("2d");
-      if (ctx) {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        ctx.fillStyle = "#4a9eff";
-        const t = timestamp * 0.008;
-        const barWidth = 3;
-        const gap = 3;
-        for (let i = 0; i < 3; i++) {
-          const h = Math.max(3, Math.round(7 + 6 * Math.sin(t + i * 1.7)));
-          ctx.fillRect(1 + i * (barWidth + gap), canvas.height - h, barWidth, h);
-        }
-      }
+      drawCastKeepaliveBars(timestamp);
     }
     castKeepaliveRaf = requestAnimationFrame(renderCastKeepaliveFrame);
   }
@@ -252,12 +260,28 @@ document.addEventListener("DOMContentLoaded", function () {
     canvas.style.display = "block";
     castKeepaliveLastFrame = 0;
     castKeepaliveRaf = requestAnimationFrame(renderCastKeepaliveFrame);
+    if (castKeepaliveInterval === null) {
+      // Fallback for when the tab is backgrounded and rAF is suspended
+      castKeepaliveInterval = setInterval(function () {
+        if (!song || song.paused || song.ended) {
+          stopCastKeepalive();
+          return;
+        }
+        if (document.hidden) {
+          drawCastKeepaliveBars(performance.now());
+        }
+      }, 100);
+    }
   }
 
   function stopCastKeepalive() {
     if (castKeepaliveRaf !== null) {
       cancelAnimationFrame(castKeepaliveRaf);
       castKeepaliveRaf = null;
+    }
+    if (castKeepaliveInterval !== null) {
+      clearInterval(castKeepaliveInterval);
+      castKeepaliveInterval = null;
     }
     if (castKeepaliveCanvas) {
       castKeepaliveCanvas.style.display = "none";
@@ -979,7 +1003,9 @@ document.addEventListener("DOMContentLoaded", function () {
     return document.getElementById("song");
   }
 
-  // Re-implement Fit Content to work with the new structure
+  // Re-implement Fit Content to work with the new structure, automatically
+  // choosing 3 columns over 2 when 2 columns must shrink and 3 columns
+  // allows a larger font size without horizontal overflow.
   window.fitSongContent = function() {
     const scroller = getScroller();
     const container = getContainer();
@@ -1001,10 +1027,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
     function performFit() {
       const sampleEl = scroller.querySelector(".lyrics, .lyrics_chorus, .lyrics_tab, .lyrics_chorus_tab") || scroller;
-      let fontSize = parseFloat(window.getComputedStyle(sampleEl).fontSize) || 18;
+      const baseFontSize = parseFloat(window.getComputedStyle(sampleEl).fontSize) || 18;
       const minFontSize = 8;
       const maxIterations = 60;
-      let iterations = 0;
 
       // Check if content actually overflows
       function hasOverflow() {
@@ -1023,23 +1048,58 @@ document.addEventListener("DOMContentLoaded", function () {
         return false;
       }
 
-      // Iteratively shrink only if there's actual overflow
-      while (hasOverflow() && fontSize > minFontSize && iterations < maxIterations) {
-        fontSize = Math.max(minFontSize, fontSize - 0.5);
-        scroller.style.setProperty("--lyrics-font-size", `${fontSize}px`);
-        scroller.style.fontSize = `${fontSize}px`;
-        iterations++;
+      function fitCurrentLayout() {
+        scroller.style.fontSize = "";
+        scroller.style.removeProperty("--lyrics-font-size");
+        let fontSize = baseFontSize;
+        let iterations = 0;
+        while (hasOverflow() && fontSize > minFontSize && iterations < maxIterations) {
+          fontSize = Math.max(minFontSize, fontSize - 0.5);
+          scroller.style.setProperty("--lyrics-font-size", `${fontSize}px`);
+          scroller.style.fontSize = `${fontSize}px`;
+          iterations++;
+        }
+        return fontSize;
+      }
+
+      // First try 2 columns
+      if (scroller.querySelectorAll(".lyrics-column").length !== 2) {
+        window.splitLyricsIntoColumns(2);
+      }
+      const fontSize2 = fitCurrentLayout();
+
+      // If 2 columns had to shrink, check whether 3 columns yields a larger font size
+      if (fontSize2 < baseFontSize) {
+        window.splitLyricsIntoColumns(3);
+        const fontSize3 = fitCurrentLayout();
+        if (fontSize3 <= fontSize2) {
+          window.splitLyricsIntoColumns(2);
+          fitCurrentLayout();
+        }
       }
     }
   };
 
-  // Split lyrics into two height-balanced columns
-  window.splitLyricsIntoColumns = function() {
+  // Split lyrics into N height-balanced columns (default 2)
+  window.splitLyricsIntoColumns = function(numColumns = 2) {
     const scroller = getScroller();
     if (!scroller) return;
 
-    // Check if already split (has .lyrics-column children)
-    if (scroller.querySelector('.lyrics-column')) return;
+    const targetCols = Math.max(2, Math.min(3, numColumns || 2));
+    const existingCols = scroller.querySelectorAll('.lyrics-column');
+    if (existingCols.length === targetCols) return;
+
+    // Unwrap existing columns if re-splitting
+    if (existingCols.length > 0) {
+      const fragment = document.createDocumentFragment();
+      existingCols.forEach(col => {
+        while (col.firstChild) {
+          fragment.appendChild(col.firstChild);
+        }
+      });
+      scroller.innerHTML = '';
+      scroller.appendChild(fragment);
+    }
 
     // Remove leading/trailing BR tags from scroller first
     while (scroller.firstChild && scroller.firstChild.tagName === 'BR') {
@@ -1052,37 +1112,52 @@ document.addEventListener("DOMContentLoaded", function () {
     const children = Array.from(scroller.children);
     if (children.length === 0) return;
 
-    // Create two column containers
-    const leftColumn = document.createElement('div');
-    leftColumn.className = 'lyrics-column lyrics-column-left';
-
-    const rightColumn = document.createElement('div');
-    rightColumn.className = 'lyrics-column lyrics-column-right';
-
-    // Put all children in leftColumn first so we can balance by rendered height
-    children.forEach(child => leftColumn.appendChild(child));
-
-    scroller.innerHTML = '';
-    scroller.appendChild(leftColumn);
-    scroller.appendChild(rightColumn);
-
-    // Move trailing elements from leftColumn to rightColumn until heights are balanced
-    while (leftColumn.children.length > 1) {
-      const leftH = leftColumn.offsetHeight;
-      const rightH = rightColumn.offsetHeight;
-      const lastChild = leftColumn.lastElementChild;
-      const nextHeight = lastChild ? lastChild.offsetHeight : 0;
-
-      if (rightH + nextHeight > leftH - nextHeight) {
-        // Only move if it strictly reduces the height imbalance
-        if (Math.abs((leftH - nextHeight) - (rightH + nextHeight)) >= Math.abs(leftH - rightH)) {
-          break;
-        }
-      }
-      rightColumn.insertBefore(lastChild, rightColumn.firstChild);
+    // Create column containers
+    const columns = [];
+    for (let i = 0; i < targetCols; i++) {
+      const col = document.createElement('div');
+      col.className = 'lyrics-column' + (i === 0 ? ' lyrics-column-left' : i === targetCols - 1 ? ' lyrics-column-right' : ' lyrics-column-middle');
+      columns.push(col);
     }
 
-    // Remove leading/trailing BR tags from both columns to ensure clean top alignment
+    // Measure each element's rendered height in the first column
+    children.forEach(child => columns[0].appendChild(child));
+    scroller.innerHTML = '';
+    columns.forEach(col => scroller.appendChild(col));
+
+    const heights = children.map(child => child.offsetHeight);
+    const totalHeight = heights.reduce((sum, h) => sum + h, 0);
+    const targetPerCol = totalHeight / targetCols;
+
+    // Partition children sequentially into targetCols height-balanced buckets
+    columns.forEach(col => { col.innerHTML = ''; });
+    let colIdx = 0;
+    let currentColHeight = 0;
+
+    for (let i = 0; i < children.length; i++) {
+      const child = children[i];
+      const h = heights[i];
+      const remainingItems = children.length - i;
+      const remainingCols = targetCols - colIdx;
+
+      if (
+        colIdx < targetCols - 1 &&
+        columns[colIdx].children.length > 0 &&
+        remainingItems > remainingCols - 1
+      ) {
+        const diffStay = Math.abs((currentColHeight + h) - targetPerCol);
+        const diffNext = Math.abs(currentColHeight - targetPerCol);
+        if (currentColHeight >= targetPerCol || diffNext < diffStay) {
+          colIdx++;
+          currentColHeight = 0;
+        }
+      }
+
+      columns[colIdx].appendChild(child);
+      currentColHeight += h;
+    }
+
+    // Remove leading/trailing BR tags from all columns to ensure clean top alignment
     function trimBRs(column) {
       while (column.firstChild && column.firstChild.tagName === 'BR') {
         column.removeChild(column.firstChild);
@@ -1092,8 +1167,7 @@ document.addEventListener("DOMContentLoaded", function () {
       }
     }
 
-    trimBRs(leftColumn);
-    trimBRs(rightColumn);
+    columns.forEach(trimBRs);
   };
 
   // Header collapse/expand toggle for song page
@@ -1790,7 +1864,11 @@ if (typeof window !== "undefined") {
 
     graphInitPromise = (async () => {
       try {
-        audioCtx = new AudioContextCtor();
+        try {
+          audioCtx = new AudioContextCtor({ latencyHint: "playback" });
+        } catch (_) {
+          audioCtx = new AudioContextCtor();
+        }
         attachContextResumeListeners(audioEl);
         resumeAudioContextIfNeeded();
 
