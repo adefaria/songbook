@@ -26,7 +26,8 @@ First, He let the sun shine
 Then He made the waters deep
 Then He gave us moonlight
 For all the world to see
-Well everybody knows that the Lord works in mysterious ways
+Well everybody knows that
+The Lord works in mysterious ways
 He took a rest, then on the very next day
 
 {c:Chorus (x2)}

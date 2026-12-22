@@ -14,6 +14,8 @@ You're gonna set me on fire
 My brain is flaming
 I don't know which way to go
 
+{c:Chorus}
+
 Your kisses lift me higher
 Like a sweet song of a choir
 You light my morning sky
@@ -28,10 +30,10 @@ Burning, burning, burning
 And nothing can cool me
 I just might turn into smoke
 But I feel fine
-'Cause your kisses lift me higher
-Like a sweet song of a choir
-And you light my morning sky
-With burning love
+
+{c:Chorus}
+
+{c:Lead}
 
 It's coming closer
 The flames are now licking my body
@@ -42,21 +44,11 @@ And my chest is a-heaving
 Lord, have mercy
 I'm burning a hole where I lay
 
-Your kisses lift me higher
-Like the sweet song of a choir
-You light my morning sky
+{c:Chorus}
+
 With burning love
 With burning love
 (Ah, ah, burning love)
 
 I'm just a hunk, a hunk of burning love
-Just a hunk, a hunk of burning love
-Just a hunk, a hunk of burning love
-Just a hunk, a hunk of burning love
-Just a hunk, a hunk of burning love
-Just a hunk, a hunk of burning love
-Just a hunk, a hunk of burning love
-Just a hunk, a hunk of burning love
-Just a hunk, a hunk of burning love
-Just a hunk, a hunk of burning love
 Just a hunk, a hunk of burning love

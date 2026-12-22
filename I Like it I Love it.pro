@@ -4,6 +4,8 @@
 {musicpath:Country/Tim McGraw/I Like it I Love it}
 {key:C}
 
+{c:Lead}
+
 Spent forty-eight dollars last night at the county fair
 I threw out my shoulder but I won her that teddy bear
 She's got me saying "sugar-pie", "honey", "darling", and "dear"

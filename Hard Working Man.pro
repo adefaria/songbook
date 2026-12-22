@@ -29,6 +29,10 @@ And I'm burnin' my candle at both ends
 Only way to keep the fire goin'
 Is to outrun the wind
 
+{c:Piano Solo}
+
+{c:Violin Solo}
+
 Come Friday night
 I like to party hard
 I carry on with the Cadillac cuties
@@ -40,8 +44,7 @@ I ain't nothin' but business from nine to five
 
 I can't wait to get up in the mornin'
 Do it all over again
-I got it all on the line
-For a peace of the promised land
-I can't wait to get up in the mornin' (can't wait and do it again)
-And do it all over again
-Yeah, I'm a hard livin', hard workin' man
+Yeah I'm a hard living
+Hard working man
+
+{c:Riff ending}

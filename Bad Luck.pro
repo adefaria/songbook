@@ -28,6 +28,8 @@ I even bought a rabbit's foot but that didn't help
 
 {c:Chorus}
 
+{c:Lead}
+
 You're my lucky four leaf clover
 Horseshoe over my shoulder
 Seven come eleven girl, I'm lucky I found you

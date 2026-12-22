@@ -28,7 +28,7 @@ Boot scootin' boogie
 
 {c:Piano Solo}
 
-{c:Lead}
+{c:Violin}
 
 Wow, bartender asked me, said, "What'll it be?"
 I want a shot of that red head, and you're just lookin' at me

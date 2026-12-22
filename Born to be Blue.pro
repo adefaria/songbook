@@ -21,6 +21,8 @@ And like anybody you lose one every now and then
 For everybody, there's someone just for them
 And like anybody you lose one every now and then
 
+{c:Lead}
+
 I have found that I'm still fallin'
 Maybe I have found my callin'
 She's the only reason that I keep believin'
