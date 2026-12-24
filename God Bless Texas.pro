@@ -30,10 +30,17 @@ Well everybody knows that
 The Lord works in mysterious ways
 He took a rest, then on the very next day
 
-{c:Chorus (x2)}
+{c:Chorus}
+
+{c:Lead}
+
+{c:Chorus}`
+
+{c:Bass riff}
 
 Well I've been sent to spread the message
 God blessed Texas
 Well I've been sent to spread the message
 God blessed Texas.
 
+{c:Ending riff}

@@ -35,6 +35,8 @@ Maybe that's why everybody wants to go 'cause it
 
 {c:Chorus}
 
+{c:Lead}
+
 Well, when I die, lay me down in the ground
 Next to an old beer joint with a party crowd, where it
 

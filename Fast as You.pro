@@ -28,6 +28,8 @@ The pain that shakes me finally makes me
 Get up off of my knees
 Yeah, yeah, yeah, yeah
 
+{c:Chorus 2}
+
 Maybe I'll be fast as you
 Maybe I'll break hearts too
 But I think that you'll slow down
@@ -39,6 +41,8 @@ And be as fast as you, uh
 {c:Lead}
 
 {c:Chorus}
+
+{c:Chorus 2}
 
 Maybe I'll break hearts
 And be as fast as you

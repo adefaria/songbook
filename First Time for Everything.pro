@@ -17,7 +17,6 @@ But there's a first time for everything
 Since you said goodbye
 There's not much of anything
 That I haven't tried
-
 To somehow get over you
 There's no tellin' what I might do
 'Cause if I've learned anything
@@ -32,10 +31,9 @@ No I don't believe in love that won't last
 
 {c:Chorus}
 
-To somehow get over you
-There's no tellin' what I might do
-'Cause if I've learned anything
-There's a first time for everything
+{c:Lead}
+
+{c:Piano solo}
 
 Yeah yeah
 

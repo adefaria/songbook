@@ -17,6 +17,8 @@ They all wonder why I wear a frown
 That's 'cause, honey, all you do is bring me down
 Bring me down, Flaco (woo)
 
+{c:Accordian Solo}
+
 It's funny how my whole world fell apart
 I think I saw it coming from the start
 I tried to tell myself that you'd be true
@@ -31,6 +33,8 @@ But I expected way too much of you (yeah)
 {c:Chorus}
 
 That's 'cause, honey, all you do is bring me down
+Honey, all you ever do is bring me down
+'Cause, honey, all you do is bring me down
 Honey, all you ever do is bring me down
 A two, three, four
 

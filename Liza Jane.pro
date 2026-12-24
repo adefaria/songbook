@@ -14,20 +14,22 @@ You've got that frame
 So why don't you call me
 Little Liza Jane
 
+{c:Chorus}
+
 Girl, I got it bad for you
 There ain't nothin' I won't do
 Just one kiss and I'll never be the same
 Little Liza Jane, oh little Liza Jane
+
+{c:Lead}
 
 Now you've heard my story
 You've got to know my name
 So why don't you call me
 Little Liza Jane
 
-Girl, I got it bad for you
-There ain't nothin' I won't do
-Just one kiss and I'll never be the same
-Little Liza Jane, oh little Liza Jane
+{c:Chorus}
+
 Little Liza Jane (ooh, little Liza Jane)
 Little Liza Jane (ooh, little Liza Jane)
 (Ooh, little Liza Jane, ooh, little Liza Jane)

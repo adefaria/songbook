@@ -42,7 +42,7 @@ He looked like Gringo's hangin' round his daughter
 
 {c:Chorus}
 
-{c:Lead}
+{c:Steel Lead}
 
 {c:Chorus}
 

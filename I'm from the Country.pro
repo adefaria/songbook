@@ -32,10 +32,8 @@ We're from the country and we like it that way
 
 {c:Lead}
 
-Everybody knows everybody, everybody calls you friend
-You don't need an invitation
-Kick off your shoes come on in (come on in)
-Yeah, we know how to work and we know how to play
+{c:Chorus slowly}
+
 We're from the country (woo)
 We're from the country (Lordy)
 We're from the country and we like it that way
