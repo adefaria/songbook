@@ -20,7 +20,7 @@ Brought down angels from the promised land
 Gave 'em a place where they could dance
 If you wanna see heaven, brother, here's you chance
 I've been sent to spread the message
-God blessed Texas.
+God blessed Texas
 
 First, He let the sun shine
 Then He made the waters deep
@@ -34,7 +34,7 @@ He took a rest, then on the very next day
 
 {c:Lead}
 
-{c:Chorus}`
+{c:Chorus}
 
 {c:Bass riff}
 
