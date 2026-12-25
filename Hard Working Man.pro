@@ -11,8 +11,6 @@ Do things with my hands that most men can't
 Can't get ahead no matter how hard I try
 I'm gettin' really good at barely gettin' by
 
-Barely gettin' by
-
 Got everything I own
 By the sweat of my brow
 From my four-wheel drive to my cowboy boots
