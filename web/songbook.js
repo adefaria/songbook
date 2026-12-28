@@ -1170,24 +1170,73 @@ document.addEventListener("DOMContentLoaded", function () {
     columns.forEach(trimBRs);
   };
 
-  // Header collapse/expand toggle for song page
+  // Toggle parent shell chrome (top bar, site tabs, copyright footer) on song page collapse
+  function applyParentShellCollapsed(collapsed) {
+    try {
+      if (window.parent === window || !window.parent.document) return;
+      const doc = window.parent.document;
+      const topBar = doc.querySelector(".top-bar");
+      const sidebarWrapper = doc.querySelector(".sidebar-wrapper");
+      const sidebarNav = doc.getElementById("sidebar-nav");
+      const parentFooter = doc.querySelector("footer.copyright");
+      const appContainer = doc.querySelector(".app-container");
+      const mainContent = doc.querySelector(".main-content");
+
+      if (collapsed) {
+        if (topBar) topBar.style.setProperty("display", "none", "important");
+        if (sidebarWrapper) sidebarWrapper.style.setProperty("display", "none", "important");
+        if (sidebarNav) sidebarNav.style.setProperty("display", "none", "important");
+        if (parentFooter) parentFooter.style.setProperty("display", "none", "important");
+        if (appContainer) {
+          appContainer.style.setProperty("--topbar-height", "0px");
+          appContainer.style.setProperty("--footer-height", "0px");
+          appContainer.style.setProperty("margin-top", "0", "important");
+          appContainer.style.setProperty("height", "100dvh", "important");
+        }
+        if (mainContent) {
+          mainContent.style.setProperty("margin-left", "0", "important");
+        }
+      } else {
+        if (topBar) topBar.style.removeProperty("display");
+        if (sidebarWrapper) sidebarWrapper.style.removeProperty("display");
+        if (sidebarNav) sidebarNav.style.removeProperty("display");
+        if (parentFooter) parentFooter.style.removeProperty("display");
+        if (appContainer) {
+          appContainer.style.removeProperty("--topbar-height");
+          appContainer.style.removeProperty("--footer-height");
+          appContainer.style.removeProperty("margin-top");
+          appContainer.style.removeProperty("height");
+        }
+        if (mainContent) {
+          mainContent.style.removeProperty("margin-left");
+        }
+      }
+    } catch (_) {}
+  }
+
+  // Unified header + parent shell collapse/expand toggle for song page
   function initHeaderCollapse() {
     const heading = document.getElementById("heading");
     const btn = document.getElementById("header-collapse-btn");
-    if (!heading || !btn) return;
+    if (!heading || !btn) {
+      applyParentShellCollapsed(false);
+      return;
+    }
 
-    const STORAGE_KEY = "songbook_header_collapsed";
+    const STORAGE_KEY = "songbook_unified_collapsed";
     function applyState(collapsed) {
       heading.classList.toggle("header-collapsed", collapsed);
+      document.body.classList.toggle("header-collapsed-mode", collapsed);
       btn.setAttribute("aria-expanded", collapsed ? "false" : "true");
-      btn.setAttribute("aria-label", collapsed ? "Expand header" : "Collapse header");
-      btn.setAttribute("title", collapsed ? "Expand header" : "Collapse header");
+      btn.setAttribute("aria-label", collapsed ? "Expand header and navigation" : "Collapse header and navigation");
+      btn.setAttribute("title", collapsed ? "Expand header & site navigation" : "Collapse header & site navigation");
       btn.innerHTML = collapsed ? "&#9660;" : "&#9650;";
+      applyParentShellCollapsed(collapsed);
     }
 
     let initialCollapsed = false;
     try {
-      initialCollapsed = localStorage.getItem(STORAGE_KEY) === "true";
+      initialCollapsed = sessionStorage.getItem(STORAGE_KEY) === "true";
     } catch (_) {}
     applyState(initialCollapsed);
 
@@ -1196,9 +1245,11 @@ document.addEventListener("DOMContentLoaded", function () {
       const nextCollapsed = !heading.classList.contains("header-collapsed");
       applyState(nextCollapsed);
       try {
-        localStorage.setItem(STORAGE_KEY, nextCollapsed ? "true" : "false");
+        sessionStorage.setItem(STORAGE_KEY, nextCollapsed ? "true" : "false");
       } catch (_) {}
-      window.fitSongContent();
+      requestAnimationFrame(() => {
+        window.fitSongContent();
+      });
     });
   }
 
@@ -1210,86 +1261,15 @@ document.addEventListener("DOMContentLoaded", function () {
     }, 100);
   });
 
-  // Hide parent framework copyright/search footer on the song page by default,
-  // and wire #footer-toggle-btn to expand/collapse it on demand.
-  function syncParentFooterVisibility() {
-    try {
-      if (window.parent === window || !window.parent.document) return;
-      const parentFooter = window.parent.document.querySelector("footer.copyright");
-      const parentAppContainer = window.parent.document.querySelector(".app-container");
-      if (!parentFooter) return;
-      const isSongPage = document.body && document.body.classList.contains("song-page");
-      if (!isSongPage) {
-        parentFooter.style.display = "";
-        if (parentAppContainer) {
-          parentAppContainer.style.removeProperty("--footer-height");
-        }
-        return;
-      }
-
-      const toggleBtn = document.getElementById("footer-toggle-btn");
-      const songContainer = document.getElementById("song");
-      function applyFooterState(expanded) {
-        parentFooter.style.display = expanded ? "" : "none";
-        if (parentAppContainer) {
-          if (expanded) {
-            parentAppContainer.style.removeProperty("--footer-height");
-          } else {
-            parentAppContainer.style.setProperty("--footer-height", "0px");
-          }
-        }
-        let overlap = 0;
-        if (expanded) {
-          const footerRect = parentFooter.getBoundingClientRect();
-          const frameRect = window.frameElement ? window.frameElement.getBoundingClientRect() : null;
-          overlap = frameRect
-            ? Math.max(0, Math.ceil(frameRect.bottom - footerRect.top))
-            : (parentFooter.offsetHeight || 75);
-        }
-        if (songContainer) {
-          songContainer.style.paddingBottom = (overlap + 6) + "px";
-        }
-        if (toggleBtn) {
-          toggleBtn.hidden = false;
-          toggleBtn.style.bottom = overlap + "px";
-          toggleBtn.setAttribute("aria-expanded", expanded ? "true" : "false");
-          toggleBtn.setAttribute("aria-label", expanded ? "Hide search and copyright footer" : "Show search and copyright footer");
-          toggleBtn.setAttribute("title", expanded ? "Hide search & copyright footer" : "Show search & copyright footer");
-          toggleBtn.innerHTML = expanded ? "&#9660; Hide" : "&#9650; Search";
-        }
-      }
-
-      // Default closed on song page
-      applyFooterState(false);
-
-      if (toggleBtn) {
-        toggleBtn.addEventListener("click", (e) => {
-          e.stopPropagation();
-          const isCurrentlyExpanded = parentFooter.style.display !== "none";
-          applyFooterState(!isCurrentlyExpanded);
-          window.fitSongContent();
-        });
-      }
-    } catch (_) {}
-  }
-
   // Call split function first, then init header collapse and fit content
   window.addEventListener("DOMContentLoaded", () => {
-    syncParentFooterVisibility();
     initHeaderCollapse();
     window.splitLyricsIntoColumns();
     window.fitSongContent();
 
     if (document.body && document.body.classList.contains("song-page")) {
       window.addEventListener("pagehide", () => {
-        try {
-          if (window.parent !== window && window.parent.document) {
-            const parentFooter = window.parent.document.querySelector("footer.copyright");
-            const parentAppContainer = window.parent.document.querySelector(".app-container");
-            if (parentFooter) parentFooter.style.display = "";
-            if (parentAppContainer) parentAppContainer.style.removeProperty("--footer-height");
-          }
-        } catch (_) {}
+        applyParentShellCollapsed(false);
       });
     }
 
