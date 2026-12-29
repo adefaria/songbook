@@ -1167,11 +1167,12 @@ if ($audio_player) {
   $last_cell_content .= $q->br
     . $q->p ({
       -align => 'center',
+      -class => 'ab-markers',
       -style => 'margin-top: 5px; color: var(--text-color); margin-bottom: 0;'
     },
     $q->a (
       {-id => 'btn-mark-a', -class => 'mark-link', -href => '#', -title => 'Set Mark A (A)'},
-      $q->span ({-class => 'mark-label'}, "Mark A:")
+      $q->span ({-class => 'mark-label'}, "A:")
     ),
     ' ',
     $q->span (
@@ -1181,7 +1182,7 @@ if ($audio_player) {
     '&nbsp;&nbsp;',
     $q->a (
       {-id => 'btn-mark-b', -class => 'mark-link', -href => '#', -title => 'Set Mark B (B)'},
-      $q->span ({-class => 'mark-label'}, "Mark B:")
+      $q->span ({-class => 'mark-label'}, "B:")
     ),
     ' ',
     $q->span (
@@ -1196,6 +1197,7 @@ if ($audio_player) {
 # --- Print the Heading Table ---
 my $setlist_link_html         = '';
 my $setlist_link_html_wrapped = '';
+my $mini_playlist_link_html   = '';
 
 if (defined $setlist_name_param && $setlist_name_param ne '') {
 
@@ -1205,6 +1207,15 @@ if (defined $setlist_name_param && $setlist_name_param ne '') {
 
   (my $setlist_display_name = $setlist_name_param) =~ s/\.lst$//i;
   my $escaped_setlist_name = $q->escapeHTML ($setlist_display_name);
+
+  $mini_playlist_link_html = $q->a (
+    {
+      -href  => $setlist_display_url,
+      -class => 'mini-playlist-link',
+      -title => "Back to playlist: $escaped_setlist_name"
+    },
+    $escaped_setlist_name
+  );
 
   my $setlist_label_link = $q->a (
     {-href => $setlist_display_url, -title => "View $escaped_setlist_name"},
@@ -1454,20 +1465,25 @@ print $q->table (
       {-align => 'center', -width => '35%', -valign => 'middle', -class => 'header-cell-audio'},
 
       $q->div ({
-          -class => 'header-audio-top-row',
+          -class => 'header-audio-wrapper',
         },
+        ($mini_playlist_link_html ? $mini_playlist_link_html : ''),
         $q->div ({
-            -class => 'header-audio-top-left',
+            -class => 'header-audio-top-row',
           },
-          ($setlist_link_html_wrapped ? $setlist_link_html_wrapped : ''),
-          $options_dropdown_html
+          $q->div ({
+              -class => 'header-audio-top-left',
+            },
+            ($setlist_link_html_wrapped ? $setlist_link_html_wrapped : ''),
+            $options_dropdown_html
+          ),
+          qq{<button type="button" id="header-collapse-btn" class="header-collapse-btn" aria-expanded="true" aria-label="Collapse header" title="Collapse header">&#9650;</button>}
         ),
-        qq{<button type="button" id="header-collapse-btn" class="header-collapse-btn" aria-expanded="true" aria-label="Collapse header" title="Collapse header">&#9650;</button>}
-      ),
-      $q->div ({
-          -class => 'header-audio-controls',
-        },
-        $last_cell_content
+        $q->div ({
+            -class => 'header-audio-controls',
+          },
+          $last_cell_content
+        )
       )
     )
   )
