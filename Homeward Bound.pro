@@ -2,7 +2,7 @@
 {subtitle:Andrew DeFaria}
 {duration:3:09}
 {musicpath:Rock/Andrew DeFaria/Jersey 80s/Homeward Bound}
-{key:Em}
+{key:D}
 
 {c:Verse 1}
 
