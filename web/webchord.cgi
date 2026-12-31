@@ -417,6 +417,15 @@ sub chopro2html {
       next;
     } ## end if ($original_line =~ ...)
 
+    # Ignore OpenSongBook-specific tags (personal notes, smart keep, extra section markers).
+    elsif ($original_line =~
+/^\s*\{(?:(?:c|comment|comment_italic|ci|comment_box|cb|note)\@[^:}]+:.*|\s*(?:smart|smart_keep|sov|eov|sob|eob|sop|eop|start_of_verse|end_of_verse|start_of_bridge|end_of_bridge|start_of_prechorus|end_of_prechorus)(?:\s*:.*)?\s*)\}\s*$/i
+      )
+    {
+      debug ("Skipping OpenSongBook directive: $original_line");
+      next;
+    }
+
     # --- Handle Comment Directives (using original line) ---
     elsif ($original_line =~ /^\s*\{(?:c|comment):\s*(.*?)\s*\}\s*$/i) {
       my $comment_text = trim ($1);
