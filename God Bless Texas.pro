@@ -3,7 +3,7 @@
 {duration:3:28}
 {musicpath:Country/Little Texas/God Bless Texas}
 {key:A}
-
+{c@Andrew:3 count}
 I've seen a lot of places
 I've been around the world
 I've seen pretty faces

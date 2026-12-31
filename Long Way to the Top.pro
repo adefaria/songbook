@@ -2,7 +2,8 @@
 {subtitle:Cody Jinks}
 {duration:3:30}
 {musicpath:Country/Cody Jinks/Long Way to the Top}
-{key:A}
+{key:B}
+{audiokey:A}
 
 Ridin' down the highway
 Goin' to a show

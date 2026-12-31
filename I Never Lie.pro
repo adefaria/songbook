@@ -3,7 +3,7 @@
 {duration:3:45}
 {musicpath:Country/Zach Top/I Never Lie}
 {key:E}
-
+{c@Andrew:Come in an F#m}
 Well, it's been some time
 You still look like an angel
 I heard you're doin' fine

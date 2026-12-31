@@ -41,3 +41,4 @@ Devil always made me (2x)
 Devil always made me think twice
 Devil always made me (2x)
 Devil always made me think twice
+{c@Andrew:Slow down and final D goes into Real Good Man}

@@ -3,7 +3,7 @@
 {duration:3:49}
 {musicpath:Country/Lefty Martin Band/I've Seen it All}
 {key:E}
-
+{c@Andrew:5 count}
 {c:Spoken}
 
 Well I've first rolled into this room

@@ -106,7 +106,16 @@ function ensureUpstreamCachedAudio(string $musicRoot, string $upstreamUrl, strin
     }
     $full = $musicRoot . '/' . $rel;
     $remoteMd5 = $meta['md5'] ?? '';
+    $upstreamMtimeSec = isset($meta['mtime_ms']) && is_numeric($meta['mtime_ms']) && (float)$meta['mtime_ms'] > 0
+        ? (int) floor((float)$meta['mtime_ms'] / 1000)
+        : null;
     if (is_file($full) && is_readable($full) && ($remoteMd5 === '' || md5_file($full) === $remoteMd5)) {
+        if ($upstreamMtimeSec !== null) {
+            $localMtime = @filemtime($full);
+            if ($localMtime === false || abs($localMtime - $upstreamMtimeSec) > 2) {
+                @touch($full, $upstreamMtimeSec);
+            }
+        }
         return $rel;
     }
     $dir = dirname($full);
@@ -125,6 +134,9 @@ function ensureUpstreamCachedAudio(string $musicRoot, string $upstreamUrl, strin
         fclose($in);
         fclose($out);
         if (@filesize($tmp) > 0 && ($remoteMd5 === '' || md5_file($tmp) === $remoteMd5) && @rename($tmp, $full)) {
+            if ($upstreamMtimeSec !== null) {
+                @touch($full, $upstreamMtimeSec);
+            }
             return $rel;
         }
     } else {

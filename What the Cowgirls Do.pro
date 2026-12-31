@@ -3,7 +3,7 @@
 {duration:3:23}
 {musicpath:Country/Vince Gill/What the Cowgirls Do}
 {key:C}
-
+{c@Andrew:5 count}
 Have you ever been down to Texas
 Down around San Antone?
 They love to go all night and treat you right

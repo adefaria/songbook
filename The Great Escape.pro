@@ -3,7 +3,7 @@
 {duration:3:59}
 {musicpath:Country/Lefty Martin Band/The Great Escape}
 {key:G}
-
+{c@Andrew:On 5}
 {c:Verse 1}
 
 We were drinkin' down in Mexico

@@ -3,7 +3,7 @@
 {duration:3:22}
 {musicpath:Country/Brooks & Dunn/Play Something Country}
 {key:G}
-
+{c@Andrew:3 count}
 Turn it up
 
 Well, she blew through the door like TNT

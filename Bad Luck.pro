@@ -3,7 +3,7 @@
 {duration:3:15}
 {musicpath:Country/Zach Top/Bad Luck}
 {key:Am}
-
+{c@Andrew:3 count}
 My lucky star fell out of the sky
 Right before my wishin' well went dry
 Seems every which way I go
